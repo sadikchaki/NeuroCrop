@@ -3,6 +3,7 @@
 Run (needs CUDA venv):
   ~/.venvs/neurocrop-cu126/bin/python -c "import sys; sys.path.insert(0,'tests'); import test_teacher_resnet"
 """
+import pytest
 import sys
 from pathlib import Path
 
@@ -19,6 +20,7 @@ def test_teacher_help_works():
     assert "--epochs" in r.stdout and "teacher" in r.stdout.lower()
 
 
+@pytest.mark.needs_data("data/tomato-field")
 def test_d5_clean_files_exist_and_labeled():
     import json
     d = json.loads(Path("data/tomato-field/clean_train_extra.json").read_text(encoding="utf-8"))
@@ -32,7 +34,6 @@ def test_d5_clean_files_exist_and_labeled():
     assert n == 1026
 
 
-import pytest
 import torch
 
 needs_cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA (WSL cu126 venv)")

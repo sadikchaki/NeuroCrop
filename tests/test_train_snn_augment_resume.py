@@ -2,12 +2,14 @@
 reboot-proof resume from checkpoint_last.pt. Fast (tiny subsets).
 Run: ~/.venvs/neurocrop/bin/python -c "import sys; sys.path.insert(0,'tests'); import test_train_snn_augment_resume"
 """
+import pytest
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_augment_changes_train_view():
     from scripts.train_snn import SplitListDataset
     import torch
@@ -23,6 +25,7 @@ def test_augment_changes_train_view():
     assert not torch.equal(a[0], a[1]), "augment should vary views"
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_resume_continues_history():
     import json
     import subprocess
@@ -40,7 +43,6 @@ def test_resume_continues_history():
     assert [h["epoch"] for h in m["history"]] == [1, 2], m["history"]
 
 
-import pytest
 import torch
 
 needs_cuda = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs CUDA (WSL cu126 venv)")

@@ -4,12 +4,14 @@ runs (encode -> LIF dynamics -> spike-count loss -> metrics.json).
 Slow (~minutes CPU). Run:
   ~/.venvs/neurocrop/bin/python -c "import sys; sys.path.insert(0,'tests'); import test_snn_smoke; test_snn_smoke.test_smoke()"
 """
+import pytest
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_smoke():
     import json
     import subprocess

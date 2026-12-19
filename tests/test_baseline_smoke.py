@@ -4,12 +4,14 @@ pipeline runs end-to-end (data -> model -> metrics.json) before heavy compute.
 Slow (~minutes, downloads ~20MB ImageNet weights once). Run:
   ~/.venvs/neurocrop/bin/python -c "import sys; sys.path.insert(0,'tests'); import test_baseline_smoke; test_baseline_smoke.test_smoke()"
 """
+import pytest
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_smoke():
     import json
     import subprocess

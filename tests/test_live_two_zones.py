@@ -10,6 +10,7 @@
 Replay is simulation: it proves the software path, not the physical sensors.
 Run: python -m pytest tests/test_live_two_zones.py -v
 """
+import pytest
 import csv
 import json
 import subprocess
@@ -116,6 +117,7 @@ def test_live_restart_same_output_does_not_duplicate(tmp_path):
     assert len(ids) >= n_alerts
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_paired_dataset_and_symptom_lead(tmp_path):
     """Photo gets the zone's measured sensor window; labels come only from a
     human observation; symptom lead = first alert before the observed symptom."""

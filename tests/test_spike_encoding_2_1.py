@@ -6,6 +6,7 @@ on REAL files (sample sensor row + one PlantVillage tomato image on disk).
 
 Run: ~/.venvs/neurocrop/bin/python -c "import sys; sys.path.insert(0,'tests'); import test_spike_encoding_2_1"
 """
+import pytest
 import sys
 from pathlib import Path
 
@@ -70,6 +71,7 @@ def test_real_sample_sensor_row_encodes():
     assert s.shape == (STEPS, 4)
 
 
+@pytest.mark.needs_data("data/plantvillage")
 def test_real_plantvillage_tomato_image_encodes():
     from PIL import Image
     paths = sorted(Path("data/plantvillage/images/raw/color").glob("Tomato___healthy/*.JPG"))
