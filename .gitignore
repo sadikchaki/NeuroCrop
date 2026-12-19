@@ -1,0 +1,39 @@
+# --- caches / editor ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+
+# --- private: conversation exports ---
+archive/readme_convos/
+archive/Neuro.vscode/
+
+# --- firmware build output (recreate: arduino-cli compile) ---
+firmware/**/build/
+
+# --- datasets: large, re-downloadable (sources + licences in data/DATASETS.md) ---
+data/*
+!data/DATASETS.md
+!data/sim/
+!data/plantdoc-full/
+!data/plantdoc-tiny/
+!data/greenhouse/
+data/greenhouse/*
+!data/greenhouse/agc2_15min/
+data/live/
+
+# --- test smoke outputs (recreated by pytest) ---
+runs/*smoke*/
+
+# --- emulated soak raw lines (recreate: scripts/soak_test.py; summaries are kept) ---
+**/live/raw_readings.jsonl
+
+# --- model weights: keep locally + in a backup; only small / live-needed ones in git ---
+*.pt
+*.pth
+!runs/run_sensor_snn_*/*.pt
+!runs/run_ew_adapt*/*.pt
+!runs/run_multimodal_snn*/*.pt
+!runs/run_snn_gap/best_snn.pt
+!runs/run_field_gap_*/best_snn.pt
+!runs/run_field_rn18_tom/snn_converted_p999_T256.pt
