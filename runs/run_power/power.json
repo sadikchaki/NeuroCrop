@@ -1,0 +1,54 @@
+{
+ "time": "2026-12-19T18:59:14",
+ "measured_on_battery": true,
+ "photo_model": "converted_rn18",
+ "photo_timesteps": 256,
+ "torch_threads": 4,
+ "phases": [
+  {
+   "phase": "idle",
+   "seconds": 302.0,
+   "mean_mw": 15292.2,
+   "sd_mw": 350.8108218502855,
+   "samples": 55,
+   "inferences": 0,
+   "capacity_drop_mwh": 0.0,
+   "on_mains_any": false
+  },
+  {
+   "phase": "sensor_snn",
+   "seconds": 303.9,
+   "mean_mw": 22263.053571428572,
+   "sd_mw": 958.7824201939453,
+   "samples": 56,
+   "inferences": 221114,
+   "capacity_drop_mwh": 1673.0,
+   "on_mains_any": false
+  },
+  {
+   "phase": "idle_2",
+   "seconds": 155.3,
+   "mean_mw": 15131.357142857143,
+   "sd_mw": 1662.0377813800426,
+   "samples": 28,
+   "inferences": 0,
+   "capacity_drop_mwh": 669.0,
+   "on_mains_any": false
+  },
+  {
+   "phase": "photo_snn",
+   "seconds": 461.4,
+   "mean_mw": 23909.25,
+   "sd_mw": 5177.847612839308,
+   "samples": 28,
+   "inferences": 19,
+   "capacity_drop_mwh": 1927.0,
+   "on_mains_any": false
+  }
+ ],
+ "idle_mw": 15211.778571428571,
+ "sensor_snn_extra_mj_per_inference": 9.691301647566414,
+ "sensor_snn_ms_per_inference": 1.3744041535135723,
+ "photo_snn_extra_mj_per_inference": 211211.22721804513,
+ "photo_snn_ms_per_inference": 24284.21052631579
+}

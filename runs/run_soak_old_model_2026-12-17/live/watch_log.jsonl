@@ -1,0 +1,1 @@
+{"language": "en", "urgency": "monitor", "confidence": "development only", "action": "Continue routine monitoring; escalate if repeated.", "message": "Zone ZONE_1: minor changes in Air temperature — monitor only, no action needed. Escalate if repeated.", "zone_id": "ZONE_1", "timestamp": "2000-04-23T00:00:00"}

@@ -1,0 +1,25 @@
+{
+ "file": "run_nir_export/sensor_snn.nir",
+ "bytes": 78122,
+ "nodes": [
+  "fc1",
+  "fc2",
+  "input",
+  "lif1",
+  "lif2",
+  "output",
+  "readout"
+ ],
+ "windows": 665,
+ "file_check_snntorch_semantics": {
+  "max_abs_logit_diff": 1.169741153717041e-06,
+  "same_decision": 1.0
+ },
+ "nir_reset_semantics": {
+  "same_decision": 0.9939849624060151,
+  "stress_windows_pytorch": 88,
+  "stress_windows_nir": 86
+ },
+ "nir_version": "1.0.8",
+ "note": "file read back and simulated by an independent numpy interpreter; NOT run on neuromorphic hardware"
+}

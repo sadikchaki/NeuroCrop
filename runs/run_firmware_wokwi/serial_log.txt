@@ -1,0 +1,21 @@
+NeuroCrop firmware in the Wokwi ESP32 simulator, 2026-12-18 (run by the student, lines copied from the Serial Monitor)
+Sketch: firmware/neurocrop_node/neurocrop_node.ino ; diagram: firmware/neurocrop_node/wokwi/diagram.json
+SIMULATOR ONLY: no physical board, DHT22, soil probe or MH-Z19B was used.
+
+Run 1 (defaults, then DHT22 changed to 35 C / ~30 % in the Wokwi part panel):
+{"zone":"ZONE_1","seq":0,"uptime_s":1,"air_temp_c":26.0,"relative_humidity_pct":65.0,"soil_raw":0,"co2_ppm":null,"err":["co2"]}
+{"zone":"ZONE_1","seq":1,"uptime_s":61,"air_temp_c":35.0,"relative_humidity_pct":36.5,"soil_raw":0,"co2_ppm":null,"err":["co2"]}
+
+Run 2 (restarted; potentiometer on GPIO34 turned to mid-range; 'Z' typed in the Serial Monitor):
+{"zone":"ZONE_1","seq":0,"uptime_s":1,"air_temp_c":35.0,"relative_humidity_pct":30.5,"soil_raw":2033,"co2_ppm":null,"err":["co2"]}
+# ZONE_1 CO2 zero-point calibration command sent (400 ppm)
+{"zone":"ZONE_1","seq":1,"uptime_s":61,"air_temp_c":35.0,"relative_humidity_pct":30.5,"soil_raw":2033,"co2_ppm":null,"err":["co2"]}
+
+Checks:
+- boots and prints the JSON line format neurocrop_live.py parses ............ PASS
+- 60 s sample interval (uptime_s 1 -> 61) ................................. PASS
+- DHT22 change reflected in the next line (26.0->35.0 C, 65.0->36.5 %) .... PASS
+- soil ADC on GPIO34 follows the potentiometer (0 -> 2033) ................ PASS
+- missing CO2 sensor reported as null + err "co2", not a made-up value .... PASS
+- 'Z' serial command answered with a '#' line (ignored by the laptop) ..... PASS
+Not shown by this: real sensor accuracy, MH-Z19B UART, power, wiring, radio/USB link to the laptop.

@@ -1,0 +1,32 @@
+{
+ "device": "cuda",
+ "n": 200,
+ "timesteps": 15,
+ "cnn": {
+  "n": 200,
+  "acc": 0.975,
+  "ms_per_image": 19.6,
+  "params": 4020358,
+  "mb": 16.3,
+  "spike_rate": 1.0
+ },
+ "snn": {
+  "n": 200,
+  "acc": 0.695,
+  "ms_per_image": 36.5,
+  "params": 16833738,
+  "mb": 67.3,
+  "spike_rate": 0.0013
+ },
+ "note": "Batch-1 cuda latency; CNN rate 1.0 = dense baseline; SNN rate = measured output-spike fraction.",
+ "snn_converted": {
+  "n": 200,
+  "acc": 0.975,
+  "ms_per_image": 585.6,
+  "timesteps": 128,
+  "params": 11181642,
+  "mb": 44.7,
+  "spike_rate": 0.0,
+  "note": "99.9% robust-norm, deployable operating point"
+ }
+}

@@ -1,0 +1,12 @@
+arduino-cli  Version: 1.6.1 Commit: 36efbd95c Date: 2026-12-17T17:11:23Z
+ID          Installed Latest Name
+esp32:esp32 4.0.0     4.0.0  esp32
+
+Name                    Installed Available    Location Description
+Adafruit Unified Sensor 1.2.0     -            user     -
+DHT sensor library      1.4.7     -            user     -
+
+
+Sketch uses 300533 bytes (22%) of program storage space. Maximum is 1310720 bytes.
+Global variables use 23408 bytes (7%) of dynamic memory, leaving 304272 bytes for local variables. Maximum is 327680 bytes.
+EXIT 0

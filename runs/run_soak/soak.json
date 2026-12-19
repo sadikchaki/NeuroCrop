@@ -1,0 +1,192 @@
+{
+ "days": 10,
+ "zones": 2,
+ "lines": 28800,
+ "wall_s": 41.2,
+ "lines_per_s": 698.6,
+ "realtime_factor": 20957,
+ "rss_growth_mb_day2_to_end": 3.0,
+ "samples": [
+  {
+   "sim_day": 1,
+   "rss_mb": 189.8,
+   "wall_s": 3.6,
+   "files_kb": {
+    "alerts.html": 1.1,
+    "alerts_log.jsonl": 0.8,
+    "event_archive.json": 23.2,
+    "notification_log.jsonl": 0.9,
+    "outbox.jsonl": 0.8,
+    "processed_observations.jsonl": 70.8,
+    "raw_readings.jsonl": 615.9,
+    "readings.csv": 18.6,
+    "site_baseline.json": 0.1,
+    "zone_summary.json": 0.2
+   }
+  },
+  {
+   "sim_day": 2,
+   "rss_mb": 189.9,
+   "wall_s": 6.7,
+   "files_kb": {
+    "alerts.html": 1.3,
+    "alerts_log.jsonl": 1.1,
+    "event_archive.json": 34.8,
+    "notification_log.jsonl": 1.4,
+    "outbox.jsonl": 1.1,
+    "processed_observations.jsonl": 142.0,
+    "raw_readings.jsonl": 1234.3,
+    "readings.csv": 37.1,
+    "site_baseline.json": 0.1,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.2
+   }
+  },
+  {
+   "sim_day": 3,
+   "rss_mb": 190.1,
+   "wall_s": 9.7,
+   "files_kb": {
+    "alerts.html": 1.5,
+    "alerts_log.jsonl": 1.4,
+    "event_archive.json": 46.4,
+    "notification_log.jsonl": 1.9,
+    "outbox.jsonl": 1.5,
+    "processed_observations.jsonl": 213.3,
+    "raw_readings.jsonl": 1853.1,
+    "readings.csv": 55.7,
+    "site_baseline.json": 0.1,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.2
+   }
+  },
+  {
+   "sim_day": 4,
+   "rss_mb": 192.5,
+   "wall_s": 13.6,
+   "files_kb": {
+    "alerts.html": 2.3,
+    "alerts_log.jsonl": 2.6,
+    "event_archive.json": 69.6,
+    "notification_log.jsonl": 2.8,
+    "outbox.jsonl": 2.6,
+    "processed_observations.jsonl": 284.5,
+    "raw_readings.jsonl": 2473.3,
+    "readings.csv": 74.2,
+    "site_baseline.json": 0.2,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.2
+   }
+  },
+  {
+   "sim_day": 5,
+   "rss_mb": 192.6,
+   "wall_s": 17.2,
+   "files_kb": {
+    "alerts.html": 3.0,
+    "alerts_log.jsonl": 4.2,
+    "event_archive.json": 92.7,
+    "notification_log.jsonl": 3.7,
+    "outbox.jsonl": 4.2,
+    "processed_observations.jsonl": 355.7,
+    "raw_readings.jsonl": 3094.9,
+    "readings.csv": 92.7,
+    "site_baseline.json": 0.2,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.2
+   }
+  },
+  {
+   "sim_day": 6,
+   "rss_mb": 192.6,
+   "wall_s": 20.5,
+   "files_kb": {
+    "alerts.html": 3.6,
+    "alerts_log.jsonl": 5.0,
+    "event_archive.json": 115.9,
+    "notification_log.jsonl": 4.6,
+    "outbox.jsonl": 4.9,
+    "processed_observations.jsonl": 426.5,
+    "raw_readings.jsonl": 3709.9,
+    "readings.csv": 111.1,
+    "site_baseline.json": 0.3,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.3
+   }
+  },
+  {
+   "sim_day": 7,
+   "rss_mb": 192.6,
+   "wall_s": 23.5,
+   "files_kb": {
+    "alerts.html": 3.8,
+    "alerts_log.jsonl": 5.3,
+    "event_archive.json": 127.4,
+    "notification_log.jsonl": 5.1,
+    "outbox.jsonl": 5.3,
+    "processed_observations.jsonl": 497.7,
+    "raw_readings.jsonl": 4328.1,
+    "readings.csv": 129.6,
+    "site_baseline.json": 0.3,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.3
+   }
+  },
+  {
+   "sim_day": 8,
+   "rss_mb": 192.6,
+   "wall_s": 26.5,
+   "files_kb": {
+    "alerts.html": 4.1,
+    "alerts_log.jsonl": 5.6,
+    "event_archive.json": 139.0,
+    "notification_log.jsonl": 5.6,
+    "outbox.jsonl": 5.7,
+    "processed_observations.jsonl": 568.9,
+    "raw_readings.jsonl": 4946.8,
+    "readings.csv": 148.1,
+    "site_baseline.json": 0.3,
+    "watch_log.jsonl": 0.3,
+    "zone_summary.json": 0.3
+   }
+  },
+  {
+   "sim_day": 9,
+   "rss_mb": 192.7,
+   "wall_s": 30.4,
+   "files_kb": {
+    "alerts.html": 4.8,
+    "alerts_log.jsonl": 6.8,
+    "event_archive.json": 162.2,
+    "notification_log.jsonl": 6.5,
+    "outbox.jsonl": 6.8,
+    "processed_observations.jsonl": 640.1,
+    "raw_readings.jsonl": 5566.6,
+    "readings.csv": 166.6,
+    "site_baseline.json": 0.5,
+    "watch_log.jsonl": 0.6,
+    "zone_summary.json": 0.3
+   }
+  },
+  {
+   "sim_day": 10,
+   "rss_mb": 192.9,
+   "wall_s": 33.9,
+   "files_kb": {
+    "alerts.html": 5.6,
+    "alerts_log.jsonl": 8.4,
+    "event_archive.json": 185.3,
+    "notification_log.jsonl": 7.4,
+    "outbox.jsonl": 8.3,
+    "processed_observations.jsonl": 711.3,
+    "raw_readings.jsonl": 6187.4,
+    "readings.csv": 185.1,
+    "site_baseline.json": 0.5,
+    "watch_log.jsonl": 0.6,
+    "zone_summary.json": 0.3
+   }
+  }
+ ],
+ "readings_rows": 1920,
+ "note": "SIMULATED values via emulated ESP32 (socket); software only"
+}

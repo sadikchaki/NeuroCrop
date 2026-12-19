@@ -1,0 +1,66 @@
+{
+ "params": 2722,
+ "data": "SIMULATED (held-out week + 10 scenarios)",
+ "variants": {
+  "32bit": {
+   "weight_bytes": 10888,
+   "default_rule": {
+    "events": 55,
+    "alerted_before_onset": 47,
+    "mean_alert_lead_min": 81.81818181818181,
+    "false_alerts_per_week": 1.7272727272727273
+   },
+   "tuned_rule": {
+    "events": 55,
+    "alerted_before_onset": 45,
+    "mean_alert_lead_min": 72.81818181818181,
+    "false_alerts_per_week": 0.36363636363636365
+   }
+  },
+  "8bit": {
+   "weight_bytes": 2722,
+   "default_rule": {
+    "events": 55,
+    "alerted_before_onset": 47,
+    "mean_alert_lead_min": 82.0909090909091,
+    "false_alerts_per_week": 1.6363636363636365
+   },
+   "tuned_rule": {
+    "events": 55,
+    "alerted_before_onset": 45,
+    "mean_alert_lead_min": 72.81818181818181,
+    "false_alerts_per_week": 0.36363636363636365
+   }
+  },
+  "6bit": {
+   "weight_bytes": 2041,
+   "default_rule": {
+    "events": 55,
+    "alerted_before_onset": 47,
+    "mean_alert_lead_min": 83.45454545454545,
+    "false_alerts_per_week": 1.9090909090909092
+   },
+   "tuned_rule": {
+    "events": 55,
+    "alerted_before_onset": 45,
+    "mean_alert_lead_min": 73.0909090909091,
+    "false_alerts_per_week": 0.45454545454545453
+   }
+  },
+  "4bit": {
+   "weight_bytes": 1361,
+   "default_rule": {
+    "events": 55,
+    "alerted_before_onset": 48,
+    "mean_alert_lead_min": 87.81818181818181,
+    "false_alerts_per_week": 5.090909090909091
+   },
+   "tuned_rule": {
+    "events": 55,
+    "alerted_before_onset": 45,
+    "mean_alert_lead_min": 72.27272727272727,
+    "false_alerts_per_week": 0.45454545454545453
+   }
+  }
+ }
+}

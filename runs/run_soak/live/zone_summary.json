@@ -1,0 +1,18 @@
+{
+  "ZONE_1": {
+    "n_observations": 960,
+    "n_invalid": 0,
+    "n_normal": 910,
+    "n_watch": 1,
+    "n_event_transitions": 8,
+    "n_archived": 8
+  },
+  "ZONE_2": {
+    "n_observations": 960,
+    "n_invalid": 0,
+    "n_normal": 910,
+    "n_watch": 1,
+    "n_event_transitions": 8,
+    "n_archived": 8
+  }
+}

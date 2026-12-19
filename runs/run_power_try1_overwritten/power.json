@@ -1,0 +1,19 @@
+{
+ "note": "First battery run (2026-12-19 00:11). Its run_power/power.json was overwritten by the 18:59 rerun; values below were copied exactly from the original file as read before it was overwritten. Not used for the reported number: idle power drifted 22.0 -> 29.3 W between the two idle phases, larger than the effect being measured.",
+ "time": "2026-12-19T00:11:09",
+ "measured_on_battery": true,
+ "photo_model": "converted_rn18",
+ "photo_timesteps": 256,
+ "torch_threads": 4,
+ "phases": [
+  {"phase": "idle", "seconds": 305.6, "mean_mw": 22034.0, "sd_mw": 1681.4479729430482, "samples": 56, "inferences": 0, "capacity_drop_mwh": 1848.0, "on_mains_any": false},
+  {"phase": "sensor_snn", "seconds": 301.5, "mean_mw": 26179.49090909091, "sd_mw": 3037.5184241729435, "samples": 55, "inferences": 192500, "capacity_drop_mwh": 2501.0, "on_mains_any": false},
+  {"phase": "idle_2", "seconds": 156.0, "mean_mw": 29268.89285714286, "sd_mw": 560.5080819657996, "samples": 28, "inferences": 0, "capacity_drop_mwh": 1402.0, "on_mains_any": false},
+  {"phase": "photo_snn", "seconds": 306.5, "mean_mw": 30161.722222222223, "sd_mw": 2261.2404201354448, "samples": 54, "inferences": 36, "capacity_drop_mwh": 2899.0, "on_mains_any": false}
+ ],
+ "idle_mw": 25651.446428571428,
+ "sensor_snn_extra_mj_per_inference": 0.8270410954629809,
+ "sensor_snn_ms_per_inference": 1.5662337662337662,
+ "photo_snn_extra_mj_per_inference": 38399.98696538802,
+ "photo_snn_ms_per_inference": 8513.888888888889
+}

@@ -1,0 +1,30 @@
+{
+ "ZONE_1": {
+  "start": "2000-04-20T00:00:00",
+  "th": [
+   0.625,
+   2.5,
+   0.625,
+   15.0
+  ],
+  "p_min": 0.99,
+  "k": 4,
+  "baseline_windows": 570,
+  "baseline_alerts_per_week": 4.72,
+  "learnt_at": "2000-04-27T00:00:00"
+ },
+ "ZONE_2": {
+  "start": "2000-02-20T00:00:00",
+  "th": [
+   0.625,
+   2.5,
+   0.75,
+   18.75
+  ],
+  "p_min": 0.99,
+  "k": 4,
+  "baseline_windows": 570,
+  "baseline_alerts_per_week": 4.72,
+  "learnt_at": "2000-02-27T00:00:00"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "device": "cpu",
+ "n": 200,
+ "timesteps": 15,
+ "cnn": {
+  "n": 200,
+  "acc": 0.975,
+  "ms_per_image": 26.3,
+  "params": 4020358,
+  "mb": 16.3,
+  "spike_rate": 1.0
+ },
+ "snn": {
+  "n": 200,
+  "acc": 0.695,
+  "ms_per_image": 152.0,
+  "params": 16833738,
+  "mb": 67.3,
+  "spike_rate": 0.0013
+ },
+ "note": "Batch-1 CPU latency; CNN rate 1.0 = dense baseline; SNN rate = measured output-spike fraction."
+}
