@@ -1,0 +1,13 @@
+{
+  "input": "sample_sensor_readings.csv",
+  "confusion_expected_vs_detected": {
+    "EVENT->EVENT": 1,
+    "NORMAL->NORMAL": 13
+  },
+  "normal_flagged_watch": 0,
+  "normal_total": 13,
+  "false_watch_rate_on_normal": 0.0,
+  "event_recall": 1.0,
+  "event_expected": 1,
+  "note": "Development-only eval. FIRST skipped. Invalid excluded like run_pipeline."
+}

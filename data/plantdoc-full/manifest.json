@@ -1,0 +1,10 @@
+{
+  "dataset": "plantdoc-full",
+  "hf_id": "geraldmc/plantdoc-full",
+  "revision": "v0.1.0",
+  "license": "CC BY 4.0",
+  "splits": {
+    "train": 2578
+  },
+  "downloaded_at": "2026-09-11T16:34:33"
+}

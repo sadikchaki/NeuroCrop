@@ -1,0 +1,17 @@
+timestamp,field_id,zone_id,crop_type,growth_stage,language,air_temp_c,relative_humidity_pct,soil_moisture_vwc_pct,soil_temperature_c,soil_ph,soil_ec_ms_cm,co2_ppm,par_umol_m2_s,leaf_wetness_pct,soil_moisture_depth_cm,soil_temperature_depth_cm,ec_measurement_type,ph_measurement_type,par_location,leaf_wetness_position,sensor_status,calibration_date,data_origin,scenario,expected_transition_state
+2026-09-06T06:00:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,25.0,65.0,35.0,24.0,6.5,1.2,420,300,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_baseline,FIRST
+2026-09-06T06:00:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.0,68.0,38.0,23.5,6.4,1.1,415,280,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_baseline,FIRST
+2026-09-06T06:15:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,25.2,64.0,34.8,24.1,6.5,1.21,425,310,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T06:15:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.2,67.5,37.8,23.6,6.4,1.1,418,290,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T06:30:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,34.0,40.0,24.0,29.5,6.5,1.22,430,320,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,heat_dry_event,EVENT
+2026-09-06T06:30:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.1,68.2,37.9,23.6,6.4,1.11,420,295,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T06:45:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,33.5,41.0,24.8,29.3,6.5,1.22,428,315,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,after_event,NORMAL
+2026-09-06T07:00:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,33.2,42.0,25.1,29.0,6.5,1.21,430,325,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,after_event,NORMAL
+2026-09-06T07:15:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,32.8,43.0,25.4,28.8,6.5,1.21,432,330,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,after_event,NORMAL
+2026-09-06T07:30:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,32.5,44.0,25.8,28.6,6.5,1.2,435,335,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,after_event,NORMAL
+2026-09-06T07:45:00,FARM_DEMO,ZONE_1,Tomato,vegetative,en,32.3,45.0,26.0,28.5,6.5,1.2,438,340,5,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,after_event,NORMAL
+2026-09-06T06:45:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.3,67.8,38.0,23.7,6.4,1.1,421,300,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T07:00:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.2,68.0,37.9,23.6,6.4,1.11,419,298,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T07:15:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.4,67.7,38.1,23.7,6.4,1.1,422,302,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T07:30:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.3,68.1,38.0,23.7,6.4,1.11,420,301,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
+2026-09-06T07:45:00,FARM_DEMO,ZONE_2,Tomato,vegetative,hi,24.5,67.9,38.2,23.8,6.4,1.1,423,303,8,15,15,soil_bulk_ec,soil_probe,canopy,mid_canopy,ok,2026-09-01,simulated,normal_transition,NORMAL
