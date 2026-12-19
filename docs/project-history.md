@@ -1128,3 +1128,9 @@ Authority: the original proposal's six objectives (quoted in `docs/requirements.
 - Fixed a date-dependent test (`tests/test_live_two_zones.py`: an observation recorded at "now" fell within 24 h of a fixed symptom time from 2026-12-19 on).
 - Added `.gitignore` (datasets, caches, big model weights, private conversation exports) and `README.md`. Git would hold 336 files, ~64 MB; largest file is the live photo model (45 MB). Big weights stay on disk only: back them up separately.
 - Tests: 74 passed, 9 skipped after the move.
+
+## 25.36 Published to GitHub (2026-12-19)
+
+- Repository: https://github.com/sadikchaki/NeuroCrop (branch `main`, SHA-256 object format). 27 topic commits on top of the GitHub initial commit (MIT licence).
+- `neurocrop_readme.md` moved to `docs/project-history.md` (this file); `scripts/README.md` indexes the scripts by area; root `README.md` rewritten with objectives, results and limits.
+- Fresh-clone check: tests that need the photo datasets (not in git) now skip via a `needs_data` marker (`tests/conftest.py`): 66 passed, 17 skipped on a clean clone; 74 passed, 9 skipped with the datasets.
