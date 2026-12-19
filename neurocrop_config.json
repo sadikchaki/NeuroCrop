@@ -1,0 +1,123 @@
+{
+  "live": {
+    "field_id": "FARM_1",
+    "crop_type": "Tomato",
+    "growth_stage": "vegetative",
+    "language": "hi",
+    "calibration_date": "",
+    "soil_raw_valid": [500, 3900],
+    "soil_calibration": {
+      "ZONE_1": {"dry_raw": 3200, "dry_vwc": 5.0, "wet_raw": 1400, "wet_vwc": 45.0},
+      "ZONE_2": {"dry_raw": 3200, "dry_vwc": 5.0, "wet_raw": 1400, "wet_vwc": 45.0}
+    },
+    "offline_after_s": 180,
+    "note": "soil_calibration values are PLACEHOLDERS until each sensor is calibrated (docs/hardware.md, step 4). soil_raw outside soil_raw_valid = disconnected/shorted probe."
+  },
+  "buffer_size": 10,
+  "post_event_length": 5,
+  "event_detection": {
+    "percentage_change_threshold": 20.0,
+    "watch_max_significant": 2,
+    "absolute_change_thresholds": [0.5, 2.0, 0.5, 15.0],
+    "per_crop": {
+      "Potato": {
+        "percentage_change_threshold": 15.0,
+        "absolute_change_thresholds": [0.5, 2.0, 0.5, 15.0],
+        "note": "Bridge-derived: NORMAL max 9.8% vs EVENT min 21.7% on air/RH/VWC. Unknown crops fall back to global."
+      }
+    },
+    "note": "Development-only threshold. A sensor counts only if BOTH % change and absolute change exceed guards. Order matches sensors list. The absolute guards are also the delta spike-encoding thresholds (scripts/spike_encode.py)."
+  },
+  "sensors": [
+    {"key": "air_temp_c", "label": "Air temperature", "unit": "°C", "minimum": 0, "maximum": 50,
+     "labels": {"hi": "हवा का तापमान", "mr": "हवेचे तापमान", "te": "గాలి ఉష్ణోగ్రత", "ja": "気温"}},
+    {"key": "relative_humidity_pct", "label": "Relative humidity", "unit": "%RH", "minimum": 0, "maximum": 100,
+     "labels": {"hi": "सापेक्ष आर्द्रता", "mr": "सापेक्ष आर्द्रता", "te": "సాపేక్ష ఆర్ద్రత", "ja": "相対湿度"}},
+    {"key": "soil_moisture_vwc_pct", "label": "Soil moisture", "unit": "VWC%", "minimum": 0, "maximum": 100,
+     "labels": {"hi": "मिट्टी की नमी", "mr": "मातीतील ओलावा", "te": "నేల తేమ", "ja": "土壌水分"}},
+    {"key": "co2_ppm", "label": "CO2", "unit": "ppm", "minimum": 0, "maximum": 5000,
+     "labels": {"hi": "CO2 (कार्बन डाइऑक्साइड)", "mr": "CO2 (कार्बन डायऑक्साइड)", "te": "CO2 (కార్బన్ డయాక్సైడ్)", "ja": "CO2濃度"}}
+  ],
+  "advisory_templates": {
+    "en": {
+      "event_review": "Zone {zone_id}: significant changes were detected in {sensors}. Inspect the zone and sensor installation before taking action.",
+      "watch_review": "Zone {zone_id}: minor changes in {sensors} — monitor only, no action needed. Escalate if repeated.",
+      "early_warning": "Zone {zone_id}: early stress warning — the sensor pattern is starting to look like heat/dry stress. Check the plants and soil moisture."
+    },
+    "hi": {
+      "event_review": "ज़ोन {zone_id}: {sensors} में महत्वपूर्ण बदलाव मिले। कोई कार्रवाई करने से पहले खेत और सेंसर की स्थिति जांचें।",
+      "watch_review": "ज़ोन {zone_id}: {sensors} में मामूली बदलाव — केवल निगरानी रखें, कोई कार्रवाई आवश्यक नहीं। दोहराए जाने पर सूचित करें।",
+      "early_warning": "ज़ोन {zone_id}: प्रारंभिक तनाव चेतावनी — सेंसर पैटर्न गर्मी/सूखे के तनाव जैसा दिखने लगा है। पौधों और मिट्टी की नमी की जाँच करें।"
+    },
+    "mr": {
+      "event_review": "झोन {zone_id}: {sensors} मध्ये महत्त्वाचे बदल आढळले. कोणतीही कृती करण्यापूर्वी शेत आणि सेन्सरची स्थिती तपासा.",
+      "watch_review": "झोन {zone_id}: {sensors} मध्ये किरकोळ बदल — फक्त निरीक्षण करा, कोणतीही कृती आवश्यक नाही. पुन्हा घडल्यास कळवा.",
+      "early_warning": "झोन {zone_id}: लवकर ताण इशारा — सेन्सर पॅटर्न उष्णता/कोरडेपणाच्या ताणासारखा दिसू लागला आहे. झाडे आणि मातीतील ओलावा तपासा."
+    },
+    "te": {
+      "event_review": "జోన్ {zone_id}: {sensors} లో గమనార్హమైన మార్పులు కనిపించాయి. చర్య తీసుకునే ముందు పొలం మరియు సెన్సర్ పరిస్థితిని తనిఖీ చేయండి.",
+      "watch_review": "జోన్ {zone_id}: {sensors} లో చిన్న మార్పులు — పర్యవేక్షణ మాత్రమే, చర్య అవసరం లేదు. పునరావృతమైతే తెలియజేయండి.",
+      "early_warning": "జోన్ {zone_id}: ముందస్తు ఒత్తిడి హెచ్చరిక — సెన్సర్ నమూనా వేడి/పొడి ఒత్తిడిలా కనిపిస్తోంది. మొక్కలను మరియు నేల తేమను తనిఖీ చేయండి."
+    },
+    "ja": {
+      "event_review": "ゾーン{zone_id}: {sensors}に大きな変化が検出されました。対応する前に圃場とセンサーの状態を確認してください。",
+      "watch_review": "ゾーン{zone_id}: {sensors}に軽微な変化 — 監視のみ、対応不要。繰り返す場合は報告してください。",
+      "early_warning": "ゾーン{zone_id}: 早期ストレス警告 — センサーのパターンが高温・乾燥ストレスに近づいています。植物と土壌水分を確認してください。"
+    }
+  },
+  "image_assessment": {
+    "uncertain_below": 0.6,
+    "humid_risk_rh_pct": 85.0,
+    "note": "uncertain_below: SNN softmax confidence under which no diagnosis is shown. humid_risk_rh_pct: common fungal-risk heuristic (not field-validated) used by decision-level fusion.",
+    "classes": {
+      "Tomato___Bacterial_spot": {"kind": "disease", "name": {"en": "bacterial spot", "hi": "बैक्टीरियल धब्बा रोग", "mr": "जिवाणूजन्य ठिपके रोग", "te": "బాక్టీరియల్ మచ్చ తెగులు"}},
+      "Tomato___Early_blight": {"kind": "disease", "name": {"en": "early blight", "hi": "अगेती झुलसा (अर्ली ब्लाइट)", "mr": "लवकर करपा (अर्ली ब्लाइट)", "te": "ముందస్తు ఆకు ఎండు తెగులు (అర్లీ బ్లైట్)"}},
+      "Tomato___Late_blight": {"kind": "disease", "name": {"en": "late blight", "hi": "पछेती झुलसा (लेट ब्लाइट)", "mr": "उशिरा करपा (लेट ब्लाइट)", "te": "ఆలస్య ఆకు ఎండు తెగులు (లేట్ బ్లైట్)"}},
+      "Tomato___Leaf_Mold": {"kind": "disease", "name": {"en": "leaf mold", "hi": "पत्ती फफूंद (लीफ मोल्ड)", "mr": "पानांवरील बुरशी (लीफ मोल्ड)", "te": "ఆకు బూజు (లీఫ్ మోల్డ్)"}},
+      "Tomato___Septoria_leaf_spot": {"kind": "disease", "name": {"en": "Septoria leaf spot", "hi": "सेप्टोरिया पत्ती धब्बा", "mr": "सेप्टोरिया पानावरील ठिपके", "te": "సెప్టోరియా ఆకు మచ్చ"}},
+      "Tomato___Spider_mites Two-spotted_spider_mite": {"kind": "pest", "name": {"en": "spider mites", "hi": "लाल मकड़ी (स्पाइडर माइट)", "mr": "कोळी कीड (स्पायडर माइट)", "te": "ఎర్ర నల్లి (స్పైడర్ మైట్)"}},
+      "Tomato___Target_Spot": {"kind": "disease", "name": {"en": "target spot", "hi": "टारगेट स्पॉट रोग", "mr": "टार्गेट स्पॉट रोग", "te": "టార్గెట్ స్పాట్ తెగులు"}},
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {"kind": "virus", "name": {"en": "yellow leaf curl virus", "hi": "पीली पत्ती मोड़ वायरस", "mr": "पिवळा पर्णगुच्छ विषाणू", "te": "పసుపు ఆకు ముడత వైరస్"}},
+      "Tomato___Tomato_mosaic_virus": {"kind": "virus", "name": {"en": "mosaic virus", "hi": "मोज़ेक वायरस", "mr": "मोझॅक विषाणू", "te": "మొజాయిక్ వైరస్"}},
+      "Tomato___healthy": {"kind": "healthy", "name": {"en": "healthy", "hi": "स्वस्थ", "mr": "निरोगी", "te": "ఆరోగ్యకరం"}}
+    },
+    "templates": {
+      "en": {
+        "disease": "Zone {zone_id}: possible {name} on leaf photo ({conf}% sure). Remove badly affected leaves, keep leaves dry when watering, and confirm with your KVK or agriculture officer before any spray.",
+        "virus": "Zone {zone_id}: possible {name} on leaf photo ({conf}% sure). Remove infected plants, use yellow sticky traps for whitefly/aphids, and confirm with your KVK or agriculture officer.",
+        "pest": "Zone {zone_id}: possible pest infestation — {name} ({conf}% sure). Check the underside of leaves and spray plain water there; ask your KVK before using any pesticide.",
+        "healthy": "Zone {zone_id}: leaf photo looks healthy ({conf}% sure). Continue routine monitoring.",
+        "uncertain": "Zone {zone_id}: photo result is uncertain ({conf}%). Take a clear photo of one leaf on a plain background, or inspect the plants yourself.",
+        "humid_risk": "High humidity in this zone favours leaf disease spread — act soon.",
+        "sensor_stress": "Sensors also show stress in this zone — check watering."
+      },
+      "hi": {
+        "disease": "ज़ोन {zone_id}: पत्ती की फोटो में संभवतः {name} ({conf}% निश्चितता)। अधिक प्रभावित पत्तियाँ हटा दें, सिंचाई करते समय पत्तियाँ सूखी रखें, और किसी भी छिड़काव से पहले अपने KVK या कृषि अधिकारी से पुष्टि करें।",
+        "virus": "ज़ोन {zone_id}: पत्ती की फोटो में संभवतः {name} ({conf}% निश्चितता)। संक्रमित पौधे हटा दें, सफेद मक्खी/माहू के लिए पीले चिपचिपे ट्रैप लगाएँ, और अपने KVK या कृषि अधिकारी से पुष्टि करें।",
+        "pest": "ज़ोन {zone_id}: संभावित कीट प्रकोप — {name} ({conf}% निश्चितता)। पत्तियों के निचले हिस्से की जाँच करें और वहाँ सादा पानी छिड़कें; कोई भी कीटनाशक इस्तेमाल करने से पहले KVK से पूछें।",
+        "healthy": "ज़ोन {zone_id}: पत्ती की फोटो स्वस्थ दिखती है ({conf}% निश्चितता)। नियमित निगरानी जारी रखें।",
+        "uncertain": "ज़ोन {zone_id}: फोटो का परिणाम अनिश्चित है ({conf}%)। सादे पृष्ठभूमि पर एक पत्ती की साफ़ फोटो लें, या पौधों की स्वयं जाँच करें।",
+        "humid_risk": "इस ज़ोन में अधिक नमी रोग फैलने के लिए अनुकूल है — जल्द कार्रवाई करें।",
+        "sensor_stress": "सेंसर भी इस ज़ोन में तनाव दिखा रहे हैं — सिंचाई की जाँच करें।"
+      },
+      "mr": {
+        "disease": "झोन {zone_id}: पानाच्या फोटोमध्ये संभाव्य {name} ({conf}% खात्री). जास्त बाधित पाने काढून टाका, पाणी देताना पाने कोरडी ठेवा, आणि कोणतीही फवारणी करण्यापूर्वी आपल्या KVK किंवा कृषी अधिकाऱ्याकडून खात्री करा.",
+        "virus": "झोन {zone_id}: पानाच्या फोटोमध्ये संभाव्य {name} ({conf}% खात्री). बाधित झाडे काढून टाका, पांढरी माशी/मावा यासाठी पिवळे चिकट सापळे लावा, आणि आपल्या KVK किंवा कृषी अधिकाऱ्याकडून खात्री करा.",
+        "pest": "झोन {zone_id}: संभाव्य कीड प्रादुर्भाव — {name} ({conf}% खात्री). पानांच्या खालच्या बाजूची तपासणी करा आणि तिथे साधे पाणी फवारा; कोणतेही कीटकनाशक वापरण्यापूर्वी KVK ला विचारा.",
+        "healthy": "झोन {zone_id}: पानाचा फोटो निरोगी दिसतो ({conf}% खात्री). नियमित निरीक्षण सुरू ठेवा.",
+        "uncertain": "झोन {zone_id}: फोटोचा निकाल अनिश्चित आहे ({conf}%). साध्या पार्श्वभूमीवर एका पानाचा स्पष्ट फोटो घ्या, किंवा झाडांची स्वतः तपासणी करा.",
+        "humid_risk": "या झोनमधील जास्त आर्द्रता रोग पसरण्यास पोषक आहे — लवकर कृती करा.",
+        "sensor_stress": "सेन्सर देखील या झोनमध्ये ताण दाखवत आहेत — पाणी देण्याची तपासणी करा."
+      },
+      "te": {
+        "disease": "జోన్ {zone_id}: ఆకు ఫోటోలో {name} ఉండవచ్చు ({conf}% నమ్మకం). బాగా దెబ్బతిన్న ఆకులను తీసివేయండి, నీరు పెట్టేటప్పుడు ఆకులను పొడిగా ఉంచండి, ఏదైనా పిచికారీ చేసే ముందు మీ KVK లేదా వ్యవసాయ అధికారితో నిర్ధారించుకోండి.",
+        "virus": "జోన్ {zone_id}: ఆకు ఫోటోలో {name} ఉండవచ్చు ({conf}% నమ్మకం). సోకిన మొక్కలను తీసివేయండి, తెల్లదోమ/పేనుబంక కోసం పసుపు జిగురు అట్టలు వాడండి, మీ KVK లేదా వ్యవసాయ అధికారితో నిర్ధారించుకోండి.",
+        "pest": "జోన్ {zone_id}: పురుగు ఆశించే అవకాశం — {name} ({conf}% నమ్మకం). ఆకుల అడుగు భాగాన్ని పరిశీలించి అక్కడ సాధారణ నీటిని పిచికారీ చేయండి; ఏదైనా పురుగుమందు వాడే ముందు KVK ని అడగండి.",
+        "healthy": "జోన్ {zone_id}: ఆకు ఫోటో ఆరోగ్యంగా కనిపిస్తోంది ({conf}% నమ్మకం). సాధారణ పర్యవేక్షణ కొనసాగించండి.",
+        "uncertain": "జోన్ {zone_id}: ఫోటో ఫలితం అనిశ్చితంగా ఉంది ({conf}%). సాదా నేపథ్యంపై ఒక ఆకు స్పష్టమైన ఫోటో తీయండి, లేదా మొక్కలను మీరే పరిశీలించండి.",
+        "humid_risk": "ఈ జోన్‌లో అధిక తేమ తెగులు వ్యాప్తికి అనుకూలం — త్వరగా చర్య తీసుకోండి.",
+        "sensor_stress": "సెన్సర్లు కూడా ఈ జోన్‌లో ఒత్తిడిని చూపుతున్నాయి — నీటి పారుదలను తనిఖీ చేయండి."
+      }
+    }
+  }
+}

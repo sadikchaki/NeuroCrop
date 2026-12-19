@@ -1,0 +1,16 @@
+# NeuroCrop runtime (laptop): live system, pipeline, SNN inference, tests.
+# Versions = those verified on Windows Python 3.13 (2026-12-16), CPU only.
+numpy>=2.2
+torch>=2.8          # CPU build is enough for inference and the sensor SNN
+torchvision>=0.23
+snntorch==0.9.4
+pillow>=11
+pyserial>=3.5       # ESP32 nodes over USB serial (neurocrop_live.py)
+spikingjelly==0.0.0.0.14  # loads the converted spiking ResNet-18 photo model (else small fallback SNN)
+nir==1.0.8        # optional: export the sensor SNN for neuromorphic chips (scripts/export_nir.py)
+pytest>=9
+
+# Optional, research/training only (installed in the WSL venvs, not needed for the demo):
+#   pcse          -> pcse_bridge.py (WOFOST crop simulator; needs ~/.pcse/pcse.db)
+#   datasets      -> PlantDoc from HF cache: finetune_transfer/eval_transfer/finetune_field/eval_field/multimodal_snn features
+#   pandas        -> scripts/fetch_datasets.py
