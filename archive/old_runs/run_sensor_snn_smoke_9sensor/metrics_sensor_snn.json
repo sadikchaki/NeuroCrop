@@ -1,0 +1,36 @@
+{
+ "model": "sensor-snn-lif-9-64-32-2",
+ "window": 8,
+ "windows_n": 281,
+ "positives": 8,
+ "train_n": 32,
+ "val_n": 57,
+ "best_val_f1": 0.06779661016949151,
+ "final_val_recall": 1.0,
+ "final_val_precision": 0.03508771929824561,
+ "mean_spike_rate": 0.0316162109375,
+ "params": 2786,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.7663790583610535,
+   "val_acc": 0.03508771929824561,
+   "val_precision": 0.03508771929824561,
+   "val_recall": 1.0,
+   "val_f1": 0.06779661016949151,
+   "spike_rate": 0.031453450520833336,
+   "minutes": 0.004649472236633301
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7471736669540405,
+   "val_acc": 0.03508771929824561,
+   "val_precision": 0.03508771929824561,
+   "val_recall": 1.0,
+   "val_f1": 0.06779661016949151,
+   "spike_rate": 0.0316162109375,
+   "minutes": 0.00019591252009073894
+  }
+ ],
+ "note": "Stratified split leaks overlapping windows (POC, not a claim)."
+}

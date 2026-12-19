@@ -1,0 +1,12 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/2578 [00:00<?, ? examples/s]Generating train split:   4%|▍         | 100/2578 [00:00<00:05, 436.36 examples/s]Generating train split:   8%|▊         | 200/2578 [00:00<00:03, 638.52 examples/s]Generating train split:  12%|█▏        | 300/2578 [00:00<00:03, 621.14 examples/s]Generating train split:  16%|█▌        | 400/2578 [00:00<00:03, 600.50 examples/s]Generating train split:  27%|██▋       | 700/2578 [00:00<00:01, 984.30 examples/s]Generating train split:  31%|███       | 800/2578 [00:01<00:02, 839.86 examples/s]Generating train split:  43%|████▎     | 1100/2578 [00:01<00:01, 1129.20 examples/s]Generating train split:  54%|█████▍    | 1389/2578 [00:01<00:01, 955.76 examples/s] Generating train split:  66%|██████▌   | 1689/2578 [00:01<00:00, 1135.60 examples/s]Generating train split:  73%|███████▎  | 1889/2578 [00:01<00:00, 1080.77 examples/s]Generating train split:  89%|████████▉ | 2289/2578 [00:02<00:00, 1226.78 examples/s]Generating train split: 100%|██████████| 2578/2578 [00:02<00:00, 1433.68 examples/s]Generating train split: 100%|██████████| 2578/2578 [00:02<00:00, 1086.82 examples/s]
+{
+  "dataset": "plantdoc-full",
+  "hf_id": "geraldmc/plantdoc-full",
+  "revision": "v0.1.0",
+  "license": "CC BY 4.0",
+  "splits": {
+    "train": 2578
+  },
+  "downloaded_at": "2026-09-11T16:34:33"
+}

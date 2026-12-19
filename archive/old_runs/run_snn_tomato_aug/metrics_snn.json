@@ -1,0 +1,95 @@
+{
+ "model": "spiking-cnn-lif",
+ "labels": [
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "epochs": 10,
+ "timesteps": 15,
+ "augment": true,
+ "val_accuracy": 0.6057374034571533,
+ "mean_spike_rate": 0.051645703511232724,
+ "params": 16833738,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 3.4903681319975934,
+   "val_acc": 0.4685546156675248,
+   "spike_rate": 0.04190469620670361,
+   "minutes": 79.55996509393056
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.6193282365062511,
+   "val_acc": 0.5836704670834866,
+   "spike_rate": 0.04345773260671281,
+   "minutes": 77.64512339433034
+  },
+  {
+   "epoch": 3,
+   "train_loss": 1.8034230923965988,
+   "val_acc": 0.504965060684075,
+   "spike_rate": 0.03774211103190845,
+   "minutes": 85.02011136213939
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.9769102862397796,
+   "val_acc": 0.42515630746598015,
+   "spike_rate": 0.04375114013505331,
+   "minutes": 89.52357627550761
+  },
+  {
+   "epoch": 5,
+   "train_loss": 1.8420870866990908,
+   "val_acc": 0.5498344979771975,
+   "spike_rate": 0.04595706193903439,
+   "minutes": 83.28125241597493
+  },
+  {
+   "epoch": 6,
+   "train_loss": 1.7642310807394777,
+   "val_acc": 0.5376976829716807,
+   "spike_rate": 0.04691485203154821,
+   "minutes": 109.0952548066775
+  },
+  {
+   "epoch": 7,
+   "train_loss": 1.5583451302081377,
+   "val_acc": 0.6057374034571533,
+   "spike_rate": 0.04864801060804648,
+   "minutes": 88.41832293272019
+  },
+  {
+   "epoch": 8,
+   "train_loss": 1.4451992782871363,
+   "val_acc": 0.5586612725266642,
+   "spike_rate": 0.049106977243287574,
+   "minutes": 82.2757290204366
+  },
+  {
+   "epoch": 9,
+   "train_loss": 1.9478403636995867,
+   "val_acc": 0.5090106656859139,
+   "spike_rate": 0.05121478994688312,
+   "minutes": 72.83173167705536
+  },
+  {
+   "epoch": 10,
+   "train_loss": 1.654206450705807,
+   "val_acc": 0.5899227657226922,
+   "spike_rate": 0.051645703511232724,
+   "minutes": 78.04668054580688
+  }
+ ],
+ "heldout_test_n": 2734,
+ "note": "Same leaf splits as CNN baseline; test split untouched."
+}

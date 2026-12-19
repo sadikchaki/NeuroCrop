@@ -1,0 +1,4 @@
+classes=10 train=12707 val=2719 test=2734 steps=15
+resumed at epoch 5 (best_acc=0.8444)
+epoch 5/5 loss=0.303 val_acc=0.913 spike_rate=0.0003 (4.2 min)
+best val_acc=0.9128 params=72906 -> run_snn_gap

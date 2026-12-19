@@ -1,0 +1,7 @@
+classes=10 train=12707 val=2719 test=2734 steps=15
+epoch 1/5 loss=3.090 val_acc=0.580 spike_rate=0.0002 (71.9 min)
+epoch 2/5 loss=1.515 val_acc=0.516 spike_rate=0.0001 (101.3 min)
+epoch 3/5 loss=1.508 val_acc=0.542 spike_rate=0.0006 (73.3 min)
+epoch 4/5 loss=1.412 val_acc=0.615 spike_rate=0.0001 (73.1 min)
+epoch 5/5 loss=1.283 val_acc=0.709 spike_rate=0.0001 (81.1 min)
+best val_acc=0.7091 params=16833738 -> run_snn_tomato

@@ -1,0 +1,7 @@
+{
+ "model": "resnet18-converted-if",
+ "timesteps": 512,
+ "protocol": "plantvillage-train -> plantdoc-test, no retraining",
+ "n": 69,
+ "accuracy": 0.3188405797101449
+}

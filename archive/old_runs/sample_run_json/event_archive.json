@@ -1,0 +1,335 @@
+[
+  {
+    "event_id": 1,
+    "field_id": "FARM_DEMO",
+    "zone_id": "ZONE_1",
+    "crop_type": "Tomato",
+    "growth_stage": "vegetative",
+    "language": "en",
+    "event_timestamp": "2026-09-06T06:30:00",
+    "change_vector": [
+      8.8,
+      -24.0,
+      -10.799999999999997,
+      5.399999999999999,
+      0.0,
+      0.010000000000000009,
+      5.0,
+      10.0,
+      0.0
+    ],
+    "percentage_change": [
+      34.920634920634924,
+      37.5,
+      31.034482758620683,
+      22.40663900414937,
+      0.0,
+      0.8264462809917362,
+      1.1764705882352942,
+      3.225806451612903,
+      0.0
+    ],
+    "significant_mask": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false
+    ],
+    "context": {
+      "before_event": [
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T06:00:00",
+          "sensor_vector": [
+            25.0,
+            65.0,
+            35.0,
+            24.0,
+            6.5,
+            1.2,
+            420.0,
+            300.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "normal_baseline",
+            "expected_transition_state": "FIRST"
+          }
+        },
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T06:15:00",
+          "sensor_vector": [
+            25.2,
+            64.0,
+            34.8,
+            24.1,
+            6.5,
+            1.21,
+            425.0,
+            310.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "normal_transition",
+            "expected_transition_state": "NORMAL"
+          }
+        }
+      ],
+      "event": [
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T06:30:00",
+          "sensor_vector": [
+            34.0,
+            40.0,
+            24.0,
+            29.5,
+            6.5,
+            1.22,
+            430.0,
+            320.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "heat_dry_event",
+            "expected_transition_state": "EVENT"
+          }
+        }
+      ],
+      "after_event": [
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T06:45:00",
+          "sensor_vector": [
+            33.5,
+            41.0,
+            24.8,
+            29.3,
+            6.5,
+            1.22,
+            428.0,
+            315.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "after_event",
+            "expected_transition_state": "NORMAL"
+          }
+        },
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T07:00:00",
+          "sensor_vector": [
+            33.2,
+            42.0,
+            25.1,
+            29.0,
+            6.5,
+            1.21,
+            430.0,
+            325.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "after_event",
+            "expected_transition_state": "NORMAL"
+          }
+        },
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T07:15:00",
+          "sensor_vector": [
+            32.8,
+            43.0,
+            25.4,
+            28.8,
+            6.5,
+            1.21,
+            432.0,
+            330.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "after_event",
+            "expected_transition_state": "NORMAL"
+          }
+        },
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T07:30:00",
+          "sensor_vector": [
+            32.5,
+            44.0,
+            25.8,
+            28.6,
+            6.5,
+            1.2,
+            435.0,
+            335.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "after_event",
+            "expected_transition_state": "NORMAL"
+          }
+        },
+        {
+          "field_id": "FARM_DEMO",
+          "zone_id": "ZONE_1",
+          "crop_type": "Tomato",
+          "timestamp": "2026-09-06T07:45:00",
+          "sensor_vector": [
+            32.3,
+            45.0,
+            26.0,
+            28.5,
+            6.5,
+            1.2,
+            438.0,
+            340.0,
+            5.0
+          ],
+          "valid": true,
+          "validation_errors": [],
+          "metadata": {
+            "growth_stage": "vegetative",
+            "language": "en",
+            "soil_moisture_depth_cm": 15,
+            "soil_temperature_depth_cm": 15,
+            "ec_measurement_type": "soil_bulk_ec",
+            "ph_measurement_type": "soil_probe",
+            "par_location": "canopy",
+            "leaf_wetness_position": "mid_canopy",
+            "sensor_status": "ok",
+            "calibration_date": "2026-09-01",
+            "data_origin": "simulated",
+            "scenario": "after_event",
+            "expected_transition_state": "NORMAL"
+          }
+        }
+      ]
+    },
+    "remaining_after_observations": 0,
+    "complete": true,
+    "cut_short": false,
+    "advisory": {
+      "event_id": 1,
+      "language": "en",
+      "urgency": "review soon",
+      "confidence": "development only",
+      "action": "Inspect the zone and sensor installation before acting.",
+      "message": "Zone ZONE_1: significant changes were detected in Air temperature, Relative humidity, Soil moisture, Soil temperature. Inspect the zone and sensor installation before taking action."
+    }
+  }
+]

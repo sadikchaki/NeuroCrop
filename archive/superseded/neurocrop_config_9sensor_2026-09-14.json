@@ -1,0 +1,51 @@
+{
+  "buffer_size": 10,
+  "post_event_length": 5,
+  "event_detection": {
+    "percentage_change_threshold": 20.0,
+    "watch_max_significant": 2,
+    "absolute_change_thresholds": [0.5, 2.0, 0.5, 0.5, 0.1, 0.05, 15.0, 160.0, 3.0],
+    "par_night_threshold": 20.0,
+    "per_crop": {
+      "Potato": {
+        "percentage_change_threshold": 15.0,
+        "absolute_change_thresholds": [0.5, 2.0, 0.5, 0.5, 0.1, 0.05, 15.0, 160.0, 85.0],
+        "note": "Bridge-derived: NORMAL max 9.8% vs EVENT min 21.7% on air/RH/VWC/soilT; leaf 85.0 silences rain-driven 5<->85 flips (38 false, 0 true leaf contributions). Unknown crops fall back to global."
+      }
+    },
+    "note": "Development-only threshold. A sensor counts only if BOTH % change and absolute change exceed guards. Order matches sensors list. Absolute guards suppress tiny-noise % blowups (e.g. leaf 5->2.5) and PAR night flicker (0->5)."
+  },
+  "sensors": [
+    {"key": "air_temp_c", "label": "Air temperature", "unit": "°C", "minimum": 0, "maximum": 50},
+    {"key": "relative_humidity_pct", "label": "Relative humidity", "unit": "%RH", "minimum": 0, "maximum": 100},
+    {"key": "soil_moisture_vwc_pct", "label": "Soil moisture", "unit": "VWC%", "minimum": 0, "maximum": 100},
+    {"key": "soil_temperature_c", "label": "Soil temperature", "unit": "°C", "minimum": 0, "maximum": 50},
+    {"key": "soil_ph", "label": "Soil pH", "unit": "pH", "minimum": 0, "maximum": 14},
+    {"key": "soil_ec_ms_cm", "label": "Soil EC", "unit": "mS/cm", "minimum": 0, "maximum": 20},
+    {"key": "co2_ppm", "label": "CO2", "unit": "ppm", "minimum": 0, "maximum": 5000},
+    {"key": "par_umol_m2_s", "label": "PAR", "unit": "µmol/m²/s", "minimum": 0, "maximum": 2500},
+    {"key": "leaf_wetness_pct", "label": "Leaf wetness", "unit": "%", "minimum": 0, "maximum": 100}
+  ],
+  "advisory_templates": {
+    "en": {
+      "event_review": "Zone {zone_id}: significant changes were detected in {sensors}. Inspect the zone and sensor installation before taking action.",
+      "watch_review": "Zone {zone_id}: minor changes in {sensors} — monitor only, no action needed. Escalate if repeated."
+    },
+    "hi": {
+      "event_review": "ज़ोन {zone_id}: {sensors} में महत्वपूर्ण बदलाव मिले। कोई कार्रवाई करने से पहले खेत और सेंसर की स्थिति जांचें।",
+      "watch_review": "ज़ोन {zone_id}: {sensors} में मामूली बदलाव — केवल निगरानी रखें, कोई कार्रवाई आवश्यक नहीं। दोहराए जाने पर सूचित करें।"
+    },
+    "mr": {
+      "event_review": "झोन {zone_id}: {sensors} मध्ये महत्त्वाचे बदल आढळले. कोणतीही कृती करण्यापूर्वी शेत आणि सेन्सरची स्थिती तपासा.",
+      "watch_review": "झोन {zone_id}: {sensors} मध्ये किरकोळ बदल — फक्त निरीक्षण करा, कोणतीही कृती आवश्यक नाही. पुन्हा घडल्यास कळवा."
+    },
+    "te": {
+      "event_review": "జోన్ {zone_id}: {sensors} లో గమనార్హమైన మార్పులు కనిపించాయి. చర్య తీసుకునే ముందు పొలం మరియు సెన్సర్ పరిస్థితిని తనిఖీ చేయండి.",
+      "watch_review": "జోన్ {zone_id}: {sensors} లో చిన్న మార్పులు — పర్యవేక్షణ మాత్రమే, చర్య అవసరం లేదు. పునరావృతమైతే తెలియజేయండి."
+    },
+    "ja": {
+      "event_review": "ゾーン{zone_id}: {sensors}に大きな変化が検出されました。対応する前に圃場とセンサーの状態を確認してください。",
+      "watch_review": "ゾーン{zone_id}: {sensors}に軽微な変化 — 監視のみ、対応不要。繰り返す場合は報告してください。"
+    }
+  }
+}

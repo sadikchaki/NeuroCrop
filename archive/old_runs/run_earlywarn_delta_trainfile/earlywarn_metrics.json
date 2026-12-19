@@ -1,0 +1,129 @@
+{
+ "csv": "earlywarn_bridge.csv",
+ "weights": "run_sensor_snn_delta\\best_sensor_snn.pt",
+ "horizon_steps": 16,
+ "events": [
+  {
+   "onset": "2000-05-18T09:00:00",
+   "prodrome_min": 120,
+   "lead_min": 120,
+   "fires": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "onset": "2000-05-19T16:30:00",
+   "prodrome_min": 120,
+   "lead_min": 90,
+   "fires": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "onset": "2000-05-20T13:00:00",
+   "prodrome_min": 120,
+   "lead_min": 120,
+   "fires": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "onset": "2000-05-21T07:15:00",
+   "prodrome_min": 120,
+   "lead_min": 90,
+   "fires": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "onset": "2000-05-23T18:45:00",
+   "prodrome_min": 120,
+   "lead_min": 105,
+   "fires": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "false_alarms": {
+  "far_windows": 9,
+  "clean_windows": 585,
+  "far_rate": 0.015384615384615385
+ },
+ "events_warned": 5,
+ "mean_lead_min": 105.0
+}

@@ -1,0 +1,4 @@
+| method | params | ops/window | est. energy (pJ) | holdout | s01_new_weather | s02_exp_ramp | s03_sigmoid_ramp | s04_short_ramp | s05_long_ramp | s06_mild_stress | s07_monsoon | s08_typhoon | s09_slow_12h | s10_abrupt |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| threshold | 0 | 4 compare | - | 0.0/5, 0m, FAR 0.3% | 0.0/5, 0m, FAR 0.0% | 0.0/5, 0m, FAR 0.2% | 0.0/5, 0m, FAR 0.0% | 2.0/5, 6m, FAR 0.2% | 0.0/5, 0m, FAR 0.4% | 0.0/5, 0m, FAR 0.5% | 0.0/5, 0m, FAR 0.5% | 0.0/5, 0m, FAR 0.2% | 0.0/5, 0m, FAR 0.3% | 0.0/5, 0m, FAR 0.0% |
+| snn_sod | 2722 | 1575 AC | 1417 | 5.0/5, 114m, FAR 3.7% | 5.0/5, 116m, FAR 4.0% | 5.0/5, 92m, FAR 2.5% | 5.0/5, 93m, FAR 3.9% | 5.0/5, 56m, FAR 5.1% | 5.0/5, 225m, FAR 2.4% | 5.0/5, 101m, FAR 3.3% | 5.0/5, 116m, FAR 3.3% | 5.0/5, 113m, FAR 3.0% | 4.0/5, 101m, FAR 3.0% | 0.0/5, 0m, FAR 3.1% |

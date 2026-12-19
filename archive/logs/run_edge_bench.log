@@ -1,0 +1,1 @@
+cnn 26ms/img acc=0.975 | snn 152ms/img acc=0.695 rate=0.0013 -> run_edge_bench

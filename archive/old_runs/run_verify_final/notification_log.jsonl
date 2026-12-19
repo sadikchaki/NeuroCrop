@@ -1,0 +1,1 @@
+{"event_id": 1, "language": "en", "urgency": "review soon", "confidence": "development only", "action": "Inspect the zone and sensor installation before acting.", "message": "Zone ZONE_1: significant changes were detected in Air temperature, Relative humidity, Soil moisture, Soil temperature. Inspect the zone and sensor installation before taking action."}

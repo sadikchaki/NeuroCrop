@@ -1,0 +1,31 @@
+{
+ "model": "spiking-cnn-lif",
+ "labels": [
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "epochs": 1,
+ "timesteps": 15,
+ "val_accuracy": 0.4375,
+ "mean_spike_rate": 0.01306640625,
+ "params": 16833738,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 21.808781921863556,
+   "val_acc": 0.4375,
+   "spike_rate": 0.01306640625,
+   "minutes": 2.8847033739089967
+  }
+ ],
+ "heldout_test_n": 2734,
+ "note": "Same leaf splits as CNN baseline; test split untouched."
+}

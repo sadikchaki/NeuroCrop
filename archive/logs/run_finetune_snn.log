@@ -1,0 +1,13 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+model=snn train=611 val=66 lr=5e-05
+epoch 1/10 loss=7.645 val_acc=0.197 (3.8 min)
+epoch 2/10 loss=4.924 val_acc=0.182 (3.6 min)
+epoch 3/10 loss=4.118 val_acc=0.182 (3.8 min)
+epoch 4/10 loss=3.454 val_acc=0.212 (3.5 min)
+epoch 5/10 loss=2.919 val_acc=0.227 (3.8 min)
+epoch 6/10 loss=2.501 val_acc=0.227 (3.8 min)
+epoch 7/10 loss=2.205 val_acc=0.197 (3.5 min)
+epoch 8/10 loss=1.928 val_acc=0.197 (3.6 min)
+epoch 9/10 loss=1.721 val_acc=0.227 (3.5 min)
+epoch 10/10 loss=1.473 val_acc=0.197 (3.5 min)
+best val_acc=0.2273 -> run_finetune_snn

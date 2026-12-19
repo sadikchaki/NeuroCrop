@@ -1,0 +1,10 @@
+train=13733 (+1026 D5) val=2719 test=2734 device=cuda
+epoch 1/8 loss=0.372 val_acc=0.9599 (1.4 min)
+epoch 2/8 loss=0.137 val_acc=0.9864 (1.2 min)
+epoch 3/8 loss=0.108 val_acc=0.9801 (1.3 min)
+epoch 4/8 loss=0.087 val_acc=0.9868 (1.3 min)
+epoch 5/8 loss=0.083 val_acc=0.9809 (1.3 min)
+epoch 6/8 loss=0.065 val_acc=0.9794 (1.2 min)
+epoch 7/8 loss=0.067 val_acc=0.9853 (1.2 min)
+epoch 8/8 loss=0.060 val_acc=0.9857 (1.2 min)
+best val=0.9868 TEST=0.9824 -> run_teacher_tomato

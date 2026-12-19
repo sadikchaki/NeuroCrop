@@ -1,0 +1,5 @@
+/home/xyarsadik/.venvs/neurocrop-cu126/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  0%|          | 0/13 [00:00<?, ?it/s]  8%|▊         | 1/13 [00:00<00:05,  2.31it/s] 15%|█▌        | 2/13 [00:00<00:04,  2.51it/s] 23%|██▎       | 3/13 [00:01<00:03,  2.52it/s] 31%|███       | 4/13 [00:01<00:03,  2.77it/s] 38%|███▊      | 5/13 [00:01<00:02,  2.78it/s] 46%|████▌     | 6/13 [00:02<00:02,  2.73it/s] 54%|█████▍    | 7/13 [00:02<00:02,  2.77it/s] 62%|██████▏   | 8/13 [00:02<00:01,  2.69it/s] 69%|██████▉   | 9/13 [00:03<00:01,  2.80it/s] 77%|███████▋  | 10/13 [00:03<00:01,  2.87it/s] 85%|████████▍ | 11/13 [00:03<00:00,  2.89it/s] 92%|█████████▏| 12/13 [00:04<00:00,  2.85it/s]100%|██████████| 13/13 [00:04<00:00,  3.33it/s]100%|██████████| 13/13 [00:04<00:00,  2.87it/s]
+conv 586ms/img acc=0.975 T=128 -> run_edge_bench_gpu
+cnn 20ms/img acc=0.975 | snn 37ms/img acc=0.695 rate=0.0013 -> run_edge_bench_gpu

@@ -1,0 +1,10 @@
+train=13733 (+1026 D5) val=2719 test=2734 device=cuda
+epoch 1/8 loss=0.421 val_acc=0.9540 (1.4 min)
+epoch 2/8 loss=0.158 val_acc=0.9801 (1.2 min)
+epoch 3/8 loss=0.122 val_acc=0.9779 (1.2 min)
+epoch 4/8 loss=0.100 val_acc=0.9857 (1.2 min)
+epoch 5/8 loss=0.095 val_acc=0.9706 (1.2 min)
+epoch 6/8 loss=0.076 val_acc=0.9871 (1.2 min)
+epoch 7/8 loss=0.069 val_acc=0.9901 (1.2 min)
+epoch 8/8 loss=0.067 val_acc=0.9915 (1.2 min)
+best val=0.9915 TEST=0.9931 -> run_teacher_avgpool

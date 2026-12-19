@@ -1,0 +1,91 @@
+{
+ "arch": "rn18",
+ "init": "/mnt/c/sadik_codes/NeuroCrop/run_teacher_avgpool/best_rn18.pt",
+ "tom2024": false,
+ "epochs": 12,
+ "lr": 0.0001,
+ "field_train_n": 611,
+ "val_sets": {
+  "plantdoc_val": 66
+ },
+ "best_mean_field_val": 0.6060606060606061,
+ "selection": "best mean field-val accuracy (epoch 0 = unchanged start weights)",
+ "history": [
+  {
+   "epoch": 0,
+   "plantdoc_val": 0.2878787878787879
+  },
+  {
+   "epoch": 1,
+   "train_loss": 1.5379911002359892,
+   "plantdoc_val": 0.3787878787878788,
+   "minutes": 0.16182232300440472
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.0213608867243718,
+   "plantdoc_val": 0.5303030303030303,
+   "minutes": 0.10249874591827393
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.9018314167072898,
+   "plantdoc_val": 0.5303030303030303,
+   "minutes": 0.1045999526977539
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.7764934222949179,
+   "plantdoc_val": 0.5151515151515151,
+   "minutes": 0.106295379002889
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.7089923024177551,
+   "plantdoc_val": 0.5757575757575758,
+   "minutes": 0.1045216719309489
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.6837158018821164,
+   "plantdoc_val": 0.5,
+   "minutes": 0.10439675649007162
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.6679360074432272,
+   "plantdoc_val": 0.5454545454545454,
+   "minutes": 0.1018083373705546
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.6297768597540102,
+   "plantdoc_val": 0.5606060606060606,
+   "minutes": 0.10569398403167725
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.5972057706431338,
+   "plantdoc_val": 0.6060606060606061,
+   "minutes": 0.09940372705459595
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.5821642020815297,
+   "plantdoc_val": 0.6060606060606061,
+   "minutes": 0.09907127618789673
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.5517588493071104,
+   "plantdoc_val": 0.5606060606060606,
+   "minutes": 0.10240745544433594
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.5639350226050929,
+   "plantdoc_val": 0.5757575757575758,
+   "minutes": 0.10420563618342081
+  }
+ ]
+}

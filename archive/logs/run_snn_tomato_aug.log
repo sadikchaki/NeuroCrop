@@ -1,0 +1,12 @@
+classes=10 train=12707 val=2719 test=2734 steps=15
+epoch 1/10 loss=3.490 val_acc=0.469 spike_rate=0.0419 (79.6 min)
+epoch 2/10 loss=1.619 val_acc=0.584 spike_rate=0.0435 (77.6 min)
+epoch 3/10 loss=1.803 val_acc=0.505 spike_rate=0.0377 (85.0 min)
+epoch 4/10 loss=1.977 val_acc=0.425 spike_rate=0.0438 (89.5 min)
+epoch 5/10 loss=1.842 val_acc=0.550 spike_rate=0.0460 (83.3 min)
+epoch 6/10 loss=1.764 val_acc=0.538 spike_rate=0.0469 (109.1 min)
+epoch 7/10 loss=1.558 val_acc=0.606 spike_rate=0.0486 (88.4 min)
+epoch 8/10 loss=1.445 val_acc=0.559 spike_rate=0.0491 (82.3 min)
+epoch 9/10 loss=1.948 val_acc=0.509 spike_rate=0.0512 (72.8 min)
+epoch 10/10 loss=1.654 val_acc=0.590 spike_rate=0.0516 (78.0 min)
+best val_acc=0.6057 params=16833738 -> run_snn_tomato_aug

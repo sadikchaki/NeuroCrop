@@ -1,0 +1,11 @@
+{
+ "model": "resnet18-converted-if",
+ "timesteps": 128,
+ "ann_test_accuracy": 0.993050475493782,
+ "test_accuracy": 0.712874908558888,
+ "conversion_gap": 0.280175566934894,
+ "calib_n": 1024,
+ "test_n": 2734,
+ "minutes": 6.9,
+ "note": "Max-norm conversion; test split read-only."
+}

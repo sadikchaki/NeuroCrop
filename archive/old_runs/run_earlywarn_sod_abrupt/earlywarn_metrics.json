@@ -1,0 +1,39 @@
+{
+ "csv": "pcse_bridge_readings.csv",
+ "weights": "run_sensor_snn_sod\\best_sensor_snn.pt",
+ "horizon_steps": 16,
+ "events": [
+  {
+   "onset": "2000-05-21T13:00:00",
+   "prodrome_min": 0,
+   "lead_min": 0,
+   "fires": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "false_alarms": {
+  "far_windows": 11,
+  "clean_windows": 273,
+  "far_rate": 0.040293040293040296,
+  "false_alerts": 0,
+  "false_alerts_per_week": 0.0
+ },
+ "events_warned": 0,
+ "mean_lead_min": 0.0
+}

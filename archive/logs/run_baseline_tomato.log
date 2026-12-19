@@ -1,0 +1,7 @@
+subset=tomato classes=10 train=12707 val=2719 test=2734
+epoch 1/5 loss=0.406 train_acc=0.871 val_acc=0.955 (16.3 min)
+epoch 2/5 loss=0.209 train_acc=0.930 val_acc=0.959 (16.1 min)
+epoch 3/5 loss=0.155 train_acc=0.946 val_acc=0.985 (16.2 min)
+epoch 4/5 loss=0.143 train_acc=0.953 val_acc=0.972 (16.1 min)
+epoch 5/5 loss=0.119 train_acc=0.961 val_acc=0.976 (16.2 min)
+best val_acc=0.9846 macro_f1=0.9703 -> run_baseline_tomato

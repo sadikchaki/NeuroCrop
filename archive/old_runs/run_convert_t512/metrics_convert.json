@@ -1,0 +1,13 @@
+{
+ "model": "resnet18-converted-if",
+ "timesteps": 512,
+ "ann_test_accuracy": 0.993050475493782,
+ "test_accuracy": 0.9835405998536942,
+ "conversion_gap": 0.009509875640087762,
+ "calib_n": 1024,
+ "test_n": 2734,
+ "minutes": 24.5,
+ "note": "Max-norm conversion of avgpool teacher; test split read-only.",
+ "mode": "Max",
+ "avgpool": true
+}

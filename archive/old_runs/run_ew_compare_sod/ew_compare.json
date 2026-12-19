@@ -1,0 +1,1039 @@
+{
+ "methods": {
+  "threshold": {
+   "params": 0,
+   "runs": [
+    {
+     "seed": null,
+     "per_set": {
+      "holdout": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.003418803418803419
+      },
+      "s01_new_weather": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0
+      },
+      "s02_exp_ramp": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0017094017094017094
+      },
+      "s03_sigmoid_ramp": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0
+      },
+      "s04_short_ramp": {
+       "leads": [
+        0,
+        15,
+        0,
+        15,
+        0
+       ],
+       "prodrome": [
+        60,
+        60,
+        60,
+        60,
+        60
+       ],
+       "warned": 2,
+       "events": 5,
+       "far_rate": 0.001652892561983471
+      },
+      "s05_long_ramp": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        240,
+        240,
+        240,
+        240,
+        240
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.003669724770642202
+      },
+      "s06_mild_stress": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.005128205128205128
+      },
+      "s07_monsoon": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.005128205128205128
+      },
+      "s08_typhoon": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0017094017094017094
+      },
+      "s09_slow_12h": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        720,
+        720,
+        720,
+        720,
+        720
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0025906735751295338
+      },
+      "s10_abrupt": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0
+      }
+     }
+    }
+   ],
+   "ops_per_window": 4,
+   "op": "compare"
+  },
+  "snn_sod": {
+   "params": 2722,
+   "input": "sod",
+   "runs": [
+    {
+     "seed": 42,
+     "val_f1": 0.9333333333333333,
+     "train_s": 14.441125631332397,
+     "cpu_ms_per_window": 1.2164930000017193,
+     "per_set": {
+      "holdout": {
+       "leads": [
+        120,
+        105,
+        90,
+        120,
+        120
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02905982905982906
+      },
+      "s01_new_weather": {
+       "leads": [
+        105,
+        120,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02564102564102564
+      },
+      "s02_exp_ramp": {
+       "leads": [
+        90,
+        75,
+        90,
+        75,
+        75
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.013675213675213675
+      },
+      "s03_sigmoid_ramp": {
+       "leads": [
+        105,
+        90,
+        90,
+        90,
+        75
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.017094017094017096
+      },
+      "s04_short_ramp": {
+       "leads": [
+        60,
+        60,
+        60,
+        45,
+        45
+       ],
+       "prodrome": [
+        60,
+        60,
+        60,
+        60,
+        60
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02809917355371901
+      },
+      "s05_long_ramp": {
+       "leads": [
+        210,
+        225,
+        225,
+        225,
+        225
+       ],
+       "prodrome": [
+        240,
+        240,
+        240,
+        240,
+        240
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.025688073394495414
+      },
+      "s06_mild_stress": {
+       "leads": [
+        90,
+        105,
+        105,
+        105,
+        90
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.023931623931623933
+      },
+      "s07_monsoon": {
+       "leads": [
+        105,
+        105,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02905982905982906
+      },
+      "s08_typhoon": {
+       "leads": [
+        105,
+        105,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.044444444444444446
+      },
+      "s09_slow_12h": {
+       "leads": [
+        30,
+        105,
+        135,
+        15,
+        15
+       ],
+       "prodrome": [
+        720,
+        720,
+        720,
+        720,
+        720
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.038860103626943004
+      },
+      "s10_abrupt": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.024
+      }
+     }
+    },
+    {
+     "seed": 43,
+     "val_f1": 0.967741935483871,
+     "train_s": 13.165716886520386,
+     "cpu_ms_per_window": 1.1124424999979965,
+     "per_set": {
+      "holdout": {
+       "leads": [
+        120,
+        120,
+        90,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02905982905982906
+      },
+      "s01_new_weather": {
+       "leads": [
+        120,
+        105,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.03076923076923077
+      },
+      "s02_exp_ramp": {
+       "leads": [
+        105,
+        90,
+        105,
+        90,
+        75
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.013675213675213675
+      },
+      "s03_sigmoid_ramp": {
+       "leads": [
+        105,
+        90,
+        105,
+        90,
+        75
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.035897435897435895
+      },
+      "s04_short_ramp": {
+       "leads": [
+        60,
+        60,
+        60,
+        60,
+        45
+       ],
+       "prodrome": [
+        60,
+        60,
+        60,
+        60,
+        60
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.03801652892561983
+      },
+      "s05_long_ramp": {
+       "leads": [
+        210,
+        225,
+        225,
+        225,
+        225
+       ],
+       "prodrome": [
+        240,
+        240,
+        240,
+        240,
+        240
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.009174311926605505
+      },
+      "s06_mild_stress": {
+       "leads": [
+        105,
+        105,
+        105,
+        105,
+        90
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02905982905982906
+      },
+      "s07_monsoon": {
+       "leads": [
+        120,
+        120,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.03247863247863248
+      },
+      "s08_typhoon": {
+       "leads": [
+        105,
+        105,
+        120,
+        120,
+        105
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.017094017094017096
+      },
+      "s09_slow_12h": {
+       "leads": [
+        0,
+        240,
+        135,
+        0,
+        0
+       ],
+       "prodrome": [
+        720,
+        720,
+        720,
+        720,
+        720
+       ],
+       "warned": 2,
+       "events": 5,
+       "far_rate": 0.02072538860103627
+      },
+      "s10_abrupt": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0208
+      }
+     }
+    },
+    {
+     "seed": 44,
+     "val_f1": 0.967741935483871,
+     "train_s": 13.282757997512817,
+     "cpu_ms_per_window": 1.1159299999962968,
+     "per_set": {
+      "holdout": {
+       "leads": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.05299145299145299
+      },
+      "s01_new_weather": {
+       "leads": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.06495726495726496
+      },
+      "s02_exp_ramp": {
+       "leads": [
+        105,
+        105,
+        105,
+        105,
+        90
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.046153846153846156
+      },
+      "s03_sigmoid_ramp": {
+       "leads": [
+        105,
+        105,
+        105,
+        90,
+        75
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.06324786324786325
+      },
+      "s04_short_ramp": {
+       "leads": [
+        60,
+        60,
+        60,
+        60,
+        45
+       ],
+       "prodrome": [
+        60,
+        60,
+        60,
+        60,
+        60
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.0859504132231405
+      },
+      "s05_long_ramp": {
+       "leads": [
+        225,
+        240,
+        225,
+        225,
+        240
+       ],
+       "prodrome": [
+        240,
+        240,
+        240,
+        240,
+        240
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.03669724770642202
+      },
+      "s06_mild_stress": {
+       "leads": [
+        105,
+        105,
+        105,
+        105,
+        90
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.046153846153846156
+      },
+      "s07_monsoon": {
+       "leads": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.037606837606837605
+      },
+      "s08_typhoon": {
+       "leads": [
+        105,
+        120,
+        120,
+        120,
+        120
+       ],
+       "prodrome": [
+        120,
+        120,
+        120,
+        120,
+        120
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.02735042735042735
+      },
+      "s09_slow_12h": {
+       "leads": [
+        240,
+        240,
+        240,
+        15,
+        105
+       ],
+       "prodrome": [
+        720,
+        720,
+        720,
+        720,
+        720
+       ],
+       "warned": 5,
+       "events": 5,
+       "far_rate": 0.031088082901554404
+      },
+      "s10_abrupt": {
+       "leads": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "prodrome": [
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "warned": 0,
+       "events": 5,
+       "far_rate": 0.0496
+      }
+     }
+    }
+   ],
+   "ops_per_window": 1574.812030075188,
+   "op": "AC",
+   "energy_pj": 1417.3308270676691
+  }
+ },
+ "test_sets": {
+  "holdout": "held-out week, same ramp",
+  "s01_new_weather": "same ramp, unseen weather week",
+  "s02_exp_ramp": "accelerating build-up",
+  "s03_sigmoid_ramp": "flat, then sudden mid-ramp change",
+  "s04_short_ramp": "1 h build-up instead of 2 h",
+  "s05_long_ramp": "4 h build-up",
+  "s06_mild_stress": "half-size stress",
+  "s07_monsoon": "humid monsoon climate",
+  "s08_typhoon": "storm day (day 4) without stress",
+  "s09_slow_12h": "12 h slow build-up",
+  "s10_abrupt": "no build-up (control: lead must be 0)"
+ },
+ "data": "SIMULATED (pcse_bridge_v1)",
+ "train_csv": "earlywarn_bridge.csv",
+ "energy_note": "theoretical 45nm per-op energy (AC 0.9 pJ, MAC 4.6 pJ, Horowitz 2014); not measured",
+ "summary": {
+  "threshold": {
+   "holdout": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.003418803418803419,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s01_new_weather": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s02_exp_ramp": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0017094017094017094,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s03_sigmoid_ramp": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s04_short_ramp": {
+    "warned": 2.0,
+    "mean_lead_min": 6.0,
+    "far_rate": 0.001652892561983471,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s05_long_ramp": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.003669724770642202,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s06_mild_stress": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.005128205128205128,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s07_monsoon": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.005128205128205128,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s08_typhoon": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0017094017094017094,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s09_slow_12h": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0025906735751295338,
+    "lead_sd_over_seeds": 0.0
+   },
+   "s10_abrupt": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.0,
+    "lead_sd_over_seeds": 0.0
+   }
+  },
+  "snn_sod": {
+   "holdout": {
+    "warned": 5.0,
+    "mean_lead_min": 114.0,
+    "far_rate": 0.037037037037037035,
+    "lead_sd_over_seeds": 4.242640687119285
+   },
+   "s01_new_weather": {
+    "warned": 5.0,
+    "mean_lead_min": 116.0,
+    "far_rate": 0.04045584045584046,
+    "lead_sd_over_seeds": 2.8284271247461903
+   },
+   "s02_exp_ramp": {
+    "warned": 5.0,
+    "mean_lead_min": 92.0,
+    "far_rate": 0.024501424501424503,
+    "lead_sd_over_seeds": 8.602325267042627
+   },
+   "s03_sigmoid_ramp": {
+    "warned": 5.0,
+    "mean_lead_min": 93.0,
+    "far_rate": 0.038746438746438745,
+    "lead_sd_over_seeds": 2.449489742783178
+   },
+   "s04_short_ramp": {
+    "warned": 5.0,
+    "mean_lead_min": 56.0,
+    "far_rate": 0.05068870523415978,
+    "lead_sd_over_seeds": 1.4142135623730951
+   },
+   "s05_long_ramp": {
+    "warned": 5.0,
+    "mean_lead_min": 225.0,
+    "far_rate": 0.023853211009174313,
+    "lead_sd_over_seeds": 4.242640687119285
+   },
+   "s06_mild_stress": {
+    "warned": 5.0,
+    "mean_lead_min": 101.0,
+    "far_rate": 0.03304843304843305,
+    "lead_sd_over_seeds": 1.4142135623730951
+   },
+   "s07_monsoon": {
+    "warned": 5.0,
+    "mean_lead_min": 116.0,
+    "far_rate": 0.03304843304843305,
+    "lead_sd_over_seeds": 3.7416573867739413
+   },
+   "s08_typhoon": {
+    "warned": 5.0,
+    "mean_lead_min": 113.0,
+    "far_rate": 0.02962962962962963,
+    "lead_sd_over_seeds": 2.8284271247461903
+   },
+   "s09_slow_12h": {
+    "warned": 4.0,
+    "mean_lead_min": 101.0,
+    "far_rate": 0.030224525043177894,
+    "lead_sd_over_seeds": 47.77028364998475
+   },
+   "s10_abrupt": {
+    "warned": 0.0,
+    "mean_lead_min": 0.0,
+    "far_rate": 0.031466666666666664,
+    "lead_sd_over_seeds": 0.0
+   }
+  }
+ }
+}
