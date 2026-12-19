@@ -1,0 +1,105 @@
+{
+ "arch": "rn18",
+ "init": "/mnt/c/sadik_codes/NeuroCrop/run_teacher_avgpool/best_rn18.pt",
+ "tom2024": true,
+ "epochs": 12,
+ "lr": 0.0001,
+ "field_train_n": 1681,
+ "val_sets": {
+  "plantdoc_val": 66,
+  "tom2024_val": 264
+ },
+ "best_mean_field_val": 0.7670454545454546,
+ "selection": "best mean field-val accuracy (epoch 0 = unchanged start weights)",
+ "history": [
+  {
+   "epoch": 0,
+   "plantdoc_val": 0.2878787878787879,
+   "tom2024_val": 0.14393939393939395
+  },
+  {
+   "epoch": 1,
+   "train_loss": 1.0680316766103108,
+   "plantdoc_val": 0.4696969696969697,
+   "tom2024_val": 0.6893939393939394,
+   "minutes": 0.36085234880447387
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6427089838754563,
+   "plantdoc_val": 0.4090909090909091,
+   "tom2024_val": 0.8371212121212122,
+   "minutes": 0.24271508852640789
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.5512364716756911,
+   "plantdoc_val": 0.4696969696969697,
+   "tom2024_val": 0.8295454545454546,
+   "minutes": 0.24343281984329224
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.4932833552360535,
+   "plantdoc_val": 0.5454545454545454,
+   "tom2024_val": 0.8674242424242424,
+   "minutes": 0.2651842673619588
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.42123958780652,
+   "plantdoc_val": 0.48484848484848486,
+   "tom2024_val": 0.8939393939393939,
+   "minutes": 0.24315077861150106
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4147830333028521,
+   "plantdoc_val": 0.5151515151515151,
+   "tom2024_val": 0.8484848484848485,
+   "minutes": 0.24337819814682007
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.38422218958536786,
+   "plantdoc_val": 0.5606060606060606,
+   "tom2024_val": 0.8636363636363636,
+   "minutes": 0.2394469698270162
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3657183201540084,
+   "plantdoc_val": 0.6060606060606061,
+   "tom2024_val": 0.8522727272727273,
+   "minutes": 0.2375525116920471
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.3221747453723635,
+   "plantdoc_val": 0.5909090909090909,
+   "tom2024_val": 0.8674242424242424,
+   "minutes": 0.24100781281789144
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.290428012467566,
+   "plantdoc_val": 0.5909090909090909,
+   "tom2024_val": 0.8712121212121212,
+   "minutes": 0.23630514939626057
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.30614109387000404,
+   "plantdoc_val": 0.6363636363636364,
+   "tom2024_val": 0.8825757575757576,
+   "minutes": 0.2406674067179362
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.288984849126566,
+   "plantdoc_val": 0.6363636363636364,
+   "tom2024_val": 0.8977272727272727,
+   "minutes": 0.23530828952789307
+  }
+ ]
+}

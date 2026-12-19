@@ -1,0 +1,260 @@
+{
+ "model": "resnet18-teacher",
+ "labels": [
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "epochs": 8,
+ "device": "cuda",
+ "d5_extra": 1026,
+ "avgpool": true,
+ "vram_peak_gb": 1.52,
+ "val_accuracy": 0.9915410077234277,
+ "test_accuracy": 0.993050475493782,
+ "macro_precision": 0.992478231238095,
+ "macro_recall": 0.9899137468410444,
+ "macro_f1": 0.9910895294616914,
+ "per_class": [
+  {
+   "precision": 1.0,
+   "recall": 0.996875,
+   "f1": 0.9984350547730829,
+   "support": 320
+  },
+  {
+   "precision": 0.9929577464788732,
+   "recall": 0.94,
+   "f1": 0.9657534246575342,
+   "support": 150
+  },
+  {
+   "precision": 0.9728813559322034,
+   "recall": 1.0,
+   "f1": 0.986254295532646,
+   "support": 287
+  },
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 144
+  },
+  {
+   "precision": 0.9888475836431226,
+   "recall": 0.9962546816479401,
+   "f1": 0.9925373134328358,
+   "support": 267
+  },
+  {
+   "precision": 0.9959677419354839,
+   "recall": 0.9801587301587301,
+   "f1": 0.988,
+   "support": 252
+  },
+  {
+   "precision": 0.990521327014218,
+   "recall": 0.9858490566037735,
+   "f1": 0.9881796690307328,
+   "support": 212
+  },
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 805
+  },
+  {
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "support": 57
+  },
+  {
+   "precision": 0.9836065573770492,
+   "recall": 1.0,
+   "f1": 0.9917355371900827,
+   "support": 240
+  }
+ ],
+ "confusion": [
+  [
+   319,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   141,
+   7,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   287,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   144,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   266,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   247,
+   2,
+   0,
+   0,
+   3
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   209,
+   0,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   805,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   57,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   240
+  ]
+ ],
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.42135190716025384,
+   "val_acc": 0.9540272158881942,
+   "minutes": 1.364143180847168
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.15818405677839437,
+   "val_acc": 0.9801397572636998,
+   "minutes": 1.2115354379018148
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.12224351344126247,
+   "val_acc": 0.9779330636263333,
+   "minutes": 1.1984310865402221
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.0997842782410523,
+   "val_acc": 0.9856564913571166,
+   "minutes": 1.1966572403907776
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.09486306066624345,
+   "val_acc": 0.9705774181684442,
+   "minutes": 1.192879315217336
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.07644879544201416,
+   "val_acc": 0.9871276204486944,
+   "minutes": 1.1971899628639222
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.06939371299129615,
+   "val_acc": 0.9900698786318499,
+   "minutes": 1.2176366408665975
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.06717717439329027,
+   "val_acc": 0.9915410077234277,
+   "minutes": 1.2013293663660685
+  }
+ ],
+ "note": "Conversion-clean ReLU teacher; D5 train-only; test read-only."
+}

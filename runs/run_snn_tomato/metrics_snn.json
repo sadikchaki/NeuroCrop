@@ -1,0 +1,59 @@
+{
+ "model": "spiking-cnn-lif",
+ "labels": [
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "epochs": 5,
+ "timesteps": 15,
+ "val_accuracy": 0.7090842221404928,
+ "mean_spike_rate": 8.048012141001173e-05,
+ "params": 16833738,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 3.090273346548763,
+   "val_acc": 0.5796248620816477,
+   "spike_rate": 0.0002475721830041313,
+   "minutes": 71.94010398785274
+  },
+  {
+   "epoch": 2,
+   "train_loss": 1.5147389027814744,
+   "val_acc": 0.5159985288709085,
+   "spike_rate": 0.00013306046739788605,
+   "minutes": 101.32236582835516
+  },
+  {
+   "epoch": 3,
+   "train_loss": 1.5080044289637937,
+   "val_acc": 0.5421110702464141,
+   "spike_rate": 0.0005825227835391325,
+   "minutes": 73.28093329668044
+  },
+  {
+   "epoch": 4,
+   "train_loss": 1.4119612522932794,
+   "val_acc": 0.6149319602795146,
+   "spike_rate": 6.591705182153342e-05,
+   "minutes": 73.10447777112326
+  },
+  {
+   "epoch": 5,
+   "train_loss": 1.2825552299882572,
+   "val_acc": 0.7090842221404928,
+   "spike_rate": 8.048012141001173e-05,
+   "minutes": 81.08501844008764
+  }
+ ],
+ "heldout_test_n": 2734,
+ "note": "Same leaf splits as CNN baseline; test split untouched."
+}

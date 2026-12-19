@@ -1,0 +1,207 @@
+{
+ "model": "cnn",
+ "protocol": "plantvillage-train -> plantdoc-test, no retraining",
+ "n": 69,
+ "accuracy": 0.2608695652173913,
+ "macro_precision": 0.20049401578813342,
+ "macro_recall": 0.18676767676767675,
+ "macro_f1": 0.14309764309764308,
+ "pred_target_spot_no_equivalent": 0,
+ "labels": [
+  "Tomato___Bacterial_spot",
+  "Tomato___Early_blight",
+  "Tomato___Late_blight",
+  "Tomato___Leaf_Mold",
+  "Tomato___Septoria_leaf_spot",
+  "Tomato___Spider_mites Two-spotted_spider_mite",
+  "Tomato___Target_Spot",
+  "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+  "Tomato___Tomato_mosaic_virus",
+  "Tomato___healthy"
+ ],
+ "per_class": [
+  {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 9
+  },
+  {
+   "precision": 0.23809523809523808,
+   "recall": 0.5555555555555556,
+   "f1": 0.33333333333333326,
+   "support": 9
+  },
+  {
+   "precision": 0.29411764705882354,
+   "recall": 0.5,
+   "f1": 0.37037037037037035,
+   "support": 10
+  },
+  {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 6
+  },
+  {
+   "precision": 0.2727272727272727,
+   "recall": 0.5454545454545454,
+   "f1": 0.3636363636363636,
+   "support": 11
+  },
+  {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 0
+  },
+  {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 0
+  },
+  {
+   "precision": 0.2,
+   "recall": 0.16666666666666666,
+   "f1": 0.1818181818181818,
+   "support": 6
+  },
+  {
+   "precision": 1.0,
+   "recall": 0.1,
+   "f1": 0.18181818181818182,
+   "support": 10
+  },
+  {
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "support": 8
+  }
+ ],
+ "confusion": [
+  [
+   0,
+   1,
+   2,
+   1,
+   4,
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  [
+   0,
+   5,
+   2,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   5,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   2,
+   3,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   5,
+   0,
+   0,
+   6,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   1,
+   0,
+   0,
+   3,
+   0,
+   0,
+   1,
+   0,
+   1
+  ],
+  [
+   0,
+   1,
+   2,
+   0,
+   4,
+   0,
+   0,
+   2,
+   1,
+   0
+  ],
+  [
+   0,
+   4,
+   3,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0
+  ]
+ ],
+ "note": "69 imgs, 8 classes; tiny per-class sets -> wide confidence intervals."
+}
