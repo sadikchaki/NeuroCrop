@@ -1,0 +1,5 @@
+{
+ "p_min": 0.9,
+ "consecutive_windows": 2,
+ "chosen_on": "earlywarn_val.csv"
+}

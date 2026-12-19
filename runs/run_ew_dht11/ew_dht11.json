@@ -1,0 +1,246 @@
+{
+ "doc": [
+  "Replays the LIVE sensor model (run_sensor_snn_resid) on the 2 unseen real greenhouse\ncompartments of scripts/ew_adapt.py (same baseline week, same test days, same added\nstress pattern), with the air temperature / humidity readings turned into what a\nDHT11 would report:\n  - whole numbers only (1 C, 1 % RH steps; worst case, some DHT11s give 0.1 C)\n  - humidity clipped to the DHT11 range 20-90 %, temperature to 0-50 C\nThe DHT11's +-2 C / +-5 % bias is not added: a fixed offset cancels in the\n\"change vs same time yesterday\" input. Stress is added BEFORE the DHT11 step\n(the sensor measures the stressed air). SEMI-SYNTHETIC, as in ew_adapt.",
+  "Variants: dht22 (readings as recorded), dht11 (site thresholds re-learnt from the\nDHT11 baseline week, what the live system does), dht11_dht22_thresholds (site\nthresholds kept from the DHT22 week: shows what the re-learning buys)."
+ ],
+ "live_rule": {
+  "p_min": 0.99,
+  "k": 2
+ },
+ "variants": {
+  "dht22": {
+   "Reference": {
+    "site_thresholds": [
+     0.5,
+     2.0,
+     0.5,
+     48.75
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.0,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 68.27586206896552
+    },
+    "half": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 60.51724137931034
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 1.0,
+     "mean_lead_min": 580.0
+    }
+   },
+   "TheAutomators": {
+    "site_thresholds": [
+     0.5,
+     2.0,
+     0.88,
+     97.5
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.40344206523914344,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.5379227536521913,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 64.65517241379311
+    },
+    "half": {
+     "false_alerts_per_week": 0.26896137682609567,
+     "events": 32,
+     "warned": 1.0,
+     "mean_lead_min": 51.5625
+    },
+    "slow": {
+     "false_alerts_per_week": 0.13448068841304783,
+     "events": 24,
+     "warned": 0.5,
+     "mean_lead_min": 381.25
+    }
+   }
+  },
+  "dht11": {
+   "Reference": {
+    "site_thresholds": [
+     0.5,
+     2.0,
+     0.5,
+     48.75
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.0,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 68.79310344827586
+    },
+    "half": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 58.96551724137931
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 1.0,
+     "mean_lead_min": 581.25
+    }
+   },
+   "TheAutomators": {
+    "site_thresholds": [
+     1.12,
+     2.5,
+     0.88,
+     97.5
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.26896137682609567,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.26896137682609567,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 57.41379310344828
+    },
+    "half": {
+     "false_alerts_per_week": 0.26896137682609567,
+     "events": 32,
+     "warned": 0.9375,
+     "mean_lead_min": 42.0
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 0.08333333333333333,
+     "mean_lead_min": 390.0
+    }
+   }
+  },
+  "dht11_dht22_thresholds": {
+   "Reference": {
+    "site_thresholds": [
+     0.5,
+     2.0,
+     0.5,
+     48.75
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.0,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 68.79310344827586
+    },
+    "half": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 58.96551724137931
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 1.0,
+     "mean_lead_min": 581.25
+    }
+   },
+   "TheAutomators": {
+    "site_thresholds": [
+     0.5,
+     2.0,
+     0.88,
+     97.5
+    ],
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.8068841304782869,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.8068841304782869,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 63.62068965517241
+    },
+    "half": {
+     "false_alerts_per_week": 0.6724034420652392,
+     "events": 32,
+     "warned": 0.96875,
+     "mean_lead_min": 50.806451612903224
+    },
+    "slow": {
+     "false_alerts_per_week": 0.5379227536521913,
+     "events": 24,
+     "warned": 0.4166666666666667,
+     "mean_lead_min": 463.5
+    }
+   }
+  }
+ }
+}

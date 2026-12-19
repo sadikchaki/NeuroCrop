@@ -1,0 +1,77 @@
+{
+ "encoding": "sod_resid",
+ "window": 8,
+ "input": "change vs same time yesterday (24 h), send-on-delta with per-site thresholds",
+ "target_spike_rate": [
+  2.24399995803833,
+  2.3940000534057617,
+  1.1619999408721924,
+  1.4240000247955322
+ ],
+ "baseline_days": 7,
+ "source": "scripts/ew_adapt.py, run_ew_adapt/snn_sod_seed44.pt (seed chosen on validation: best val detection within 1 false alert/week, also best val F1)",
+ "val_f1": 0.6578266494178525,
+ "val_rule": {
+  "p_min": 0.99,
+  "k": 2,
+  "fa_per_week": 0.301021322343666,
+  "warned": 0.9961240310077519,
+  "meets_fa_limit": true
+ },
+ "test_unseen_compartments_global_rule": {
+  "Reference": {
+   "clean": {
+    "false_alerts_per_week": 0.0,
+    "events": 0,
+    "warned": null,
+    "mean_lead_min": 0.0
+   },
+   "full": {
+    "false_alerts_per_week": 0.0,
+    "events": 29,
+    "warned": 1.0,
+    "mean_lead_min": 68.27586206896552
+   },
+   "half": {
+    "false_alerts_per_week": 0.0,
+    "events": 29,
+    "warned": 1.0,
+    "mean_lead_min": 60.51724137931034
+   },
+   "slow": {
+    "false_alerts_per_week": 0.0,
+    "events": 24,
+    "warned": 1.0,
+    "mean_lead_min": 580.0
+   }
+  },
+  "TheAutomators": {
+   "clean": {
+    "false_alerts_per_week": 0.40344206523914344,
+    "events": 0,
+    "warned": null,
+    "mean_lead_min": 0.0
+   },
+   "full": {
+    "false_alerts_per_week": 0.5379227536521913,
+    "events": 29,
+    "warned": 1.0,
+    "mean_lead_min": 64.65517241379311
+   },
+   "half": {
+    "false_alerts_per_week": 0.26896137682609567,
+    "events": 32,
+    "warned": 1.0,
+    "mean_lead_min": 51.5625
+   },
+   "slow": {
+    "false_alerts_per_week": 0.13448068841304783,
+    "events": 24,
+    "warned": 0.5,
+    "mean_lead_min": 381.25
+   }
+  }
+ },
+ "training_data": "AGC 2019 real greenhouse readings (4 compartments, before 2020-03-23) with the project's stress pattern added (semi-synthetic) + simulated training week",
+ "params": 2722
+}

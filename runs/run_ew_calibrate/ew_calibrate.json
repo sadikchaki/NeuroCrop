@@ -1,0 +1,576 @@
+{
+ "rule": {
+  "p_min": 0.9,
+  "consecutive_windows": 2,
+  "chosen_on": "earlywarn_val.csv"
+ },
+ "validation_grid": [
+  {
+   "p_min": 0.5,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    90,
+    105,
+    105
+   ],
+   "mean_alert_lead_min": 100.0,
+   "false_alerts_per_week": 1.75,
+   "far_rate": 0.0182370820668693
+  },
+  {
+   "p_min": 0.5,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 85.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0182370820668693
+  },
+  {
+   "p_min": 0.6,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    90,
+    105,
+    90
+   ],
+   "mean_alert_lead_min": 95.0,
+   "false_alerts_per_week": 1.75,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.6,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    90,
+    75
+   ],
+   "mean_alert_lead_min": 80.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.7,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    90,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 90.0,
+   "false_alerts_per_week": 1.75,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.7,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 75.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.8,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    90,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 90.0,
+   "false_alerts_per_week": 1.75,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.8,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 75.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.015197568389057751
+  },
+  {
+   "p_min": 0.9,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    90,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 90.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.9,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 75.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.95,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 85.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.95,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    60,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 70.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.98,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    90,
+    90
+   ],
+   "mean_alert_lead_min": 85.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.98,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    60,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 70.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.99,
+   "k": 2,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    75,
+    75,
+    75
+   ],
+   "mean_alert_lead_min": 75.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  },
+  {
+   "p_min": 0.99,
+   "k": 3,
+   "warned": 3,
+   "events": 3,
+   "alert_leads": [
+    60,
+    60,
+    60
+   ],
+   "mean_alert_lead_min": 60.0,
+   "false_alerts_per_week": 0.0,
+   "far_rate": 0.0060790273556231
+  }
+ ],
+ "test": {
+  "holdout": {
+   "change": "held-out week, same ramp",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     105,
+     90,
+     75,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 93.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.023931623931623933
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     105,
+     90,
+     75,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 93.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.010256410256410256
+   }
+  },
+  "s01_new_weather": {
+   "change": "same ramp, unseen weather week",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     105,
+     105,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 99.0,
+    "false_alerts_per_week": 2.0,
+    "far_rate": 0.022222222222222223
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     105,
+     90,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 96.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.006837606837606838
+   }
+  },
+  "s02_exp_ramp": {
+   "change": "accelerating build-up",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     75,
+     60,
+     90,
+     75,
+     45
+    ],
+    "mean_alert_lead_min": 69.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.013675213675213675
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     75,
+     60,
+     60,
+     60,
+     45
+    ],
+    "mean_alert_lead_min": 60.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.003418803418803419
+   }
+  },
+  "s03_sigmoid_ramp": {
+   "change": "flat, then sudden mid-ramp change",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     75,
+     75,
+     75,
+     60
+    ],
+    "mean_alert_lead_min": 75.0,
+    "false_alerts_per_week": 2.0,
+    "far_rate": 0.023931623931623933
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     75,
+     60,
+     60,
+     60
+    ],
+    "mean_alert_lead_min": 69.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.005128205128205128
+   }
+  },
+  "s04_short_ramp": {
+   "change": "1 h build-up instead of 2 h",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     45,
+     45,
+     45,
+     30,
+     15
+    ],
+    "mean_alert_lead_min": 36.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.02809917355371901
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     30,
+     30,
+     30,
+     30,
+     15
+    ],
+    "mean_alert_lead_min": 27.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.008264462809917356
+   }
+  },
+  "s05_long_ramp": {
+   "change": "4 h build-up",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     195,
+     195,
+     195,
+     210,
+     195
+    ],
+    "mean_alert_lead_min": 198.0,
+    "false_alerts_per_week": 3.0,
+    "far_rate": 0.025688073394495414
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     165,
+     180,
+     195,
+     195,
+     195
+    ],
+    "mean_alert_lead_min": 186.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.011009174311926606
+   }
+  },
+  "s06_mild_stress": {
+   "change": "half-size stress",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     75,
+     90,
+     90,
+     90,
+     75
+    ],
+    "mean_alert_lead_min": 84.0,
+    "false_alerts_per_week": 4.0,
+    "far_rate": 0.018803418803418803
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     75,
+     90,
+     90,
+     90,
+     75
+    ],
+    "mean_alert_lead_min": 84.0,
+    "false_alerts_per_week": 2.0,
+    "far_rate": 0.010256410256410256
+   }
+  },
+  "s07_monsoon": {
+   "change": "humid monsoon climate",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     105,
+     90,
+     105,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 99.0,
+    "false_alerts_per_week": 2.0,
+    "far_rate": 0.03247863247863248
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     90,
+     105,
+     90,
+     90
+    ],
+    "mean_alert_lead_min": 93.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.010256410256410256
+   }
+  },
+  "s08_typhoon": {
+   "change": "storm day (day 4) without stress",
+   "default_p0.5_k2": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     105,
+     105,
+     105,
+     105,
+     90
+    ],
+    "mean_alert_lead_min": 102.0,
+    "false_alerts_per_week": 2.0,
+    "far_rate": 0.02905982905982906
+   },
+   "tuned": {
+    "warned": 5,
+    "events": 5,
+    "alert_leads": [
+     90,
+     90,
+     105,
+     90,
+     90
+    ],
+    "mean_alert_lead_min": 93.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.008547008547008548
+   }
+  },
+  "s09_slow_12h": {
+   "change": "12 h slow build-up",
+   "default_p0.5_k2": {
+    "warned": 2,
+    "events": 5,
+    "alert_leads": [
+     0,
+     105,
+     120,
+     0,
+     0
+    ],
+    "mean_alert_lead_min": 45.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.03626943005181347
+   },
+   "tuned": {
+    "warned": 0,
+    "events": 5,
+    "alert_leads": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mean_alert_lead_min": 0.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.012953367875647668
+   }
+  },
+  "s10_abrupt": {
+   "change": "no build-up (control: lead must be 0)",
+   "default_p0.5_k2": {
+    "warned": 0,
+    "events": 5,
+    "alert_leads": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mean_alert_lead_min": 0.0,
+    "false_alerts_per_week": 1.0,
+    "far_rate": 0.0224
+   },
+   "tuned": {
+    "warned": 0,
+    "events": 5,
+    "alert_leads": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "mean_alert_lead_min": 0.0,
+    "false_alerts_per_week": 0.0,
+    "far_rate": 0.0032
+   }
+  }
+ }
+}
