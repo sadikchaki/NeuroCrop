@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+field train=1681 plantdoc_val=66 tom2024_val=264 device=cuda
+epoch 0 (start) {'plantdoc_val': 0.2878787878787879, 'tom2024_val': 0.14393939393939395}
+epoch 1/12 loss=1.068 {'plantdoc_val': 0.4696969696969697, 'tom2024_val': 0.6893939393939394} (0.4 min)
+epoch 2/12 loss=0.643 {'plantdoc_val': 0.4090909090909091, 'tom2024_val': 0.8371212121212122} (0.2 min)
+epoch 3/12 loss=0.551 {'plantdoc_val': 0.4696969696969697, 'tom2024_val': 0.8295454545454546} (0.2 min)
+epoch 4/12 loss=0.493 {'plantdoc_val': 0.5454545454545454, 'tom2024_val': 0.8674242424242424} (0.3 min)
+epoch 5/12 loss=0.421 {'plantdoc_val': 0.48484848484848486, 'tom2024_val': 0.8939393939393939} (0.2 min)
+epoch 6/12 loss=0.415 {'plantdoc_val': 0.5151515151515151, 'tom2024_val': 0.8484848484848485} (0.2 min)
+epoch 7/12 loss=0.384 {'plantdoc_val': 0.5606060606060606, 'tom2024_val': 0.8636363636363636} (0.2 min)
+epoch 8/12 loss=0.366 {'plantdoc_val': 0.6060606060606061, 'tom2024_val': 0.8522727272727273} (0.2 min)
+epoch 9/12 loss=0.322 {'plantdoc_val': 0.5909090909090909, 'tom2024_val': 0.8674242424242424} (0.2 min)
+epoch 10/12 loss=0.290 {'plantdoc_val': 0.5909090909090909, 'tom2024_val': 0.8712121212121212} (0.2 min)
+epoch 11/12 loss=0.306 {'plantdoc_val': 0.6363636363636364, 'tom2024_val': 0.8825757575757576} (0.2 min)
+epoch 12/12 loss=0.289 {'plantdoc_val': 0.6363636363636364, 'tom2024_val': 0.8977272727272727} (0.2 min)
+best mean field val=0.767 -> run_field_rn18_tom

@@ -1,0 +1,24 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+field train=1681 plantdoc_val=66 tom2024_val=264 device=cuda
+epoch 0 (start) {'plantdoc_val': 0.15151515151515152, 'tom2024_val': 0.07954545454545454}
+epoch 1/20 loss=3.415 {'plantdoc_val': 0.09090909090909091, 'tom2024_val': 0.4431818181818182} (1.1 min)
+epoch 2/20 loss=2.076 {'plantdoc_val': 0.12121212121212122, 'tom2024_val': 0.5151515151515151} (1.1 min)
+epoch 3/20 loss=1.773 {'plantdoc_val': 0.15151515151515152, 'tom2024_val': 0.5303030303030303} (1.1 min)
+epoch 4/20 loss=1.646 {'plantdoc_val': 0.15151515151515152, 'tom2024_val': 0.5113636363636364} (1.1 min)
+epoch 5/20 loss=1.584 {'plantdoc_val': 0.19696969696969696, 'tom2024_val': 0.5454545454545454} (1.1 min)
+epoch 6/20 loss=1.560 {'plantdoc_val': 0.21212121212121213, 'tom2024_val': 0.5757575757575758} (1.1 min)
+epoch 7/20 loss=1.489 {'plantdoc_val': 0.18181818181818182, 'tom2024_val': 0.5757575757575758} (1.1 min)
+epoch 8/20 loss=1.470 {'plantdoc_val': 0.15151515151515152, 'tom2024_val': 0.6174242424242424} (1.1 min)
+epoch 9/20 loss=1.475 {'plantdoc_val': 0.16666666666666666, 'tom2024_val': 0.6022727272727273} (1.1 min)
+epoch 10/20 loss=1.431 {'plantdoc_val': 0.19696969696969696, 'tom2024_val': 0.6212121212121212} (1.1 min)
+epoch 11/20 loss=1.433 {'plantdoc_val': 0.16666666666666666, 'tom2024_val': 0.5454545454545454} (1.1 min)
+epoch 12/20 loss=1.394 {'plantdoc_val': 0.13636363636363635, 'tom2024_val': 0.5606060606060606} (1.1 min)
+epoch 13/20 loss=1.347 {'plantdoc_val': 0.13636363636363635, 'tom2024_val': 0.5909090909090909} (1.1 min)
+epoch 14/20 loss=1.355 {'plantdoc_val': 0.13636363636363635, 'tom2024_val': 0.6287878787878788} (1.1 min)
+epoch 15/20 loss=1.381 {'plantdoc_val': 0.16666666666666666, 'tom2024_val': 0.6136363636363636} (1.1 min)
+epoch 16/20 loss=1.362 {'plantdoc_val': 0.12121212121212122, 'tom2024_val': 0.6060606060606061} (1.1 min)
+epoch 17/20 loss=1.346 {'plantdoc_val': 0.12121212121212122, 'tom2024_val': 0.6098484848484849} (1.1 min)
+epoch 18/20 loss=1.368 {'plantdoc_val': 0.13636363636363635, 'tom2024_val': 0.5946969696969697} (1.1 min)
+epoch 19/20 loss=1.359 {'plantdoc_val': 0.16666666666666666, 'tom2024_val': 0.5946969696969697} (1.1 min)
+epoch 20/20 loss=1.341 {'plantdoc_val': 0.12121212121212122, 'tom2024_val': 0.5909090909090909} (1.1 min)
+best mean field val=0.409 -> run_field_gap_tom

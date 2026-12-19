@@ -1,0 +1,10 @@
+pv_train: (2000, 512) spike rate 0.822
+pv_val: (500, 512) spike rate 0.820
+pv_test: (1000, 512) spike rate 0.817
+pd_train: (611, 512) spike rate 0.562
+pd_val: (66, 512) spike rate 0.561
+pd_test: (69, 512) spike rate 0.558
+tom_train: (1070, 512) spike rate 0.575
+tom_val: (264, 512) spike rate 0.556
+tom_test: (234, 512) spike rate 0.587
+FEAT_DONE

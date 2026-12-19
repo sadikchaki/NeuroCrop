@@ -1,0 +1,2 @@
+test_n=2734 classes=10 steps=15
+test_acc=0.9309 macro_f1=0.9166 -> run_snn_gap

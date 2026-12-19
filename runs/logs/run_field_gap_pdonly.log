@@ -1,0 +1,22 @@
+field train=611 plantdoc_val=66 device=cuda
+epoch 0 (start) {'plantdoc_val': 0.15151515151515152}
+epoch 1/20 loss=3.902 {'plantdoc_val': 0.10606060606060606} (0.5 min)
+epoch 2/20 loss=2.302 {'plantdoc_val': 0.10606060606060606} (0.4 min)
+epoch 3/20 loss=1.935 {'plantdoc_val': 0.12121212121212122} (0.4 min)
+epoch 4/20 loss=1.815 {'plantdoc_val': 0.15151515151515152} (0.4 min)
+epoch 5/20 loss=1.743 {'plantdoc_val': 0.22727272727272727} (0.4 min)
+epoch 6/20 loss=1.717 {'plantdoc_val': 0.09090909090909091} (0.4 min)
+epoch 7/20 loss=1.655 {'plantdoc_val': 0.15151515151515152} (0.4 min)
+epoch 8/20 loss=1.654 {'plantdoc_val': 0.15151515151515152} (0.4 min)
+epoch 9/20 loss=1.622 {'plantdoc_val': 0.12121212121212122} (0.4 min)
+epoch 10/20 loss=1.589 {'plantdoc_val': 0.15151515151515152} (0.7 min)
+epoch 11/20 loss=1.555 {'plantdoc_val': 0.13636363636363635} (0.4 min)
+Traceback (most recent call last):
+  File "/mnt/c/sadik_codes/NeuroCrop/scripts/finetune_field.py", line 127, in <module>
+    main()
+  File "/mnt/c/sadik_codes/NeuroCrop/scripts/finetune_field.py", line 108, in main
+    tot += loss.item() * len(y)
+           ^^^^^^^^^^^
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+

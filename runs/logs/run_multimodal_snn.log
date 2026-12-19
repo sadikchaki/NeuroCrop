@@ -1,0 +1,6 @@
+fusion: val acc 0.918
+image: val acc 0.899
+sensor: val acc 0.364
+pd_test {'n': 69, 'image_only': 0.435, 'sensor_only': 0.333, 'fusion': 0.464, 'fusion_shuffled_sensors': 0.435, 'fusion_uninformative_sensors': 0.449}
+pv_test {'n': 1000, 'image_only': 0.97, 'sensor_only': 0.321, 'fusion': 0.979, 'fusion_shuffled_sensors': 0.973, 'fusion_uninformative_sensors': 0.972}
+tom_test {'n': 234, 'image_only': 0.88, 'sensor_only': 0.423, 'fusion': 0.906, 'fusion_shuffled_sensors': 0.88, 'fusion_uninformative_sensors': 0.885}

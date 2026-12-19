@@ -1,0 +1,47 @@
+Installing in /home/xyarsadik/tools/bin
+ARCH=64bit
+OS=Linux
+Using curl as download tool
+Downloading https://downloads.arduino.cc/arduino-cli/arduino-cli_1.6.1_Linux_64bit.tar.gz
+install.sh: arduino-cli not found. You might want to add "/home/xyarsadik/tools/bin" to your $PATH
+arduino-cli  Version: 1.6.1 Commit: 36efbd95c Date: 2026-12-17T17:11:23Z installed successfully in /home/xyarsadik/tools/bin
+arduino-cli  Version: 1.6.1 Commit: 36efbd95c Date: 2026-12-17T17:11:23Z
+Downloading index: library_index.tar.bz2 0 B / 4.62 MiB [------------------------------------------------------]   0.00%Downloading index: library_index.tar.bz2 0 B / 4.62 MiB [------------------------------------------------------]   0.00%Downloading index: library_index.tar.bz2 531.13 KiB / 4.62 MiB [====>-----------------------------------]  11.24% 00m03sDownloading index: library_index.tar.bz2 1.03 MiB / 4.62 MiB [=========>--------------------------------]  22.41% 00m02sDownloading index: library_index.tar.bz2 1.68 MiB / 4.62 MiB [===============>--------------------------]  36.45% 00m01sDownloading index: library_index.tar.bz2 2.28 MiB / 4.62 MiB [====================>---------------------]  49.42% 00m01sDownloading index: library_index.tar.bz2 2.28 MiB / 4.62 MiB [========================>------------------------]  49.42%Downloading index: library_index.tar.bz2 2.77 MiB / 4.62 MiB [=============================>-------------------]  59.91%Downloading index: library_index.tar.bz2 3.34 MiB / 4.62 MiB [===================================>-------------]  72.44%Downloading index: library_index.tar.bz2 3.95 MiB / 4.62 MiB [=========================================>-------]  85.64%Downloading index: library_index.tar.bz2 4.55 MiB / 4.62 MiB [=================================================]  98.50%Downloading index: library_index.tar.bz2 downloaded                                                                     
+Downloading index: package_index.tar.bz2 0 B / 113.03 KiB [----------------------------------------------------]   0.00%Downloading index: package_index.tar.bz2 downloaded                                                                     
+Downloading index: package_esp32_index.json 0 B / 720.12 KiB [-------------------------------------------------]   0.00%Downloading index: package_esp32_index.json downloaded                                                                  
+Downloading missing tool builtin:mdns-discovery@1.1.0...
+builtin:mdns-discovery@1.1.0 0 B / 3.07 MiB [------------------------------------------------------------------]   0.00%builtin:mdns-discovery@1.1.0 0 B / 3.07 MiB [------------------------------------------------------------------]   0.00%builtin:mdns-discovery@1.1.0 480.00 KiB / 3.07 MiB [=======>--------------------------------------------]  15.26% 00m02sbuiltin:mdns-discovery@1.1.0 1.20 MiB / 3.07 MiB [=======================>-------------------------------------]  38.92%builtin:mdns-discovery@1.1.0 1.80 MiB / 3.07 MiB [===================================>-------------------------]  58.50%builtin:mdns-discovery@1.1.0 2.36 MiB / 3.07 MiB [==============================================>--------------]  76.81%builtin:mdns-discovery@1.1.0 2.36 MiB / 3.07 MiB [==============================================>--------------]  76.81%builtin:mdns-discovery@1.1.0 downloaded                                                                                 
+Installing builtin:mdns-discovery@1.1.0...
+Skipping tool configuration....
+builtin:mdns-discovery@1.1.0 installed
+Downloading missing tool builtin:serial-discovery@1.5.2...
+builtin:serial-discovery@1.5.2 0 B / 2.06 MiB [----------------------------------------------------------------]   0.00%builtin:serial-discovery@1.5.2 0 B / 2.06 MiB [----------------------------------------------------------------]   0.00%builtin:serial-discovery@1.5.2 595.15 KiB / 2.06 MiB [==============>-----------------------------------]  28.17% 00m01sbuiltin:serial-discovery@1.5.2 1.19 MiB / 2.06 MiB [==================================>------------------------]  57.71%builtin:serial-discovery@1.5.2 1.72 MiB / 2.06 MiB [=================================================>---------]  83.46%builtin:serial-discovery@1.5.2 downloaded                                                                               
+Installing builtin:serial-discovery@1.5.2...
+Skipping tool configuration....
+builtin:serial-discovery@1.5.2 installed
+Downloading missing tool builtin:serial-monitor@0.15.0...
+builtin:serial-monitor@0.15.0 0 B / 2.33 MiB [-----------------------------------------------------------------]   0.00%builtin:serial-monitor@0.15.0 0 B / 2.33 MiB [-----------------------------------------------------------------]   0.00%builtin:serial-monitor@0.15.0 623.38 KiB / 2.33 MiB [=============>-------------------------------------]  26.10% 00m01sbuiltin:serial-monitor@0.15.0 1.20 MiB / 2.33 MiB [==============================>-----------------------------]  51.55%builtin:serial-monitor@0.15.0 1.80 MiB / 2.33 MiB [==============================================>-------------]  77.33%builtin:serial-monitor@0.15.0 downloaded                                                                                
+Installing builtin:serial-monitor@0.15.0...
+Skipping tool configuration....
+builtin:serial-monitor@0.15.0 installed
+Downloading missing tool builtin:ctags@5.8-arduino12...
+builtin:ctags@5.8-arduino12 0 B / 555.43 KiB [-----------------------------------------------------------------]   0.00%builtin:ctags@5.8-arduino12 0 B / 555.43 KiB [-----------------------------------------------------------------]   0.00%builtin:ctags@5.8-arduino12 downloaded                                                                                  
+Installing builtin:ctags@5.8-arduino12...
+Skipping tool configuration....
+builtin:ctags@5.8-arduino12 installed
+Downloading missing tool builtin:dfu-discovery@0.1.2...
+builtin:dfu-discovery@0.1.2 0 B / 1.65 MiB [-------------------------------------------------------------------]   0.00%builtin:dfu-discovery@0.1.2 0 B / 1.65 MiB [-------------------------------------------------------------------]   0.00%builtin:dfu-discovery@0.1.2 616.00 KiB / 1.65 MiB [=====================>--------------------------------------]  36.42%builtin:dfu-discovery@0.1.2 1.21 MiB / 1.65 MiB [=============================================>----------------]  73.32%builtin:dfu-discovery@0.1.2 downloaded                                                                                  
+Installing builtin:dfu-discovery@0.1.2...
+Skipping tool configuration....
+builtin:dfu-discovery@0.1.2 installed
+Downloading index: package_index.tar.bz2 0 B / 113.03 KiB [----------------------------------------------------]   0.00%Downloading index: package_index.tar.bz2 downloaded                                                                     
+Downloading index: package_esp32_index.json 0 B / 720.12 KiB [-------------------------------------------------]   0.00%Downloading index: package_esp32_index.json downloaded                                                                  
+Installing platform esp32:esp32@4.0.0...
+Skipping platform configuration....
+Platform esp32:esp32@4.0.0 installed
+Installed Adafruit Unified Sensor@1.2.0
+Already installed Adafruit Unified Sensor@1.2.0
+ID          Installed Latest Name
+esp32:esp32 4.0.0     4.0.0  esp32
+
+EXIT 0

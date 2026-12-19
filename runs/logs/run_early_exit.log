@@ -1,0 +1,36 @@
+val_pd: n=66 acc@T=0.561 (22s)
+val_tom: n=264 acc@T=0.864 (79s)
+test_pd: n=69 acc@T=0.493 (21s)
+test_tom: n=234 acc@T=0.885 (70s)
+test_lab: n=2734 acc@T=0.957 (824s)
+{
+ "chosen": {
+  "t_min": 8,
+  "stable": 8,
+  "accuracy": 0.02727272727272727,
+  "mean_steps": 11.327272727272728,
+  "p90_steps": 13.0,
+  "val_accuracy_at_T": 0.803030303030303
+ },
+ "test": {
+  "test_pd": {
+   "at_T": 0.4927536231884058,
+   "accuracy": 0.08695652173913043,
+   "mean_steps": 11.08695652173913,
+   "p90_steps": 13.0
+  },
+  "test_tom": {
+   "at_T": 0.8846153846153846,
+   "accuracy": 0.0,
+   "mean_steps": 11.188034188034187,
+   "p90_steps": 13.0
+  },
+  "test_lab": {
+   "at_T": 0.9568397951719093,
+   "accuracy": 0.28749085588880763,
+   "mean_steps": 11.905998536942208,
+   "p90_steps": 14.0
+  }
+ }
+}
+EXIT 0

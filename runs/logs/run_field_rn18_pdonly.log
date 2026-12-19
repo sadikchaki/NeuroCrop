@@ -1,0 +1,16 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+field train=611 plantdoc_val=66 device=cuda
+epoch 0 (start) {'plantdoc_val': 0.2878787878787879}
+epoch 1/12 loss=1.538 {'plantdoc_val': 0.3787878787878788} (0.2 min)
+epoch 2/12 loss=1.021 {'plantdoc_val': 0.5303030303030303} (0.1 min)
+epoch 3/12 loss=0.902 {'plantdoc_val': 0.5303030303030303} (0.1 min)
+epoch 4/12 loss=0.776 {'plantdoc_val': 0.5151515151515151} (0.1 min)
+epoch 5/12 loss=0.709 {'plantdoc_val': 0.5757575757575758} (0.1 min)
+epoch 6/12 loss=0.684 {'plantdoc_val': 0.5} (0.1 min)
+epoch 7/12 loss=0.668 {'plantdoc_val': 0.5454545454545454} (0.1 min)
+epoch 8/12 loss=0.630 {'plantdoc_val': 0.5606060606060606} (0.1 min)
+epoch 9/12 loss=0.597 {'plantdoc_val': 0.6060606060606061} (0.1 min)
+epoch 10/12 loss=0.582 {'plantdoc_val': 0.6060606060606061} (0.1 min)
+epoch 11/12 loss=0.552 {'plantdoc_val': 0.5606060606060606} (0.1 min)
+epoch 12/12 loss=0.564 {'plantdoc_val': 0.5757575757575758} (0.1 min)
+best mean field val=0.606 -> run_field_rn18_pdonly
