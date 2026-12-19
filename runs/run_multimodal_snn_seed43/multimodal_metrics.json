@@ -1,0 +1,45 @@
+{
+ "data": "image spikes real; sensor windows SIMULATED from class weather profiles",
+ "p_informative": 0.6,
+ "backbone": "run_field_rn18_tom/snn_converted_p999_T128.pt",
+ "models": {
+  "fusion": {
+   "val_acc": 0.9144578313253012,
+   "params": 35530
+  },
+  "image": {
+   "val_acc": 0.9048192771084337,
+   "params": 33482
+  },
+  "sensor": {
+   "val_acc": 0.35180722891566263,
+   "params": 2762
+  }
+ },
+ "test": {
+  "pd_test": {
+   "n": 69,
+   "image_only": 0.4927536231884058,
+   "sensor_only": 0.36231884057971014,
+   "fusion": 0.5217391304347826,
+   "fusion_shuffled_sensors": 0.4492753623188406,
+   "fusion_uninformative_sensors": 0.4492753623188406
+  },
+  "pv_test": {
+   "n": 1000,
+   "image_only": 0.977,
+   "sensor_only": 0.287,
+   "fusion": 0.973,
+   "fusion_shuffled_sensors": 0.973,
+   "fusion_uninformative_sensors": 0.972
+  },
+  "tom_test": {
+   "n": 234,
+   "image_only": 0.9017094017094017,
+   "sensor_only": 0.46153846153846156,
+   "fusion": 0.8760683760683761,
+   "fusion_shuffled_sensors": 0.8675213675213675,
+   "fusion_uninformative_sensors": 0.8461538461538461
+  }
+ }
+}
