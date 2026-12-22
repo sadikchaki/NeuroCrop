@@ -15,8 +15,11 @@ Per zone, the ESP32 prints one JSON line a minute on USB serial
      then an alert when P(stress) >= p_min for k consecutive windows, at most one per
      6 h per zone, with the sensors that moved as the reason. A missing row means no
      decision for that window (nothing is filled in);
-  4. classifies photos dropped into data/live/inbox/<ZONE>/ with the GAP
-     spiking CNN, fused with that zone's humidity and stress state;
+     Next to it, a plain soil-dryness rule (scripts/soil_rule.py) warns of slow
+     drying the SNN misses, and flags a sudden drop as a probe problem;
+  4. classifies photos dropped into data/live/inbox/<ZONE>/ with the converted
+     spiking ResNet-18 (scripts/predict_image.py), fused with that zone's humidity
+     and stress state;
   5. writes every farmer alert (localized) to the store-and-forward outbox and
      to data/live/alerts.html, which a phone on the laptop's hotspot can open
      without internet: python -m http.server 8000 -d data/live
@@ -131,9 +134,10 @@ class Live:
             self.last_alert: dict[str, datetime] = {}
         # threshold rule next to the SNN for slow soil drying (scripts/soil_rule.py); state survives restarts
         sd, self.soil_file = self.lc.get("soil_dry_rule"), out / "soil_rule_state.json"
-        self.soil_rule = SoilDryRule(sd["share"], sd["k"], bucket_min, sd["lag_days"], sd["window_days"], sd["min_days"],
-                                     json.loads(self.soil_file.read_text(encoding="utf-8")) if self.soil_file.exists()
-                                     else None) if sd else None
+        self.soil_rule = SoilDryRule(
+            sd["share"], sd["k"], bucket_min, quantile=sd["quantile"], lag_days=sd["lag_days"],
+            window_days=sd["window_days"], min_days=sd["min_days"], jump_share=sd["jump_share"],
+            state=json.loads(self.soil_file.read_text(encoding="utf-8")) if self.soil_file.exists() else None) if sd else None
         self.image_net = None
         self._restore()
 
@@ -261,9 +265,10 @@ class Live:
             self.soil_file.write_text(json.dumps(self.soil_rule.state), encoding="utf-8")
             if event == "learnt":
                 self.system(b["start"], f"{zone}: normal soil moisture learnt; soil-dryness alerts on")
-            elif event == "alert":
-                text = self.cfg["advisory_templates"][self.language]["soil_dry"].format(zone_id=zone)
-                self.farmer_alert("soil_dry", zone, b["start"], text, "review soon", codes=["soil_moisture_vwc_pct"])
+            elif event in ("alert", "probe"):  # probe: sudden drop, so check the sensor, not the watering
+                kind = "soil_dry" if event == "alert" else "soil_probe"
+                text = self.cfg["advisory_templates"][self.language][kind].format(zone_id=zone)
+                self.farmer_alert(kind, zone, b["start"], text, "review soon", codes=["soil_moisture_vwc_pct"])
 
         obs = make_observation(row, self.cfg)
         for adv in self.pipeline.process(obs):  # already queued by the pipeline

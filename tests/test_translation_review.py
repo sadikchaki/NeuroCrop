@@ -17,7 +17,7 @@ def test_export_apply_roundtrip_keeps_backup_and_placeholders(tmp_path, monkeypa
     sheet = tmp_path / "review.csv"
     tr.export(sheet)
     rows = list(csv.DictReader(open(sheet, encoding="utf-8-sig")))
-    assert len(rows) == 25  # 4 advisories + 10 class names + 7 photo templates + 4 sensor names
+    assert len(rows) == 26  # 5 advisories + 10 class names + 7 photo templates + 4 sensor names
     ew = next(r for r in rows if r["id"] == "advisory_templates/*/early_warning")
     ew["Hindi correction"] = "ज़ोन {zone_id}: परीक्षण"           # keeps {zone_id}: accepted
     ew["Marathi correction"] = "झोन: चाचणी"                      # drops {zone_id}: rejected
