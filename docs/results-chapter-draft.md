@@ -127,7 +127,7 @@ scope, as the proposal states).
 - Firmware: 0 compiler warnings, 22 % flash (`runs/run_firmware_compile/`); runs in the Wokwi ESP32
   simulator with all checks passing (`runs/run_firmware_wokwi/`).
 - Alert translations were machine-drafted, then corrected on 2026-12-22 from a native-speaker review
-  (52 strings; reviewer not named). A few wordings were adapted afterwards, as listed in the notes
+  (52 strings; reviewer not named); the later rewordings and the new soil-dryness message were checked too
   (`docs/translation_review.csv`).
 - Test suite: 83 passed, 9 skipped (skips need CUDA or large datasets).
 

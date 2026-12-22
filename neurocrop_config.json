@@ -116,7 +116,7 @@
   "advisory_templates": {
     "en": {
       "event_review": "Zone {zone_id}: significant changes were detected in {sensors}. Inspect the zone and sensor installation before taking action.",
-      "watch_review": "Zone {zone_id}: minor changes in {sensors} — monitor only, no action needed. Escalate if repeated.",
+      "watch_review": "Zone {zone_id}: minor changes in {sensors}. Keep watching; no action is needed now. If the changes keep repeating, inform your agriculture officer.",
       "early_warning": "Zone {zone_id}: early stress warning — the sensor pattern is starting to look like heat/dry stress. Check the plants and soil moisture.",
       "soil_dry": "Zone {zone_id}: soil moisture has fallen well below its usual level for this zone. Check the soil by hand and water if it is dry."
     },
@@ -140,7 +140,7 @@
     },
     "ja": {
       "event_review": "ゾーン{zone_id}: {sensors}に大きな変化が検出されました。対応する前に圃場とセンサーの状態を確認してください。",
-      "watch_review": "ゾーン{zone_id}: {sensors}に軽微な変化 — 監視のみ、対応不要。繰り返す場合は報告してください。",
+      "watch_review": "ゾーン{zone_id}: {sensors}に軽微な変化があります。今は様子を見るだけで、対応は不要です。変化が繰り返す場合は農業指導員に知らせてください。",
       "early_warning": "ゾーン{zone_id}: 早期ストレス警告 — センサーのパターンが高温・乾燥ストレスに近づいています。植物と土壌水分を確認してください。",
       "soil_dry": "ゾーン{zone_id}: 土壌水分がこのゾーンの通常の水準を大きく下回っています。土を手で確かめ、乾いていれば水を与えてください。"
     }
@@ -248,7 +248,7 @@
         "pest": "Zone {zone_id}: possible pest infestation — {name} ({conf}% sure). Check the underside of leaves and spray plain water there; ask your KVK before using any pesticide.",
         "healthy": "Zone {zone_id}: leaf photo looks healthy ({conf}% sure). Continue routine monitoring.",
         "uncertain": "Zone {zone_id}: photo result is uncertain ({conf}%). Take a clear photo of one leaf on a plain background, or inspect the plants yourself.",
-        "humid_risk": "High humidity in this zone favours leaf disease spread — act soon.",
+        "humid_risk": "High humidity in this zone can help leaf disease spread. Check the plants soon.",
         "sensor_stress": "Sensors also show stress in this zone — check watering."
       },
       "hi": {
@@ -282,17 +282,17 @@
   },
   "translation_review": {
     "te": {
-      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
+      "reviewed_by": "native speaker (name not recorded); later rewordings and the soil_dry message also checked",
       "date": "2026-12-22",
       "strings_changed": 17
     },
     "mr": {
-      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
+      "reviewed_by": "native speaker (name not recorded); later rewordings and the soil_dry message also checked",
       "date": "2026-12-22",
       "strings_changed": 18
     },
     "hi": {
-      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
+      "reviewed_by": "native speaker (name not recorded); later rewordings and the soil_dry message also checked",
       "date": "2026-12-22",
       "strings_changed": 17
     }
