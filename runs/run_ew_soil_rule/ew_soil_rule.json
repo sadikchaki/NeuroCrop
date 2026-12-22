@@ -1,0 +1,181 @@
+{
+ "doc": "Same semi-synthetic setup as ew_drought.py: real 15-min readings with soil moisture alone lowered\nlinearly over 1 or 3 days (to 70 % or 50 % of its value), then rewatered, 3+ normal days between\ndroughts. Droughts start only after the 7-day baseline.\n- settings (share x baseline, k readings in a row) are chosen on the 4 TRAINING compartments:\n  best mean warned rate with <= 1 false alert/week on clean readings (as for the SNN rule);\n- results are reported on the 2 UNSEEN compartments from 2020-03-23, as in ew_drought.py.\nA drought counts as warned if the alert comes while the soil is drying; lead = hours before the\ndriest point. Any other alert counts as false.",
+ "baseline_days": 7,
+ "train_grid": [
+  {
+   "share": 0.6,
+   "k": 1,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.5078201368523949,
+   "mean_lead_h": 6.577156756214216
+  },
+  {
+   "share": 0.6,
+   "k": 4,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.4992974095796676,
+   "mean_lead_h": 6.061585156761037
+  },
+  {
+   "share": 0.6,
+   "k": 8,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.4866202346041056,
+   "mean_lead_h": 5.713677081553316
+  },
+  {
+   "share": 0.7,
+   "k": 1,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.6983443304007819,
+   "mean_lead_h": 12.712736945308041
+  },
+  {
+   "share": 0.7,
+   "k": 4,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.6649560117302054,
+   "mean_lead_h": 12.37747148758697
+  },
+  {
+   "share": 0.7,
+   "k": 8,
+   "max_false_alerts_per_week": 0.09678116223806436,
+   "mean_warned": 0.6421065493646139,
+   "mean_lead_h": 11.727899712854349
+  },
+  {
+   "share": 0.8,
+   "k": 1,
+   "max_false_alerts_per_week": 0.24195290559516092,
+   "mean_warned": 0.9757148093841643,
+   "mean_lead_h": 21.702206774305655
+  },
+  {
+   "share": 0.8,
+   "k": 4,
+   "max_false_alerts_per_week": 0.19356232447612873,
+   "mean_warned": 0.9738208699902249,
+   "mean_lead_h": 20.42146622571932
+  },
+  {
+   "share": 0.8,
+   "k": 8,
+   "max_false_alerts_per_week": 0.14518219789716263,
+   "mean_warned": 0.9562866568914956,
+   "mean_lead_h": 19.265057270091617
+  },
+  {
+   "share": 0.85,
+   "k": 1,
+   "max_false_alerts_per_week": 0.3387584617600461,
+   "mean_warned": 0.9500244379276638,
+   "mean_lead_h": 27.888302810470776
+  },
+  {
+   "share": 0.85,
+   "k": 4,
+   "max_false_alerts_per_week": 0.29036439579432527,
+   "mean_warned": 0.9500244379276638,
+   "mean_lead_h": 26.564062077245673
+  },
+  {
+   "share": 0.85,
+   "k": 8,
+   "max_false_alerts_per_week": 0.29034348671419313,
+   "mean_warned": 0.9500244379276638,
+   "mean_lead_h": 25.092855451839828
+  },
+  {
+   "share": 0.9,
+   "k": 1,
+   "max_false_alerts_per_week": 1.5970041768687888,
+   "mean_warned": 0.9107099217986315,
+   "mean_lead_h": 33.675404822356924
+  },
+  {
+   "share": 0.9,
+   "k": 4,
+   "max_false_alerts_per_week": 1.2098516491430218,
+   "mean_warned": 0.9107099217986315,
+   "mean_lead_h": 32.53573316988202
+  },
+  {
+   "share": 0.9,
+   "k": 8,
+   "max_false_alerts_per_week": 0.9194872533486966,
+   "mean_warned": 0.9268084066471164,
+   "mean_lead_h": 31.449542493796528
+  }
+ ],
+ "chosen": {
+  "share": 0.8,
+  "k": 1
+ },
+ "test": {
+  "Reference": {
+   "clean": {
+    "false_alerts_per_week": 0.0,
+    "events": 0,
+    "warned": null,
+    "mean_lead_h": 0.0
+   },
+   "1 day to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "events": 12,
+    "warned": 1.0,
+    "mean_lead_h": 6.75
+   },
+   "1 day to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "events": 12,
+    "warned": 1.0,
+    "mean_lead_h": 13.395833333333334
+   },
+   "3 days to 70 %": {
+    "false_alerts_per_week": 0.13309566250742721,
+    "events": 8,
+    "warned": 1.0,
+    "mean_lead_h": 14.03125
+   },
+   "3 days to 50 %": {
+    "false_alerts_per_week": 0.13309566250742721,
+    "events": 8,
+    "warned": 1.0,
+    "mean_lead_h": 37.40625
+   }
+  },
+  "TheAutomators": {
+   "clean": {
+    "false_alerts_per_week": 0.0,
+    "events": 0,
+    "warned": null,
+    "mean_lead_h": 0.0
+   },
+   "1 day to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "events": 12,
+    "warned": 1.0,
+    "mean_lead_h": 8.208333333333334
+   },
+   "1 day to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "events": 12,
+    "warned": 1.0,
+    "mean_lead_h": 13.520833333333334
+   },
+   "3 days to 70 %": {
+    "false_alerts_per_week": 0.13309566250742721,
+    "events": 8,
+    "warned": 1.0,
+    "mean_lead_h": 23.21875
+   },
+   "3 days to 50 %": {
+    "false_alerts_per_week": 0.13309566250742721,
+    "events": 8,
+    "warned": 1.0,
+    "mean_lead_h": 39.78125
+   }
+  }
+ }
+}
