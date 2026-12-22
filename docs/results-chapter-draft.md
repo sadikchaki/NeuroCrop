@@ -83,11 +83,15 @@ slow soil-only drought is mostly missed: 17–91 % of 1-day and 0–22 % of 3-da
 hour every day becomes "normal" after the first day.
 
 **Covering slow drying with a plain rule.** A separate soil-dryness rule now runs next to the SNN: it
-alerts when soil moisture falls below 80 % of the zone's normal level (the median of its readings 3–10
-days earlier). Its settings were chosen on the 4 training greenhouses; on the 2 unseen ones it warned
-every 1-day and 3-day drought, 7–40 h before the driest point, with no false alerts on normal readings
-(Figure 5, `runs/run_ew_soil_rule/`). This is a threshold rule, not an SNN result: it shows that the
-system as a whole covers slow drying, not that the SNN does.
+alerts when soil moisture falls below 70 % of the zone's normal level (the median of its readings 3–10
+days earlier), and treats a sudden drop as a sensor that has come out of the soil. Its settings were
+chosen with at most one false alert a month allowed, on the 4 training greenhouses and a simulated
+hand-watered pot. On the 2 unseen greenhouses it warned every drought to 50 % (9–28 h before the
+driest point) and 22–44 % of mild ones to 70 %, with no false alerts; on new pot simulations it gave
+no false alerts and warned 100 % of droughts in pots watered daily (25 h before wilting) and 78 % in
+pots watered every 2 days (Figure 5, `runs/run_ew_soil_rule/`). A first setting (80 % of normal)
+warned more but gave up to 1.6 false alerts a week on pots watered every 2 days. This is a threshold
+rule, not an SNN result: it shows that the system as a whole covers slow drying, not that the SNN does.
 
 **Sensor choice.** With a cheaper DHT11 (whole-number readings, humidity ≥ 20 %) the model still
 works (0–0.27 false alerts/week, 100 % full-size stress warned) but misses more slow build-ups
@@ -129,7 +133,7 @@ scope, as the proposal states).
 - Alert translations were machine-drafted, then corrected on 2026-12-22 from a native-speaker review
   (52 strings; reviewer not named); the later rewordings and the new soil-dryness message were checked too
   (`docs/translation_review.csv`).
-- Test suite: 83 passed, 9 skipped (skips need CUDA or large datasets).
+- Test suite: 85 passed, 9 skipped (skips need CUDA or large datasets).
 
 ## 6. Summary against the hypotheses
 

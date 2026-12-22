@@ -32,7 +32,7 @@ It is decision support only: the system never switches irrigation or any other e
 | 3 | SNN architecture for visual + sensor data | Mostly done: photo SNN and sensor SNN deployed; joint SNN gain not yet consistent |
 | 4 | Early stress detection before visible symptoms | Done in simulation and on real sensor data with added stress; real symptoms need the pilot |
 | 5 | Low-power prototype, neuromorphic-compatible | Software done: NIR export, 8-bit weights, measured laptop energy; physical nodes pending |
-| 6 | Offline multilingual farmer alerts | Done; translations are machine-drafted and await native-speaker review |
+| 6 | Offline multilingual farmer alerts | Done; Hindi, Marathi and Telugu texts checked by a native speaker |
 
 ## Key results
 
@@ -46,11 +46,11 @@ It is decision support only: the system never switches irrigation or any other e
 | Neuromorphic readiness | Sensor SNN exported to NIR, reproduced exactly; runs unchanged with 8-bit weights (2.7 KB) |
 | Live system | Two zones, fault and reconnect handling, 10-day soak with two emulated nodes: memory flat |
 | ESP32 firmware | 0 compiler warnings, 22 % flash; all checks pass in the Wokwi simulator |
-| Tests | 83 passed, 9 skipped (skips need CUDA or large optional datasets) |
+| Tests | 85 passed, 9 skipped (skips need CUDA or large optional datasets) |
 
 The early-warning model is a fast-stress detector: it mostly misses slow, soil-only droughts
-(`runs/run_ew_drought/`). A plain soil-dryness rule runs next to it and caught all of them in the same
-test (`runs/run_ew_soil_rule/`). Honest limits: the stress events in the sensor tests are added to real readings, not observed in
+(`runs/run_ew_drought/`). A plain soil-dryness rule runs next to it: it warned every deep drought
+with no false alerts in the same test (`runs/run_ew_soil_rule/`). Honest limits: the stress events in the sensor tests are added to real readings, not observed in
 plants. A Dutch greenhouse is not an Indian open field. The energy advantage of SNNs is theoretical
 until the models run on neuromorphic hardware. Details: [`docs/panel-brief.md`](docs/panel-brief.md).
 
@@ -97,6 +97,7 @@ Larger training checkpoints are kept offline. Tests that need them are skipped.
 
 ## Documentation
 
+- [`Explanation.md`](Explanation.md): the whole project explained in plain words, A to Z (start here)
 - [`docs/requirements.md`](docs/requirements.md): objectives, research questions, all results with evidence paths
 - [`docs/hardware.md`](docs/hardware.md): parts list, wiring, calibration, hardware test checklist
 - [`docs/before-hardware-guide.md`](docs/before-hardware-guide.md): steps done before the parts arrive

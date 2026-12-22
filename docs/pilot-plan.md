@@ -13,7 +13,11 @@ The report must say so.
 | Plants | tomato, same age and variety, same pot size and soil | same |
 | Place | side by side, same sun and shade | same |
 | Node | ESP32 node ZONE_1 | ESP32 node ZONE_2 |
-| Watering | normal schedule throughout | normal, except during the drought phases below |
+| Watering | every day at the same time, same amount | same, except during the drought phases below |
+
+Daily watering is recommended: with watering only every 2 days the soil's normal low is already
+close to wilting, and in the simulation the soil-dryness alert then caught 78 % of droughts instead
+of 100 %.
 
 Before day 1: hardware day done (`docs/hardware.md` §3–4, `scripts/hardware_day.py`: H1, H3–H6, H8
 pass), soil calibration and CO₂ zero point recorded, both zones reading for at least 24 h.
@@ -83,17 +87,24 @@ and cannot detect, not a failed pilot.
 (`scripts/soil_rule.py`). It is reported as a threshold rule, never as SNN evidence. Fixed before
 phase A:
 
-- alert when a zone's soil moisture is below **80 %** of its normal level for one 15-min reading;
+- alert when a zone's soil moisture is below **70 %** of its normal level for one 15-min reading;
   normal level = median of that zone's readings from 3 to 10 days ago (so it follows plant growth,
   while a drought of a few days barely lowers it); one alert per dry spell, re-armed after watering;
+- a drop of more than 20 % of the normal level within one reading is not drying (real soil never
+  falls that fast): the farmer is asked to check that the soil sensor is still in the soil, and no
+  dry alert is sent until the reading comes back;
 - it switches on after 6 days of readings (the alerts page says "soil-dryness alerts on"), so it is
   active from the end of phase A;
-- settings were chosen on 4 training greenhouses and tested on 2 unseen ones: it warned 100 % of the
-  1-day and 3-day droughts, 7–40 h before the driest point, with no false alerts on normal readings
-  (`runs/run_ew_soil_rule/`, Figure 5).
+- settings were chosen with at most one false alert a month allowed, on 4 training greenhouses and a
+  simulated hand-watered pot, then tested on 2 unseen greenhouses and new pot simulations
+  (`runs/run_ew_soil_rule/`, Figure 5): **no false alerts** on normal readings; every deep drought
+  warned; pots watered daily: 100 % of droughts warned, 25 h before wilting on average; watered every
+  2 days: 78 %, 13 h before. Mild dips (soil only down to 70 %) are mostly not warned, by design.
+  A first version (80 % of normal) warned more, but gave up to 1.6 false alerts a week on pots
+  watered every 2 days, so it was replaced.
 
 Pre-registered expectation for the pilot: a soil-dryness alert in Zone 2 during each drought, before
-visible wilting, and none in Zone 1. Pots watered by hand swing more than greenhouse slabs, so false
+visible wilting, and none in Zone 1. Real pots may behave differently from the simulation, so false
 alerts in Zone 1 are possible; they will be counted, not explained away.
 
 ## 7. Risks and what to do

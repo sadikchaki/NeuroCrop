@@ -153,7 +153,7 @@ def fig_drought():
                [100 * np.mean([x["warned"] for x in r["scenarios"][n].values()]) for n in names])]
     if rule:
         series.append((f"Soil-dryness rule (below {rule['chosen']['share']:.0%} of normal)", S2,
-                       [100 * np.mean([rule["test"][c][n]["warned"] for c in rule["test"]]) for n in names]))
+                       [100 * np.mean([rule["test"]["greenhouse"][c][n]["warned"] for c in rule["test"]["greenhouse"]]) for n in names]))
     fig, ax = plt.subplots(figsize=(7, 2.6 + 0.8 * (len(series) - 1)))
     h = 0.8 / len(series)
     y = np.arange(len(names))[::-1]
