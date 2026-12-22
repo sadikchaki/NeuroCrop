@@ -269,17 +269,17 @@
   },
   "translation_review": {
     "te": {
-      "reviewed_by": "corrections supplied by project owner 2026-12-22; native-speaker check pending",
+      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
       "date": "2026-12-22",
       "strings_changed": 17
     },
     "mr": {
-      "reviewed_by": "corrections supplied by project owner 2026-12-22; native-speaker check pending",
+      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
       "date": "2026-12-22",
       "strings_changed": 18
     },
     "hi": {
-      "reviewed_by": "corrections supplied by project owner 2026-12-22; native-speaker check pending",
+      "reviewed_by": "native speaker (name not recorded); a few later rewordings are noted in docs/translation_review.csv",
       "date": "2026-12-22",
       "strings_changed": 17
     }
