@@ -76,6 +76,10 @@ neuromorphic hardware (future scope). Do the energy measurement (Step 2) with th
 
 Proves: the farmer messages are correct and natural, not only machine-drafted.
 
+Status 2026-12-22: 52 corrections the owner supplied are applied; the sheet now shows the
+corrected text as the draft, with notes on the choices made. What is left is the check below by
+named native speakers.
+
 1. Open `docs/translation_review.csv` in Excel or Google Sheets (24 messages: alert
    texts, photo results, disease names, sensor names).
 2. Give it to one native speaker per language (a friend, teacher or KVK staff member).

@@ -119,9 +119,10 @@ scope, as the proposal states).
   (189.8 → 192.9 MB) (`runs/run_soak/`).
 - Firmware: 0 compiler warnings, 22 % flash (`runs/run_firmware_compile/`); runs in the Wokwi ESP32
   simulator with all checks passing (`runs/run_firmware_wokwi/`).
-- Alert translations are machine-drafted and await native-speaker review
+- Alert translations were machine-drafted, then corrected on 2026-12-22 from a review the project
+  owner supplied (52 strings). A named native speaker has not yet confirmed them
   (`docs/translation_review.csv`).
-- Test suite: 74 passed, 9 skipped (skips need CUDA or large datasets).
+- Test suite: 79 passed, 9 skipped (skips need CUDA or large datasets).
 
 ## 6. Summary against the hypotheses
 
