@@ -28,7 +28,15 @@ both networks; with n = 69 the PlantDoc figure has a wide uncertainty.
 heavy JPEG compression and off-centre crops, falls 6–8 points with blur, low resolution or rotation (TOM2024),
 and falls most for dark (−15 points on TOM2024) and overexposed photos (−11 points).
 
-<!-- LIGHTING_RESULT -->
+**Retraining with wider lighting did not help enough.** A copy of the photo model was retrained with stronger
+brightness and contrast changes (`finetune_field.py --light-aug`, `runs/run_field_rn18_tom_light/`). The choice was made on
+the validation photos only, with a rule fixed beforehand: replace the live model only if clean accuracy drops by no more
+than 1 point and the dark and overexposed results improve. On validation, dark TOM2024 photos improved from 0.682 to 0.788
+and overexposed PlantDoc photos from 0.409 to 0.515, but clean PlantDoc accuracy fell from 0.561 to 0.485. The live model
+was therefore kept. The test photos, scored afterwards only for the record, show the same pattern (overexposed TOM2024
+0.774 → 0.880; clean 0.885 → 0.880 and 0.493 → 0.478). Evidence: `runs/run_photo_robustness_val_current/`,
+`runs/run_photo_robustness_val_light/`, `runs/run_photo_robustness_light/`. The practical answer stays the same: take
+photos in shade or daylight, and let the 0.6 confidence gate refuse doubtful ones.
 
 **Speed.** One photo takes 0.9 s on the laptop GPU and 8–12 s on its CPU (`runs/run_photo_latency/`).
 
