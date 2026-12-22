@@ -82,6 +82,13 @@ slow soil-only drought is mostly missed: 17–91 % of 1-day and 0–22 % of 3-da
 (Figure 5, `runs/run_ew_drought/`). It is a fast-stress detector. A stress that repeats at the same
 hour every day becomes "normal" after the first day.
 
+**Covering slow drying with a plain rule.** A separate soil-dryness rule now runs next to the SNN: it
+alerts when soil moisture falls below 80 % of the zone's normal level (the median of its readings 3–10
+days earlier). Its settings were chosen on the 4 training greenhouses; on the 2 unseen ones it warned
+every 1-day and 3-day drought, 7–40 h before the driest point, with no false alerts on normal readings
+(Figure 5, `runs/run_ew_soil_rule/`). This is a threshold rule, not an SNN result: it shows that the
+system as a whole covers slow drying, not that the SNN does.
+
 **Sensor choice.** With a cheaper DHT11 (whole-number readings, humidity ≥ 20 %) the model still
 works (0–0.27 false alerts/week, 100 % full-size stress warned) but misses more slow build-ups
 (8–100 % vs 50–100 %) (`runs/run_ew_dht11/`). The DHT22 was kept.
@@ -122,7 +129,7 @@ scope, as the proposal states).
 - Alert translations were machine-drafted, then corrected on 2026-12-22 from a native-speaker review
   (52 strings; reviewer not named). A few wordings were adapted afterwards, as listed in the notes
   (`docs/translation_review.csv`).
-- Test suite: 79 passed, 9 skipped (skips need CUDA or large datasets).
+- Test suite: 83 passed, 9 skipped (skips need CUDA or large datasets).
 
 ## 6. Summary against the hypotheses
 

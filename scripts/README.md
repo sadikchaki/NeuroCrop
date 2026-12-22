@@ -37,6 +37,7 @@ because they import each other by module name (for example `from train_sensor_sn
 | `ew_adapt.py` | the current model: trained on real readings, tested on unseen compartments |
 | `ew_dht11.py` | would a cheaper DHT11 sensor still work? |
 | `ew_drought.py` | does the live model notice a slow, soil-only drought? (mostly not) |
+| `soil_rule.py`, `ew_soil_rule.py` | soil-dryness threshold rule next to the SNN; choose and test its settings |
 | `multimodal_snn.py` | one SNN reading photo + sensors together |
 
 ## Low power and neuromorphic readiness

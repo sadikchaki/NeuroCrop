@@ -80,7 +80,7 @@ Status 2026-12-22: 52 corrections from a native-speaker review are applied; the 
 the corrected text as the draft. Only the few rewordings in the notes column still need a quick
 native-speaker check, using the steps below.
 
-1. Open `docs/translation_review.csv` in Excel or Google Sheets (24 messages: alert
+1. Open `docs/translation_review.csv` in Excel or Google Sheets (25 messages: alert
    texts, photo results, disease names, sensor names).
 2. Give it to one native speaker per language (a friend, teacher or KVK staff member).
    For each row they read the **English** and the **draft**, and only if the draft is wrong

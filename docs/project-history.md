@@ -1134,3 +1134,11 @@ Authority: the original proposal's six objectives (quoted in `docs/requirements.
 - Repository: https://github.com/sadikchaki/NeuroCrop (branch `main`, SHA-256 object format). 27 topic commits on top of the GitHub initial commit (MIT licence).
 - `neurocrop_readme.md` moved to `docs/project-history.md` (this file); `scripts/README.md` indexes the scripts by area; root `README.md` rewritten with objectives, results and limits.
 - Fresh-clone check: tests that need the photo datasets (not in git) now skip via a `needs_data` marker (`tests/conftest.py`): 66 passed, 17 skipped on a clean clone; 74 passed, 9 skipped with the datasets.
+
+## 25.37 Last work before the hardware (2026-12-20 to 2026-12-22)
+
+- Hardware-day helper `scripts/hardware_day.py` (checks H1, H3–H6, H8; soil calibration writes the config and keeps a backup), drought replay (`runs/run_ew_drought/`: the SNN mostly misses slow soil-only drying), two-zone pilot plan (`docs/pilot-plan.md`), report figures and a results-chapter draft (`docs/figures/`, `docs/results-chapter-draft.md`).
+- Photo model retrained with wider lighting (`--light-aug`, `runs/run_field_rn18_tom_light/`). Decided on validation photos only: dark and overexposed photos improved, clean PlantDoc fell 0.561 → 0.485, so the live photo model is kept.
+- Translations: 52 hi/mr/te corrections from a native-speaker review (reviewer not named) applied with `scripts/translation_review.py`; nouns after `{name}` dropped where the class names already end in them; early warning keeps the sensors as the subject. Pre-review config kept in `archive/superseded/`.
+- Soil-dryness rule (`scripts/soil_rule.py`) next to the SNN: alert below 80 % of the median of the readings 3–10 days earlier. A normal level learnt once from the first week was rejected first: the greenhouse slabs fell from ~93 % to ~75 % after planting, so it went stale. Chosen on 4 training compartments; on 2 unseen ones it warned all 1-day and 3-day droughts, 7–40 h before the driest point, 0 false alerts/week on normal readings (`runs/run_ew_soil_rule/`). Live: `kind: soil_dry`, state in `data/live/soil_rule_state.json`, new `soil_dry` message in five languages (hi/mr/te awaiting a native-speaker check).
+- Tests: 83 passed, 9 skipped.

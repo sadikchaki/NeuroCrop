@@ -46,10 +46,11 @@ It is decision support only: the system never switches irrigation or any other e
 | Neuromorphic readiness | Sensor SNN exported to NIR, reproduced exactly; runs unchanged with 8-bit weights (2.7 KB) |
 | Live system | Two zones, fault and reconnect handling, 10-day soak with two emulated nodes: memory flat |
 | ESP32 firmware | 0 compiler warnings, 22 % flash; all checks pass in the Wokwi simulator |
-| Tests | 74 passed, 9 skipped (skips need CUDA or large optional datasets) |
+| Tests | 83 passed, 9 skipped (skips need CUDA or large optional datasets) |
 
 The early-warning model is a fast-stress detector: it mostly misses slow, soil-only droughts
-(`runs/run_ew_drought/`). Honest limits: the stress events in the sensor tests are added to real readings, not observed in
+(`runs/run_ew_drought/`). A plain soil-dryness rule runs next to it and caught all of them in the same
+test (`runs/run_ew_soil_rule/`). Honest limits: the stress events in the sensor tests are added to real readings, not observed in
 plants. A Dutch greenhouse is not an Indian open field. The energy advantage of SNNs is theoretical
 until the models run on neuromorphic hardware. Details: [`docs/panel-brief.md`](docs/panel-brief.md).
 

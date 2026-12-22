@@ -95,6 +95,10 @@ baseline will treat stress as normal. Sensor faults, photos and event alerts wor
 minute. The learnt values are in `data/live/site_baseline.json`; to relearn a zone (e.g. after moving
 its node), rename that file and restart. Previous model, no baseline: add `--sensor-model runs/run_sensor_snn_sod`.
 
+**Soil-dryness alert:** a plain rule next to the model warns when a zone's soil moisture falls below
+80 % of its usual level (the median of the readings 3–10 days ago). It switches on after 6 days of
+readings ("soil-dryness alerts on" on the alerts page); its state is in `data/live/soil_rule_state.json`.
+
 Dry run without hardware (labelled `replay:` in every row; one replayed day is too short for the
 baseline, so it uses the previous model):
 `python neurocrop_live.py --replay tests/data/replay_two_zones.jsonl --out data/replay_demo --lang mr --sensor-model runs/run_sensor_snn_sod`

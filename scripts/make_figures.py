@@ -147,19 +147,29 @@ def fig_drought():
     r = load("runs/run_ew_drought/ew_drought.json")
     if not r:
         return
+    rule = load("runs/run_ew_soil_rule/ew_soil_rule.json")
     names = list(r["scenarios"])
-    fig, ax = plt.subplots(figsize=(7, 2.6))
-    v = [100 * np.mean([x["warned"] for x in r["scenarios"][n].values()]) for n in names]
+    series = [("Spiking early-warning model", S1,
+               [100 * np.mean([x["warned"] for x in r["scenarios"][n].values()]) for n in names])]
+    if rule:
+        series.append((f"Soil-dryness rule (below {rule['chosen']['share']:.0%} of normal)", S2,
+                       [100 * np.mean([rule["test"][c][n]["warned"] for c in rule["test"]]) for n in names]))
+    fig, ax = plt.subplots(figsize=(7, 2.6 + 0.8 * (len(series) - 1)))
+    h = 0.8 / len(series)
     y = np.arange(len(names))[::-1]
-    ax.barh(y, v, height=0.6, color=S1)
-    for yy, vv in zip(y, v):
-        ax.text(vv + 1, yy, f"{vv:.0f}", va="center", fontsize=9, color=INK)
+    for i, (label, color, v) in enumerate(series):
+        yy = y + (len(series) - 1) * h / 2 - i * h
+        ax.barh(yy, v, height=h - 0.04, color=color, label=label)
+        for a, b in zip(yy, v):
+            ax.text(b + 1, a, f"{b:.0f}", va="center", fontsize=9, color=INK)
     ax.set_yticks(y, [f"Soil dries {n}" for n in names])
-    ax.set_xlim(0, 100)
+    ax.set_xlim(0, 108)
     style(ax, "Droughts warned while the soil was drying (%)")
+    if len(series) > 1:
+        ax.legend(loc="lower left", bbox_to_anchor=(0, 1.02), ncol=2, frameon=False, fontsize=8.5)
     save(fig, "fig5_drought.png",
-         "Live early-warning model; soil moisture alone lowered on real greenhouse readings (semi-synthetic). "
-         "Mean of 2 unseen compartments. Source: runs/run_ew_drought/.")
+         "Soil moisture alone lowered on real greenhouse readings (semi-synthetic). Mean of 2 unseen compartments. "
+         "Source: runs/run_ew_drought/, runs/run_ew_soil_rule/.")
 
 
 def main() -> None:

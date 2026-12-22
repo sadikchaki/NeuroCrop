@@ -79,9 +79,22 @@ honest prediction is: **the soil readings will show the drought clearly, but the
 not warn before wilting.** If that happens it is a valid, reportable result about what the model can
 and cannot detect, not a failed pilot.
 
-Open decision (before phase A): add a simple, transparent "soil is getting dry" rule (soil moisture
-below a fixed share of the zone's baseline-week level) as a separate alert next to the SNN, so the
-farmer is told about slow drying. It would be reported as a threshold rule, not as SNN evidence.
+**Decision (2026-12-22): a soil-dryness rule was added** as a separate alert next to the SNN
+(`scripts/soil_rule.py`). It is reported as a threshold rule, never as SNN evidence. Fixed before
+phase A:
+
+- alert when a zone's soil moisture is below **80 %** of its normal level for one 15-min reading;
+  normal level = median of that zone's readings from 3 to 10 days ago (so it follows plant growth,
+  while a drought of a few days barely lowers it); one alert per dry spell, re-armed after watering;
+- it switches on after 6 days of readings (the alerts page says "soil-dryness alerts on"), so it is
+  active from the end of phase A;
+- settings were chosen on 4 training greenhouses and tested on 2 unseen ones: it warned 100 % of the
+  1-day and 3-day droughts, 7–40 h before the driest point, with no false alerts on normal readings
+  (`runs/run_ew_soil_rule/`, Figure 5).
+
+Pre-registered expectation for the pilot: a soil-dryness alert in Zone 2 during each drought, before
+visible wilting, and none in Zone 1. Pots watered by hand swing more than greenhouse slabs, so false
+alerts in Zone 1 are possible; they will be counted, not explained away.
 
 ## 7. Risks and what to do
 
