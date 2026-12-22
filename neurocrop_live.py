@@ -46,6 +46,7 @@ import torch
 
 from neurocrop import Pipeline, load_config, load_rows, make_observation, sensor_keys
 from scripts.offline_msgs import enqueue
+from scripts.soil_rule import SoilDryRule
 from scripts.spike_encode import fit_site_thresholds, sod_encode
 from scripts.train_sensor_snn import load_sensor_model
 
@@ -128,6 +129,11 @@ class Live:
             self.site = json.loads(self.site_file.read_text(encoding="utf-8")) if self.site_file.exists() else {}
             self.history: dict[str, dict[datetime, np.ndarray]] = {}
             self.last_alert: dict[str, datetime] = {}
+        # threshold rule next to the SNN for slow soil drying (scripts/soil_rule.py); state survives restarts
+        sd, self.soil_file = self.lc.get("soil_dry_rule"), out / "soil_rule_state.json"
+        self.soil_rule = SoilDryRule(sd["share"], sd["k"], bucket_min, sd["lag_days"], sd["window_days"], sd["min_days"],
+                                     json.loads(self.soil_file.read_text(encoding="utf-8")) if self.soil_file.exists()
+                                     else None) if sd else None
         self.image_net = None
         self._restore()
 
@@ -248,6 +254,16 @@ class Live:
             self.system(b["start"], f"{zone}: sensors OK" if row["sensor_status"] == "ok"
                         else f"{zone}: sensor problem ({row['sensor_status']}) — check wiring")
             self.faulty[zone] = row["sensor_status"]
+
+        if self.soil_rule:
+            v = row["soil_moisture_vwc_pct"]
+            event = self.soil_rule.update(zone, b["start"], None if v == "" else float(v))
+            self.soil_file.write_text(json.dumps(self.soil_rule.state), encoding="utf-8")
+            if event == "learnt":
+                self.system(b["start"], f"{zone}: normal soil moisture learnt; soil-dryness alerts on")
+            elif event == "alert":
+                text = self.cfg["advisory_templates"][self.language]["soil_dry"].format(zone_id=zone)
+                self.farmer_alert("soil_dry", zone, b["start"], text, "review soon", codes=["soil_moisture_vwc_pct"])
 
         obs = make_observation(row, self.cfg)
         for adv in self.pipeline.process(obs):  # already queued by the pipeline
