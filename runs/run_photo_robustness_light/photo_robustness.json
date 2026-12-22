@@ -1,0 +1,91 @@
+{
+ "model": "runs/run_field_rn18_tom_light/snn_converted_p999_T256.pt",
+ "T": 256,
+ "split": "test",
+ "sets": {
+  "tom2024_test": {
+   "clean": {
+    "accuracy": 0.8803418803418803,
+    "coverage_conf>=0.6": 0.7863247863247863,
+    "accuracy_conf>=0.6": 0.9619565217391305
+   },
+   "blur (shaky hand)": {
+    "accuracy": 0.8376068376068376,
+    "coverage_conf>=0.6": 0.7435897435897436,
+    "accuracy_conf>=0.6": 0.9367816091954023
+   },
+   "dark (evening)": {
+    "accuracy": 0.7435897435897436,
+    "coverage_conf>=0.6": 0.6495726495726496,
+    "accuracy_conf>=0.6": 0.9013157894736842
+   },
+   "overexposed (sun)": {
+    "accuracy": 0.8803418803418803,
+    "coverage_conf>=0.6": 0.7948717948717948,
+    "accuracy_conf>=0.6": 0.956989247311828
+   },
+   "jpeg q15 (messaging app)": {
+    "accuracy": 0.8504273504273504,
+    "coverage_conf>=0.6": 0.7735042735042735,
+    "accuracy_conf>=0.6": 0.9502762430939227
+   },
+   "low resolution (64 px)": {
+    "accuracy": 0.8247863247863247,
+    "coverage_conf>=0.6": 0.782051282051282,
+    "accuracy_conf>=0.6": 0.912568306010929
+   },
+   "rotated 30 deg": {
+    "accuracy": 0.8076923076923077,
+    "coverage_conf>=0.6": 0.688034188034188,
+    "accuracy_conf>=0.6": 0.906832298136646
+   },
+   "off-centre crop (60%)": {
+    "accuracy": 0.8846153846153846,
+    "coverage_conf>=0.6": 0.8632478632478633,
+    "accuracy_conf>=0.6": 0.9207920792079208
+   }
+  },
+  "plantdoc_test": {
+   "clean": {
+    "accuracy": 0.4782608695652174,
+    "coverage_conf>=0.6": 0.4057971014492754,
+    "accuracy_conf>=0.6": 0.6071428571428571
+   },
+   "blur (shaky hand)": {
+    "accuracy": 0.391304347826087,
+    "coverage_conf>=0.6": 0.34782608695652173,
+    "accuracy_conf>=0.6": 0.5
+   },
+   "dark (evening)": {
+    "accuracy": 0.43478260869565216,
+    "coverage_conf>=0.6": 0.4057971014492754,
+    "accuracy_conf>=0.6": 0.6071428571428571
+   },
+   "overexposed (sun)": {
+    "accuracy": 0.37681159420289856,
+    "coverage_conf>=0.6": 0.36231884057971014,
+    "accuracy_conf>=0.6": 0.64
+   },
+   "jpeg q15 (messaging app)": {
+    "accuracy": 0.463768115942029,
+    "coverage_conf>=0.6": 0.4057971014492754,
+    "accuracy_conf>=0.6": 0.6785714285714286
+   },
+   "low resolution (64 px)": {
+    "accuracy": 0.42028985507246375,
+    "coverage_conf>=0.6": 0.37681159420289856,
+    "accuracy_conf>=0.6": 0.6153846153846154
+   },
+   "rotated 30 deg": {
+    "accuracy": 0.42028985507246375,
+    "coverage_conf>=0.6": 0.4492753623188406,
+    "accuracy_conf>=0.6": 0.6451612903225806
+   },
+   "off-centre crop (60%)": {
+    "accuracy": 0.4492753623188406,
+    "coverage_conf>=0.6": 0.34782608695652173,
+    "accuracy_conf>=0.6": 0.4583333333333333
+   }
+  }
+ }
+}

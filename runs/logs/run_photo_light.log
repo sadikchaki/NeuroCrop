@@ -1,0 +1,60 @@
+field train=1681 plantdoc_val=66 tom2024_val=264 device=cuda
+epoch 0 (start) {'plantdoc_val': 0.2878787878787879, 'tom2024_val': 0.1439393/home/xyarsadik/.venvs/neurocrop-cu126/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  0%|          | 0/32 [00:00<?, ?it/s]  3%|▎         | 1/32 [00:02<01:12,  2.34s/it]  6%|▋         | 2/32 [00:03<00:45,  1.52s/it]  9%|▉         | 3/32 [00:04<00:35,  1.23s/it] 12%|█▎        | 4/32 [00:04<00:26,  1.04it/s] 16%|█▌        | 5/32 [00:05<00:23,  1.15it/s] 19%|█▉        | 6/32 [00:06<00:22,  1.13it/s] 22%|██▏       | 7/32 [00:07<00:24,  1.02it/s] 25%|██▌       | 8/32 [00:08<00:23,  1.01it/s] 28%|██▊       | 9/32 [00:09<00:20,  1.14it/s] 31%|███▏      | 10/32 [00:09<00:17,  1.26it/s] 34%|███▍      | 11/32 [00:10<00:15,  1.37it/s] 38%|███▊      | 12/32 [00:11<00:14,  1.40it/s] 41%|████      | 13/32 [00:11<00:12,  1.53it/s] 44%|████▍     | 14/32 [00:12<00:11plantdoc: n=69 acc=0.478 macroF1=0.456 conf>=0.6 cov=0.41 acc=0.6071428571428571
+plantdoc TTA: n=69 acc=0.507 macroF1=0.474 conf>=0.6 cov=0.32 acc=0.7727272727272727
+tom2024: n=234 acc=0.880 macroF1=0.773 conf>=0.6 cov=0.79 acc=0.9619565217391305
+tom2024 TTA: n=234 acc=0.902 macroF1=0.804 conf>=0.6 cov=0.82 acc=0.9635416666666666
+plantvillage: n=2734 acc=0.963 macroF1=0.950 conf>=0.6 cov=0.96 acc=0.9798937784522003
+tom2024_val clean {'accuracy': 0.8636363636363636, 'coverage_conf>=0.6': 0.8106060606060606, 'accuracy_conf>=0.6': 0.9439252336448598} 85s
+tom2024_val blur (shaky hand) {'accuracy': 0.8674242424242424, 'coverage_conf>=0.6': 0.7613636363636364, 'accuracy_conf>=0.6': 0.9303482587064676} 85s
+tom2024_val dark (evening) {'accuracy': 0.6818181818181818, 'coverage_conf>=0.6': 0.44696969696969696, 'accuracy_conf>=0.6': 0.9152542372881356} 83s
+tom2024_val overexposed (sun) {'accuracy': 0.8068181818181818, 'coverage_conf>=0.6': 0.7272727272727273, 'accuracy_conf>=0.6': 0.8958333333333334} 83s
+tom2024_val jpeg q15 (messaging app) {'accuracy': 0.8409090909090909, 'coverage_conf>=0.6': 0.7462121212121212, 'accuracy_conf>=0.6': 0.9187817258883249} 84s
+tom2024_val low resolution (64 px) {'accuracy': 0.8674242424242424, 'coverage_conf>=0.6': 0.7424242424242424, 'accuracy_conf>=0.6': 0.9387755102040817} 83s
+tom2024_val rotated 30 deg {'accuracy': 0.8068181818181818, 'coverage_conf>=0.6': 0.7424242424242424, 'accuracy_conf>=0.6': 0.8775510204081632} 84s
+tom2024_val off-centre crop (60%) {'accuracy': 0.8598484848484849, 'coverage_conf>=0.6': 0.8333333333333334, 'accuracy_conf>=0.6': 0.9181818181818182} 83s
+plantdoc_val clean {'accuracy': 0.5606060606060606, 'coverage_conf>=0.6': 0.48484848484848486, 'accuracy_conf>=0.6': 0.656/home/xyarsadik/.venvs/neurocrop-cu126/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/xyarsadik/.venvs/neurocrop-cu126/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+69230769230769} 22s
+tom2024_val clean {'accuracy': 0.8598484848484849, 'coverage_conf>=0.6': 0.7954545454545454, 'accuracy_conf>=0.6': 0.9428571428571428} 84s
+tom2024_val blur (shaky hand) {'accuracy': 0.875, 'coverage_conf>=0.6': 0.7954545454545454, 'accuracy_conf>=0.6': 0.9571428571428572} 84s
+tom2024_val dark (evening) {'accuracy': 0.7878787878787878, 'coverage_conf>=0.6': 0.5492424242424242, 'accuracy_conf>=0.6': 0.9448275862068966} 83s
+tom2024_val overexposed (sun) {'accuracy': 0.8446969696969697, 'coverage_conf>=0.6': 0.7840909090909091, 'accuracy_conf>=0.6': 0.9130434782608695} 84s
+tom2024_val jpeg q15 (messaging app) {'accuracy': 0.8333333333333334, 'coverage_conf>=0.6': 0.7386363636363636, 'accuracy_conf>=0.6': 0.9025641025641026} 79s
+tom2024_val low resolution (64 px) {'accuracy': 0.875, 'coverage_conf>=0.6': 0.7878787878787878, 'accuracy_conf>=0.6': 0.9471153846153846} 75s
+tom2024_val rotated 30 deg {'accuracy': 0.7840909090909091, 'coverage_conf>=0.6': 0.6628787878787878, 'accuracy_conf>=0.6': 0.8971428571428571} 75s
+tom2024_val off-centre crop (60%) {'accuracy': 0.8712121212121212, 'coverage_conf>=0.6': 0.8257575757575758, 'accuracy_conf>=0.6': 0.926605504587156} 75s
+plantdoc_val clean {'accuracy': 0.48484848484848486, 'coverage_conf>=0.6': 0.4696969696969697, 'accuracy_conf>=0.6': 0.7419354838709677} 20s
+plantdoc_val blur (shaky hand) {'accuracy': 0.42424242424242425, 'coverage_conf>=0.6': 0.3333333333333333, 'accuracy_conf>=0.6': 0.6818181818181818} 22s
+plantdoc_val dark (evening) {'accuracy': 0.5, 'coverage_conf>=0.6': 0.36363636363636365, 'accuracy_conf>=0.6': 0.6666666666666666} 20s
+plantdoc_val overexposed (sun) {'accuracy': 0.5151515151515151, 'coverage_conf>=0.6': 0.4090909090909091, 'accuracy_conf>=0.6': 0.7407407407407407} 19s
+plantdoc_val jpeg q15 (messaging app) {'accuracy': 0.48484848484848486, 'coverage_conf>=0.6': 0.42424242424242425, 'accuracy_conf>=0.6': 0.75} 19s
+plantdoc_val low resolution (64 px) {'accuracy': 0.4696969696969697, 'coverage_conf>=0.6': 0.3939393939393939, 'accuracy_conf>=0.6': 0.7307692307692307} 20s
+plantdoc_val rotated 30 deg {'accuracy': 0.5303030303030303, 'coverage_conf>=0.6': 0.4090909090909091, 'accuracy_conf>=0.6': 0.7407407407407407} 20s
+plantdoc_val off-centre crop (60%) {'accuracy': 0.42424242424242425, 'coverage_conf>=0.6': 0.3484848484848485, 'accuracy_conf>=0.6': 0.5652173913043478} 19s
+tom2024_test clean {'accuracy': 0.8803418803418803, 'coverage_conf>=0.6': 0.7863247863247863, 'accuracy_conf>=0.6': 0.9619565217391305} 67s
+tom2024_test blur (shaky hand) {'accuracy': 0.8376068376068376, 'coverage_conf>=0.6': 0.7435897435897436, 'accuracy_conf>=0.6': 0.9367816091954023} 67s
+tom2024_test dark (evening) {'accuracy': 0.7435897435897436, 'coverage_conf>=0.6': 0.6495726495726496, 'accuracy_conf>=0.6': 0.9013157894736842} 66s
+tom2024_test overexposed (sun) {'accuracy': 0.8803418803418803, 'coverage_conf>=0.6': 0.7948717948717948, 'accuracy_conf>=0.6': 0.956989247311828} 66s
+tom2024_test jpeg q15 (messaging app) {'accuracy': 0.8504273504273504, 'coverage_conf>=0.6': 0.7735042735042735, 'accuracy_conf>=0.6': 0.9502762430939227} 66s
+tom2024_test low resolution (64 px) {'accuracy': 0.8247863247863247, 'coverage_conf>=0.6': 0.782051282051282, 'accuracy_conf>=0.6': 0.912568306010929} 66s
+tom2024_test rotated 30 deg {'accuracy': 0.8076923076923077, 'coverage_conf>=0.6': 0.688034188034188, 'accuracy_conf>=0.6': 0.906832298136646} 66s
+tom2024_test off-centre crop (60%) {'accuracy': 0.8846153846153846, 'coverage_conf>=0.6': 0.8632478632478633, 'accuracy_conf>=0.6': 0.9207920792079208} 66s
+plantdoc_test clean {'accuracy': 0.4782608695652174, 'coverage_conf>=0.6': 0.4057971014492754, 'accuracy_conf>=0.6': 0.6071428571428571} 20s
+plantdoc_test blur (shaky hand) {'accuracy': 0.391304347826087, 'coverage_conf>=0.6': 0.34782608695652173, 'accuracy_conf>=0.6': 0.5} 23s
+plantdoc_test dark (evening) {'accuracy': 0.43478260869565216, 'coverage_conf>=0.6': 0.4057971014492754, 'accuracy_conf>=0.6': 0.6071428571428571} 20s
+plantdoc_test overexposed (sun) {'accuracy': 0.37681159420289856, 'coverage_conf>=0.6': 0.36231884057971014, 'accuracy_conf>=0.6': 0.64} 20s
+plantdoc_test jpeg q15 (messaging app) {'accuracy': 0.463768115942029, 'coverage_conf>=0.6': 0.4057971014492754, 'accuracy_conf>=0.6': 0.6785714285714286} 20s
+plantdoc_test low resolution (64 px) {'accuracy': 0.42028985507246375, 'coverage_conf>=0.6': 0.37681159420289856, 'accuracy_conf>=0.6': 0.6153846153846154} 21s
+plantdoc_test rotated 30 deg {'accuracy': 0.42028985507246375, 'coverage_conf>=0.6': 0.4492753623188406, 'accuracy_conf>=0.6': 0.6451612903225806} 20s
+plantdoc_test off-centre crop (60%) {'accuracy': 0.4492753623188406, 'coverage_conf>=0.6': 0.34782608695652173, 'accuracy_conf>=0.6': 0.4583333333333333} 20s
+ALL_DONE

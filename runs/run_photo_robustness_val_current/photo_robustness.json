@@ -1,0 +1,91 @@
+{
+ "model": "/mnt/c/sadik_codes/NeuroCrop/runs/run_field_rn18_tom/snn_converted_p999_T256.pt",
+ "T": 256,
+ "split": "val",
+ "sets": {
+  "tom2024_val": {
+   "clean": {
+    "accuracy": 0.8636363636363636,
+    "coverage_conf>=0.6": 0.8106060606060606,
+    "accuracy_conf>=0.6": 0.9439252336448598
+   },
+   "blur (shaky hand)": {
+    "accuracy": 0.8674242424242424,
+    "coverage_conf>=0.6": 0.7613636363636364,
+    "accuracy_conf>=0.6": 0.9303482587064676
+   },
+   "dark (evening)": {
+    "accuracy": 0.6818181818181818,
+    "coverage_conf>=0.6": 0.44696969696969696,
+    "accuracy_conf>=0.6": 0.9152542372881356
+   },
+   "overexposed (sun)": {
+    "accuracy": 0.8068181818181818,
+    "coverage_conf>=0.6": 0.7272727272727273,
+    "accuracy_conf>=0.6": 0.8958333333333334
+   },
+   "jpeg q15 (messaging app)": {
+    "accuracy": 0.8409090909090909,
+    "coverage_conf>=0.6": 0.7462121212121212,
+    "accuracy_conf>=0.6": 0.9187817258883249
+   },
+   "low resolution (64 px)": {
+    "accuracy": 0.8674242424242424,
+    "coverage_conf>=0.6": 0.7424242424242424,
+    "accuracy_conf>=0.6": 0.9387755102040817
+   },
+   "rotated 30 deg": {
+    "accuracy": 0.8068181818181818,
+    "coverage_conf>=0.6": 0.7424242424242424,
+    "accuracy_conf>=0.6": 0.8775510204081632
+   },
+   "off-centre crop (60%)": {
+    "accuracy": 0.8598484848484849,
+    "coverage_conf>=0.6": 0.8333333333333334,
+    "accuracy_conf>=0.6": 0.9181818181818182
+   }
+  },
+  "plantdoc_val": {
+   "clean": {
+    "accuracy": 0.5606060606060606,
+    "coverage_conf>=0.6": 0.48484848484848486,
+    "accuracy_conf>=0.6": 0.65625
+   },
+   "blur (shaky hand)": {
+    "accuracy": 0.5303030303030303,
+    "coverage_conf>=0.6": 0.3484848484848485,
+    "accuracy_conf>=0.6": 0.6956521739130435
+   },
+   "dark (evening)": {
+    "accuracy": 0.5,
+    "coverage_conf>=0.6": 0.36363636363636365,
+    "accuracy_conf>=0.6": 0.6666666666666666
+   },
+   "overexposed (sun)": {
+    "accuracy": 0.4090909090909091,
+    "coverage_conf>=0.6": 0.4090909090909091,
+    "accuracy_conf>=0.6": 0.7037037037037037
+   },
+   "jpeg q15 (messaging app)": {
+    "accuracy": 0.5151515151515151,
+    "coverage_conf>=0.6": 0.42424242424242425,
+    "accuracy_conf>=0.6": 0.6785714285714286
+   },
+   "low resolution (64 px)": {
+    "accuracy": 0.5303030303030303,
+    "coverage_conf>=0.6": 0.4393939393939394,
+    "accuracy_conf>=0.6": 0.6551724137931034
+   },
+   "rotated 30 deg": {
+    "accuracy": 0.5909090909090909,
+    "coverage_conf>=0.6": 0.4393939393939394,
+    "accuracy_conf>=0.6": 0.6896551724137931
+   },
+   "off-centre crop (60%)": {
+    "accuracy": 0.42424242424242425,
+    "coverage_conf>=0.6": 0.3939393939393939,
+    "accuracy_conf>=0.6": 0.5769230769230769
+   }
+  }
+ }
+}
