@@ -51,14 +51,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", type=Path, default=BASE / "runs/run_field_rn18_tom/snn_converted_p999_T256.pt")
     ap.add_argument("--T", type=int, default=256)
+    ap.add_argument("--split", choices=["test", "val"], default="test",
+                    help="val = field validation photos, for choosing between models without touching test")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     from torchvision import transforms
     tf = transforms.Compose([transforms.Resize((224, 224)), transforms.ToTensor(), transforms.Normalize(MEAN, STD)])
     device = "cuda" if torch.cuda.is_available() else "cpu"
     snn = torch.load(a.model, map_location="cpu", weights_only=False).to(device).eval()
-    res = {"model": str(a.model), "T": a.T, "sets": {}}
-    for set_name, items in (("tom2024_test", tom2024("test")), ("plantdoc_test", plantdoc("test"))):
+    res = {"model": str(a.model), "T": a.T, "split": a.split, "sets": {}}
+    for set_name, items in ((f"tom2024_{a.split}", tom2024(a.split)), (f"plantdoc_{a.split}", plantdoc(a.split))):
         images = [(load().convert("RGB"), y) for load, y in items]
         res["sets"][set_name] = {}
         for c_name, fn in CORRUPTIONS.items():

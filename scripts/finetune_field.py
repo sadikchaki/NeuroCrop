@@ -16,6 +16,7 @@ Run (WSL GPU venv):
   python scripts/finetune_field.py --tom --epochs 20 --out runs/run_field_gap_tom
   python scripts/finetune_field.py --epochs 20 --out runs/run_field_gap_pdonly     # ablation
   python scripts/finetune_field.py --arch rn18 --tom --epochs 12 --out runs/run_field_rn18_tom
+  python scripts/finetune_field.py --arch rn18 --tom --epochs 12 --light-aug --out runs/run_field_rn18_tom_light
 """
 from __future__ import annotations
 
@@ -70,6 +71,8 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--init", type=Path, default=None)
+    ap.add_argument("--light-aug", action="store_true",
+                    help="wider exposure range for phone photos: brightness x0.5-x2 (+-1 camera stop), contrast 0.5")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     from torchvision import transforms as T
@@ -82,7 +85,7 @@ def main() -> None:
 
     train_tf = T.Compose([T.RandomResizedCrop(IMG, scale=(0.35, 1.0)), T.RandomHorizontalFlip(),
                           T.RandomVerticalFlip(), T.RandomRotation(20),
-                          T.ColorJitter(0.3, 0.3, 0.3, 0.05), T.RandomApply([T.GaussianBlur(5)], p=0.2),
+                          (T.ColorJitter((0.5, 2.0), 0.5, 0.3, 0.05) if a.light_aug else T.ColorJitter(0.3, 0.3, 0.3, 0.05)), T.RandomApply([T.GaussianBlur(5)], p=0.2),
                           T.ToTensor(), T.Normalize(MEAN, STD)])
     eval_tf = T.Compose([T.Resize((IMG, IMG)), T.ToTensor(), T.Normalize(MEAN, STD)])
 
@@ -136,7 +139,7 @@ def main() -> None:
             best = score
             torch.save({k: v.cpu() for k, v in net.state_dict().items()}, a.out / ckpt)
     (a.out / "metrics_field.json").write_text(json.dumps(
-        {"arch": a.arch, "init": str(init), "tom2024": a.tom, "epochs": a.epochs, "lr": a.lr, "field_train_n": len(field_tr),
+        {"arch": a.arch, "init": str(init), "tom2024": a.tom, "light_aug": a.light_aug, "epochs": a.epochs, "lr": a.lr, "field_train_n": len(field_tr),
          "val_sets": {k: len(v) for k, v in vals.items()}, "best_mean_field_val": best,
          "selection": "best mean field-val accuracy (epoch 0 = unchanged start weights)",
          "history": history}, indent=1), encoding="utf-8")
