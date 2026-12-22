@@ -48,7 +48,8 @@ It is decision support only: the system never switches irrigation or any other e
 | ESP32 firmware | 0 compiler warnings, 22 % flash; all checks pass in the Wokwi simulator |
 | Tests | 74 passed, 9 skipped (skips need CUDA or large optional datasets) |
 
-Honest limits: the stress events in the sensor tests are added to real readings, not observed in
+The early-warning model is a fast-stress detector: it mostly misses slow, soil-only droughts
+(`runs/run_ew_drought/`). Honest limits: the stress events in the sensor tests are added to real readings, not observed in
 plants. A Dutch greenhouse is not an Indian open field. The energy advantage of SNNs is theoretical
 until the models run on neuromorphic hardware. Details: [`docs/panel-brief.md`](docs/panel-brief.md).
 
@@ -67,7 +68,7 @@ python neurocrop_live.py --port socket://localhost:7001
 ```
 
 With hardware: `python neurocrop_live.py --port COM5 --port COM6 --lang hi`. Wiring, calibration and
-hardware checks are in [`docs/hardware.md`](docs/hardware.md). Each zone first learns its normal daily
+hardware checks are in [`docs/hardware.md`](docs/hardware.md); `scripts/hardware_day.py` guides them. Each zone first learns its normal daily
 pattern for 7 days; no early warnings are given in that week.
 
 ## Repository layout
@@ -98,6 +99,8 @@ Larger training checkpoints are kept offline. Tests that need them are skipped.
 - [`docs/requirements.md`](docs/requirements.md): objectives, research questions, all results with evidence paths
 - [`docs/hardware.md`](docs/hardware.md): parts list, wiring, calibration, hardware test checklist
 - [`docs/before-hardware-guide.md`](docs/before-hardware-guide.md): steps done before the parts arrive
+- [`docs/pilot-plan.md`](docs/pilot-plan.md): the two-zone pilot (baseline week, drought episodes, daily routine)
+- [`docs/results-chapter-draft.md`](docs/results-chapter-draft.md): results write-up, figures in `docs/figures/`
 - [`docs/panel-brief.md`](docs/panel-brief.md): short summary for reviewers
 - [`docs/project-history.md`](docs/project-history.md): full development history and changelog
 - `docs/folder-moves-2026-12-19.tsv`: old → new paths after the 2026-12-19 reorganisation

@@ -25,7 +25,7 @@ help (`runs/run_early_exit/`). PlantDoc photos (cluttered backgrounds, several l
 both networks; with n = 69 the PlantDoc figure has a wide uncertainty.
 
 **Robustness to poor phone photos** (Figure 4, `runs/run_photo_robustness/`). Accuracy holds under
-heavy JPEG compression and off-centre crops, falls 4–8 points with blur, low resolution or rotation,
+heavy JPEG compression and off-centre crops, falls 6–8 points with blur, low resolution or rotation (TOM2024),
 and falls most for dark (−15 points on TOM2024) and overexposed photos (−11 points).
 
 <!-- LIGHTING_RESULT -->

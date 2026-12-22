@@ -36,6 +36,7 @@ because they import each other by module name (for example `from train_sensor_sn
 | `ew_real.py`, `ew_diurnal.py` | first tests on real greenhouse sensors |
 | `ew_adapt.py` | the current model: trained on real readings, tested on unseen compartments |
 | `ew_dht11.py` | would a cheaper DHT11 sensor still work? |
+| `ew_drought.py` | does the live model notice a slow, soil-only drought? (mostly not) |
 | `multimodal_snn.py` | one SNN reading photo + sensors together |
 
 ## Low power and neuromorphic readiness
@@ -54,3 +55,9 @@ because they import each other by module name (for example `from train_sensor_sn
 | `offline_msgs.py` | store-and-forward farmer messages for low-network areas |
 | `translation_review.py` | export/apply native-speaker review of hi/mr/te messages |
 | `build_paired_dataset.py` | turn live logs into a paired photo + sensor dataset and symptom lead times |
+| `hardware_day.py` | guided node checks, soil calibration and CO₂ zero point on hardware day |
+
+## Report
+| Script | Purpose |
+|---|---|
+| `make_figures.py` | draw the report figures in `docs/figures/` from the result files |
