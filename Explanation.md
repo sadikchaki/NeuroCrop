@@ -177,8 +177,9 @@ This is the main program that runs during the pilot. For every line it:
 - averages each zone's readings into one row every 15 minutes (`data/live/readings.csv`).
 
 **Missing values stay missing.** If a sensor gave no valid reading in a 15-minute period, that cell is
-left empty and the row is not used by the AI. This rule matters: a broken sensor must never look like
-a stressed plant.
+left empty and that row is not used by the early-warning model (the soil rule still uses the soil
+value if the soil sensor itself was fine). This rule matters: a broken sensor must never look like a
+stressed plant.
 
 ### 7.3 Watcher 1: the sudden-change detector (`neurocrop.py`)
 
