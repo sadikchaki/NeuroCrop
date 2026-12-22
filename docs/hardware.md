@@ -37,7 +37,7 @@ solar/battery (the nodes are powered over USB from the laptop).
 |---|---|---|
 | DHT22 VCC / GND | 3V3 / GND | |
 | DHT22 DATA | GPIO4 | 10 kΩ pull-up to 3V3 if the module has none |
-| Soil VCC / GND | 3V3 / GND | power at 3.3 V so output stays inside ADC range |
+| Soil VCC / GND | 3V3 / GND | power at 3.3 V so output stays inside ADC range. Some v1.2 boards only react on 5 V: if dry and wet read almost the same, measure AOUT with a multimeter while VCC is on VIN (5 V); move VCC to VIN only if AOUT stays below 3.3 V |
 | Soil AOUT | GPIO34 | ADC1, input-only pin |
 | MH-Z19B Vin / GND | VIN (5 V from USB) / GND | needs 4.5–5.5 V; **not** 3V3 |
 | MH-Z19B TX | GPIO16 (RX2) | its UART is 3.3 V logic, so it connects directly |
@@ -53,6 +53,12 @@ solar/battery (the nodes are powered over USB from the laptop).
    `co2_ppm` stays `null` with `co2_warmup` for the first 3 minutes. That is expected.
 
 ## 4. Calibrate (required before any real reading counts)
+
+**Guided helper** (does steps 1–3 below, checks the result and writes the config; the old config
+is kept as `neurocrop_config.before_calibration_<time>.json`):
+`python scripts/hardware_day.py calibrate --port COM5 --zone ZONE_1`
+CO₂ zero point: `python scripts/hardware_day.py co2-zero --port COM5`.
+Every result is saved to `runs/hardware_day/<date>/report.jsonl`.
 
 The values in `neurocrop_config.json → live.soil_calibration` are
 **placeholders** (dry 3200 → 5 %, wet 1400 → 45 %). Replace them per probe:
@@ -94,6 +100,11 @@ baseline, so it uses the previous model):
 `python neurocrop_live.py --replay tests/data/replay_two_zones.jsonl --out data/replay_demo --lang mr --sensor-model runs/run_sensor_snn_sod`
 
 ## 6. Physical test checklist (fill in date + result; do not tick before doing it)
+
+Helper for H1, H5, H6 and H8 (one node at a time, Serial Monitor closed):
+`python scripts/hardware_day.py check --port COM5 --minutes 30` and
+`python scripts/hardware_day.py faults --port COM5`. Copy the PASS/CHECK lines from
+`runs/hardware_day/<date>/report.jsonl` into the table.
 
 | # | Test | Pass condition | Date / result |
 |---|---|---|---|
