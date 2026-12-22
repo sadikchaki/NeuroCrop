@@ -1,0 +1,158 @@
+{'quantile': 0.5, 'share': 0.6, 'k': 1, 'max_false_alerts_per_week': 0.14132492113564668, 'warned_greenhouse': 0.5063970449840015, 'warned_pot': 0.08333333333333333, 'mean_warned': 0.29486518915866744, 'mean_lead_h': 5.1994207356335504}
+{'quantile': 0.5, 'share': 0.6, 'k': 4, 'max_false_alerts_per_week': 0.09421661409043113, 'warned_greenhouse': 0.5063970449840015, 'warned_pot': 0.041666666666666664, 'mean_warned': 0.27403185582533407, 'mean_lead_h': 4.5502134783599315}
+{'quantile': 0.5, 'share': 0.7, 'k': 1, 'max_false_alerts_per_week': 0.19444444444444442, 'warned_greenhouse': 0.7225061170713345, 'warned_pot': 0.9249999999999999, 'mean_warned': 0.8237530585356672, 'mean_lead_h': 13.30610435998022}
+{'quantile': 0.5, 'share': 0.7, 'k': 4, 'max_false_alerts_per_week': 0.19444444444444442, 'warned_greenhouse': 0.6645421607378128, 'warned_pot': 0.8388888888888889, 'mean_warned': 0.7517155248133509, 'mean_lead_h': 12.23104924490079}
+{'quantile': 0.5, 'share': 0.8, 'k': 1, 'max_false_alerts_per_week': 1.5555555555555554, 'warned_greenhouse': 0.9924242424242424, 'warned_pot': 1.0, 'mean_warned': 0.9962121212121212, 'mean_lead_h': 25.643560162678785}
+{'quantile': 0.5, 'share': 0.8, 'k': 4, 'max_false_alerts_per_week': 1.1666666666666665, 'warned_greenhouse': 0.9924242424242424, 'warned_pot': 1.0, 'mean_warned': 0.9962121212121212, 'mean_lead_h': 23.949841996295085}
+{'quantile': 0.5, 'share': 0.85, 'k': 1, 'max_false_alerts_per_week': 3.3055555555555554, 'warned_greenhouse': 0.9798466026726896, 'warned_pot': 0.9916666666666667, 'mean_warned': 0.9857566346696782, 'mean_lead_h': 32.37590841803547}
+{'quantile': 0.5, 'share': 0.85, 'k': 4, 'max_false_alerts_per_week': 2.722222222222222, 'warned_greenhouse': 0.9798466026726896, 'warned_pot': 1.0, 'mean_warned': 0.9899233013363449, 'mean_lead_h': 30.73178355773951}
+{'quantile': 0.5, 'share': 0.9, 'k': 1, 'max_false_alerts_per_week': 5.444444444444444, 'warned_greenhouse': 0.9580463015245624, 'warned_pot': 0.9500000000000001, 'mean_warned': 0.9540231507622812, 'mean_lead_h': 38.881725243925324}
+{'quantile': 0.5, 'share': 0.9, 'k': 4, 'max_false_alerts_per_week': 4.083333333333333, 'warned_greenhouse': 0.9580463015245624, 'warned_pot': 0.9500000000000001, 'mean_warned': 0.9540231507622812, 'mean_lead_h': 37.1888744891029}
+{'quantile': 0.25, 'share': 0.6, 'k': 1, 'max_false_alerts_per_week': 0.14132492113564668, 'warned_greenhouse': 0.3134010916619612, 'warned_pot': 0.0, 'mean_warned': 0.1567005458309806, 'mean_lead_h': 2.1209640454422236}
+{'quantile': 0.25, 'share': 0.6, 'k': 4, 'max_false_alerts_per_week': 0.09421661409043113, 'warned_greenhouse': 0.2817711274233013, 'warned_pot': 0.0, 'mean_warned': 0.14088556371165065, 'mean_lead_h': 2.3627711484539793}
+{'quantile': 0.25, 'share': 0.7, 'k': 1, 'max_false_alerts_per_week': 0.14132492113564668, 'warned_greenhouse': 0.5811123658949746, 'warned_pot': 0.31111111111111106, 'mean_warned': 0.44611173850304287, 'mean_lead_h': 7.931870932271391}
+{'quantile': 0.25, 'share': 0.7, 'k': 4, 'max_false_alerts_per_week': 0.09421661409043113, 'warned_greenhouse': 0.54198428383211, 'warned_pot': 0.19444444444444445, 'mean_warned': 0.3682143641382772, 'mean_lead_h': 6.990875905177965}
+{'quantile': 0.25, 'share': 0.8, 'k': 1, 'max_false_alerts_per_week': 0.38888888888888884, 'warned_greenhouse': 0.906338226990401, 'warned_pot': 0.7972222222222222, 'mean_warned': 0.8517802246063115, 'mean_lead_h': 14.180606157846954}
+{'quantile': 0.25, 'share': 0.8, 'k': 4, 'max_false_alerts_per_week': 0.38888888888888884, 'warned_greenhouse': 0.8646315640880857, 'warned_pot': 0.6972222222222223, 'mean_warned': 0.7809268931551541, 'mean_lead_h': 13.365460530013799}
+{'quantile': 0.25, 'share': 0.85, 'k': 1, 'max_false_alerts_per_week': 1.361111111111111, 'warned_greenhouse': 0.9934947299077734, 'warned_pot': 0.9555555555555554, 'mean_warned': 0.9745251427316644, 'mean_lead_h': 19.186102329687852}
+{'quantile': 0.25, 'share': 0.85, 'k': 4, 'max_false_alerts_per_week': 0.7777777777777777, 'warned_greenhouse': 0.9889916243177113, 'warned_pot': 0.8638888888888889, 'mean_warned': 0.9264402566033001, 'mean_lead_h': 17.869826921043014}
+{'quantile': 0.25, 'share': 0.9, 'k': 1, 'max_false_alerts_per_week': 2.333333333333333, 'warned_greenhouse': 0.9944264069264069, 'warned_pot': 1.0, 'mean_warned': 0.9972132034632035, 'mean_lead_h': 24.79780121859957}
+{'quantile': 0.25, 'share': 0.9, 'k': 4, 'max_false_alerts_per_week': 1.9444444444444442, 'warned_greenhouse': 0.9944264069264069, 'warned_pot': 0.9916666666666667, 'mean_warned': 0.9930465367965369, 'mean_lead_h': 23.170871131633433}
+{'quantile': 0.1, 'share': 0.6, 'k': 1, 'max_false_alerts_per_week': 0.14132492113564668, 'warned_greenhouse': 0.047449651797477885, 'warned_pot': 0.0, 'mean_warned': 0.023724825898738942, 'mean_lead_h': 4.915883458646617}
+{'quantile': 0.1, 'share': 0.6, 'k': 4, 'max_false_alerts_per_week': 0.09421661409043113, 'warned_greenhouse': 0.038196405044231135, 'warned_pot': 0.0, 'mean_warned': 0.019098202522115568, 'mean_lead_h': 4.604824561403509}
+{'quantile': 0.1, 'share': 0.7, 'k': 1, 'max_false_alerts_per_week': 0.14132492113564668, 'warned_greenhouse': 0.11472802559759081, 'warned_pot': 0.09166666666666667, 'mean_warned': 0.10319734613212875, 'mean_lead_h': 10.646026999316474}
+{'quantile': 0.1, 'share': 0.7, 'k': 4, 'max_false_alerts_per_week': 0.09421661409043113, 'warned_greenhouse': 0.08907867494824015, 'warned_pot': 0.08333333333333333, 'mean_warned': 0.08620600414078675, 'mean_lead_h': 9.261622807017542}
+{'quantile': 0.1, 'share': 0.8, 'k': 1, 'max_false_alerts_per_week': 0.2355415352260778, 'warned_greenhouse': 0.4407867494824017, 'warned_pot': 0.4055555555555556, 'mean_warned': 0.42317115251897863, 'mean_lead_h': 12.197737575891601}
+{'quantile': 0.1, 'share': 0.8, 'k': 4, 'max_false_alerts_per_week': 0.19444444444444442, 'warned_greenhouse': 0.3647797854319593, 'warned_pot': 0.36944444444444446, 'mean_warned': 0.3671121149382019, 'mean_lead_h': 12.31206578273641}
+{'quantile': 0.1, 'share': 0.85, 'k': 1, 'max_false_alerts_per_week': 0.32975814931650893, 'warned_greenhouse': 0.6357660455486542, 'warned_pot': 0.4222222222222222, 'mean_warned': 0.5289941338854383, 'mean_lead_h': 13.403450532637672}
+{'quantile': 0.1, 'share': 0.85, 'k': 4, 'max_false_alerts_per_week': 0.28264984227129336, 'warned_greenhouse': 0.5786561264822134, 'warned_pot': 0.4055555555555556, 'mean_warned': 0.49210584101888455, 'mean_lead_h': 14.749059193685028}
+{'quantile': 0.1, 'share': 0.9, 'k': 1, 'max_false_alerts_per_week': 0.5833333333333333, 'warned_greenhouse': 0.8488848108413325, 'warned_pot': 0.5944444444444444, 'mean_warned': 0.7216646276428884, 'mean_lead_h': 12.591230316011524}
+{'quantile': 0.1, 'share': 0.9, 'k': 4, 'max_false_alerts_per_week': 0.38888888888888884, 'warned_greenhouse': 0.8181865236213062, 'warned_pot': 0.4472222222222222, 'mean_warned': 0.6327043729217642, 'mean_lead_h': 12.84581237687645}
+chosen {'quantile': 0.5, 'share': 0.7, 'k': 1} {
+ "greenhouse": {
+  "Reference": {
+   "clean": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 0,
+    "warned": null,
+    "mean_lead_h": 0.0
+   },
+   "1 day to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 13,
+    "warned": 0.38461538461538464,
+    "mean_lead_h": 2.8
+   },
+   "1 day to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 13,
+    "warned": 1.0,
+    "mean_lead_h": 9.038461538461538
+   },
+   "3 days to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 9,
+    "warned": 0.2222222222222222,
+    "mean_lead_h": 4.75
+   },
+   "3 days to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 9,
+    "warned": 1.0,
+    "mean_lead_h": 24.694444444444443
+   }
+  },
+  "TheAutomators": {
+   "clean": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 0,
+    "warned": null,
+    "mean_lead_h": 0.0
+   },
+   "1 day to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 13,
+    "warned": 0.38461538461538464,
+    "mean_lead_h": 2.15
+   },
+   "1 day to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 13,
+    "warned": 1.0,
+    "mean_lead_h": 9.557692307692308
+   },
+   "3 days to 70 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 9,
+    "warned": 0.4444444444444444,
+    "mean_lead_h": 7.0
+   },
+   "3 days to 50 %": {
+    "false_alerts_per_week": 0.0,
+    "probe_messages": 0,
+    "events": 9,
+    "warned": 1.0,
+    "mean_lead_h": 27.61111111111111
+   }
+  }
+ },
+ "pot": {
+  "watered daily, normal": {
+   "false_alerts_per_week": 0.0,
+   "max_false_alerts_per_week": 0.0,
+   "probe_messages": 0,
+   "events": 0,
+   "warned": null,
+   "mean_lead_h": null
+  },
+  "watered daily, drought": {
+   "false_alerts_per_week": 0.03888888888888888,
+   "max_false_alerts_per_week": 0.19444444444444442,
+   "probe_messages": 0,
+   "events": 38,
+   "warned": 1.0,
+   "mean_lead_h": 25.20625
+  },
+  "every 2 days, normal": {
+   "false_alerts_per_week": 0.0,
+   "max_false_alerts_per_week": 0.0,
+   "probe_messages": 0,
+   "events": 0,
+   "warned": null,
+   "mean_lead_h": null
+  },
+  "every 2 days, drought": {
+   "false_alerts_per_week": 0.0,
+   "max_false_alerts_per_week": 0.0,
+   "probe_messages": 0,
+   "events": 41,
+   "warned": 0.775,
+   "mean_lead_h": 12.560833333333333
+  },
+  "every 3 days, cool weather, normal": {
+   "false_alerts_per_week": 0.0,
+   "max_false_alerts_per_week": 0.0,
+   "probe_messages": 0,
+   "events": 0,
+   "warned": null,
+   "mean_lead_h": null
+  },
+  "every 3 days, cool weather, drought": {
+   "false_alerts_per_week": 0.05833333333333333,
+   "max_false_alerts_per_week": 0.19444444444444442,
+   "probe_messages": 0,
+   "events": 31,
+   "warned": 1.0,
+   "mean_lead_h": 30.3
+  }
+ }
+}
