@@ -1,0 +1,137 @@
+{
+ "doc": "Replays the LIVE sensor model (runs/run_sensor_snn_resid) on the 2 unseen real greenhouse\ncompartments of scripts/ew_adapt.py (same baseline week, test days and added stress as\new_dht11.py), once as recorded and once with no CO2 sensor. Without the sensor the live system\nleaves CO2 empty, so the model gets no CO2 spikes at all; here that is reproduced by holding the\nCO2 column flat AFTER the stress is added (a flat line never spikes, exactly like a missing one).\nNothing is filled in in the live readings. SEMI-SYNTHETIC, as in ew_adapt.",
+ "variants": {
+  "with_co2": {
+   "Reference": {
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.0,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 68.27586206896552
+    },
+    "half": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 60.51724137931034
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 1.0,
+     "mean_lead_min": 580.0
+    }
+   },
+   "TheAutomators": {
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.40344206523914344,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.5379227536521913,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 64.65517241379311
+    },
+    "half": {
+     "false_alerts_per_week": 0.26896137682609567,
+     "events": 32,
+     "warned": 1.0,
+     "mean_lead_min": 51.5625
+    },
+    "slow": {
+     "false_alerts_per_week": 0.13448068841304783,
+     "events": 24,
+     "warned": 0.5,
+     "mean_lead_min": 381.25
+    }
+   }
+  },
+  "no_co2": {
+   "Reference": {
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.0,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 68.79310344827586
+    },
+    "half": {
+     "false_alerts_per_week": 0.0,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 65.17241379310344
+    },
+    "slow": {
+     "false_alerts_per_week": 0.0,
+     "events": 24,
+     "warned": 1.0,
+     "mean_lead_min": 591.25
+    }
+   },
+   "TheAutomators": {
+    "site_guard": {
+     "p_min": 0.99,
+     "k": 2,
+     "baseline_fa_per_week": 0.0,
+     "changed": false
+    },
+    "clean": {
+     "false_alerts_per_week": 0.5379227536521913,
+     "events": 0,
+     "warned": null,
+     "mean_lead_min": 0.0
+    },
+    "full": {
+     "false_alerts_per_week": 0.6724034420652392,
+     "events": 29,
+     "warned": 1.0,
+     "mean_lead_min": 66.72413793103448
+    },
+    "half": {
+     "false_alerts_per_week": 0.40344206523914344,
+     "events": 32,
+     "warned": 1.0,
+     "mean_lead_min": 56.25
+    },
+    "slow": {
+     "false_alerts_per_week": 0.13448068841304783,
+     "events": 24,
+     "warned": 0.5416666666666666,
+     "mean_lead_min": 381.9230769230769
+    }
+   }
+  }
+ }
+}
