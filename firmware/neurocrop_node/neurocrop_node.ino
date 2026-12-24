@@ -52,6 +52,7 @@ int readSoilRaw() {
 
 void setup() {
   Serial.begin(115200);
+  Serial.println();  // start-up sends a stray byte; end its line so the first reading stays valid JSON
   dht.begin();
   co2Serial.begin(9600, SERIAL_8N1, CO2_RX, CO2_TX);
   co2Serial.setTimeout(500);
