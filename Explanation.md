@@ -427,6 +427,7 @@ small models). Every number in the documents points to one of these folders. Imp
 | File | What it is |
 |---|---|
 | `requirements.md` | Objectives, research questions and **every result with its evidence** |
+| `hardware-setup-no-co2.md` | Step-by-step build with diagrams, without the CO₂ sensor and USB meter |
 | `hardware.md` | Parts list, wiring, calibration, how to run the live system, hardware checklist |
 | `before-hardware-guide.md` | The steps done before the parts arrived |
 | `pilot-plan.md` | The 25-day two-zone experiment, with its rules fixed in advance |

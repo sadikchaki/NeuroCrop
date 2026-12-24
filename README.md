@@ -46,7 +46,7 @@ It is decision support only: the system never switches irrigation or any other e
 | Neuromorphic readiness | Sensor SNN exported to NIR, reproduced exactly; runs unchanged with 8-bit weights (2.7 KB) |
 | Live system | Two zones, fault and reconnect handling, 10-day soak with two emulated nodes: memory flat |
 | ESP32 firmware | 0 compiler warnings, 22 % flash; all checks pass in the Wokwi simulator |
-| Tests | 85 passed, 9 skipped (skips need CUDA or large optional datasets) |
+| Tests | 88 passed, 9 skipped (skips need CUDA or large optional datasets) |
 
 The early-warning model is a fast-stress detector: it mostly misses slow, soil-only droughts
 (`runs/run_ew_drought/`). A plain soil-dryness rule runs next to it: it warned every deep drought
@@ -99,6 +99,7 @@ Larger training checkpoints are kept offline. Tests that need them are skipped.
 
 - [`Explanation.md`](Explanation.md): the whole project explained in plain words, A to Z (start here)
 - [`docs/requirements.md`](docs/requirements.md): objectives, research questions, all results with evidence paths
+- [`docs/hardware-setup-no-co2.md`](docs/hardware-setup-no-co2.md): step-by-step build with diagrams, before the CO₂ sensor and USB meter are bought
 - [`docs/hardware.md`](docs/hardware.md): parts list, wiring, calibration, hardware test checklist
 - [`docs/before-hardware-guide.md`](docs/before-hardware-guide.md): steps done before the parts arrive
 - [`docs/pilot-plan.md`](docs/pilot-plan.md): the two-zone pilot (baseline week, drought episodes, daily routine)

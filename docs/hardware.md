@@ -7,6 +7,9 @@ simulator with all simulated checks passing (`runs/run_firmware_wokwi/serial_log
 laptop software is tested only with recorded/replayed node lines
 (`tests/data/replay_two_zones.jsonl`). Record each result below as you go.
 
+**CO₂ sensor or USB meter not bought yet?** Follow the step-by-step guide with diagrams in
+[`hardware-setup-no-co2.md`](hardware-setup-no-co2.md).
+
 ## 1. Bill of materials
 
 Prices are rough Indian retail estimates (Dec 2026). Check them when ordering.

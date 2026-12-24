@@ -36,6 +36,7 @@ because they import each other by module name (for example `from train_sensor_sn
 | `ew_real.py`, `ew_diurnal.py` | first tests on real greenhouse sensors |
 | `ew_adapt.py` | the current model: trained on real readings, tested on unseen compartments |
 | `ew_dht11.py` | would a cheaper DHT11 sensor still work? |
+| `ew_no_co2.py` | does the live model still work before the CO₂ sensor is installed? (yes) |
 | `ew_drought.py` | does the live model notice a slow, soil-only drought? (mostly not) |
 | `soil_rule.py`, `ew_soil_rule.py` | soil-dryness threshold rule next to the SNN; choose and test its settings |
 | `multimodal_snn.py` | one SNN reading photo + sensors together |
@@ -57,6 +58,7 @@ because they import each other by module name (for example `from train_sensor_sn
 | `translation_review.py` | export/apply native-speaker review of hi/mr/te messages |
 | `build_paired_dataset.py` | turn live logs into a paired photo + sensor dataset and symptom lead times |
 | `hardware_day.py` | guided node checks, soil calibration and CO₂ zero point on hardware day |
+| `draw_wiring.py` | draws the wiring and setup diagrams in `docs/figures/` |
 
 ## Report
 | Script | Purpose |

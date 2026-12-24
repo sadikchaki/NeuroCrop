@@ -1149,3 +1149,10 @@ Authority: the original proposal's six objectives (quoted in `docs/requirements.
 - False-alert fix for the soil rule: a simulated hand-watered pot (`pot` in `scripts/ew_soil_rule.py`, watered every 1, 2 or 3 days) showed that the first setting (80 % of the median) gave up to 1.6 false alerts/week on pots watered every 2 days. Re-chosen with at most 0.25 false alerts/week in every training run: 70 % of the median of the readings 3–10 days earlier, one reading (`runs/run_ew_soil_rule/`). Unseen tests: 0 false alerts; droughts to 50 % all warned; pots watered daily 100 % (25 h before wilting), every 2 days 78 %. The pilot plan now recommends daily watering.
 - Probe check: a drop of more than 20 % of the normal level in one reading (real drying ≤ ~6 % per 15 min in the greenhouse data) sends a localized "check that the soil sensor is still in the soil" message (`soil_probe`) instead of a dry alert. 0 false probe messages in all tests.
 - `Explanation.md`: the whole project in plain words, linked from the README.
+
+## 25.39 Building without the CO₂ sensor and USB meter (2026-12-24)
+
+- The hardware was bought except the CO₂ sensor and the USB meter. Without CO₂ every live row would have counted as invalid, so the early warning would never have run. New `--no-co2` flag (`neurocrop_live.py`, `scripts/hardware_day.py check`): CO₂ stays empty (never filled in) and is not reported as a fault. Off by default.
+- Replay on the 2 unseen greenhouse compartments (`scripts/ew_no_co2.py`, `runs/run_ew_no_co2/`): warnings about equal with and without CO₂; false alerts/week 0 / 0.54 without, 0 / 0.40 with.
+- When the sensor is added, the site baseline must be relearnt (7 days): it holds no normal CO₂ pattern.
+- Build guide with diagrams: `docs/hardware-setup-no-co2.md` (`scripts/draw_wiring.py`). Not yet run on real boards. Tests: 88 passed, 9 skipped.
