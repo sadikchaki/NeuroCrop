@@ -92,8 +92,12 @@ def make_observation(row: dict[str, Any], config: dict[str, Any]) -> dict[str, A
         errors.append("Invalid timestamp; expected ISO-8601, e.g. 2026-09-06T06:00:00")
 
     vector_values: list[float] = []
+    absent = set(config.get("not_installed", []))  # set by the live system, e.g. --no-co2
     for sensor in config["sensors"]:
         key = sensor["key"]
+        if key in absent and str(row.get(key) if row.get(key) is not None else "").strip() == "":
+            vector_values.append(float("nan"))  # sensor not installed: left empty, never filled in
+            continue
         value = parse_number(row.get(key), key, errors)
         if np.isfinite(value) and not sensor["minimum"] <= value <= sensor["maximum"]:
             errors.append(
@@ -234,7 +238,9 @@ def build_watch_advisory(zone_id, timestamp, sensors, language, config):
 
 def json_ready(value: Any) -> Any:
     if isinstance(value, np.ndarray):
-        return value.tolist()
+        return json_ready(value.tolist())
+    if isinstance(value, float) and value != value:
+        return None  # an empty reading is written as null, not NaN (not valid JSON)
     if isinstance(value, datetime):
         return value.isoformat()
     if isinstance(value, dict):

@@ -14,6 +14,7 @@ it came from a real board.
 
 Run:
   python scripts/hardware_day.py check --port COM5 --minutes 30
+  python scripts/hardware_day.py check --port COM5 --minutes 30 --no-co2   (CO2 sensor not installed yet)
   python scripts/hardware_day.py calibrate --port COM5 --zone ZONE_1
   python scripts/hardware_day.py co2-zero --port COM5
   python scripts/hardware_day.py faults --port COM5
@@ -48,8 +49,8 @@ def parse(line: str) -> dict | None:
     return m if isinstance(m, dict) and "zone" in m and "seq" in m else None
 
 
-def check_lines(lines: list[str], valid_soil=(500, 3900)) -> dict:
-    """H1 verdict for a list of raw serial lines."""
+def check_lines(lines: list[str], valid_soil=(500, 3900), no_co2: bool = False) -> dict:
+    """H1 verdict for a list of raw serial lines (no_co2: CO2 sensor not installed yet, its errors are expected)."""
     msgs, issues, broken = [], [], 0
     for ln in lines:
         m = parse(ln)
@@ -73,7 +74,7 @@ def check_lines(lines: list[str], valid_soil=(500, 3900)) -> dict:
         err, up = set(m.get("err") or []), m.get("uptime_s", 0)
         if "dht" in err:
             issues.append(f"seq {m['seq']}: DHT22 read failed")
-        if "co2" in err and up >= CO2_WARMUP_S:
+        if "co2" in err and up >= CO2_WARMUP_S and not no_co2:
             issues.append(f"seq {m['seq']}: CO2 sensor not answering")
         for k, (lo, hi) in RANGES.items():
             v = m.get(k)
@@ -168,7 +169,8 @@ def cmd_check(a) -> None:
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
     with open_port(a.port) as ser:
         lines = read_until(ser, lambda _: False, a.minutes * 60)
-    report("H1 node check", a.port, {"minutes": a.minutes, **check_lines(lines, tuple(cfg["live"]["soil_raw_valid"]))})
+    report("H1 node check", a.port, {"minutes": a.minutes, "co2_installed": not a.no_co2,
+                                     **check_lines(lines, tuple(cfg["live"]["soil_raw_valid"]), a.no_co2)})
 
 
 def cmd_calibrate(a) -> None:
@@ -230,6 +232,7 @@ def main() -> None:
         p.set_defaults(fn=fn)
         if name == "check":
             p.add_argument("--minutes", type=float, default=30)
+            p.add_argument("--no-co2", action="store_true", help="CO2 sensor not installed yet: ignore its errors")
         if name == "calibrate":
             p.add_argument("--zone", required=True, choices=["ZONE_1", "ZONE_2"])
     a = ap.parse_args()

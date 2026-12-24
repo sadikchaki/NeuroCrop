@@ -66,3 +66,15 @@ def test_reads_emulated_node_over_serial_url():
     with open_port(f"socket://127.0.0.1:{port}") as ser:
         got = read_until(ser, lambda ls: len(ls) >= 10, 15)
     assert check_lines(got)["pass"]
+
+
+def test_node_without_co2_sensor_passes_only_with_no_co2():
+    """CO2 sensor not installed yet: the firmware sends co2_ppm null + err ["co2"] every minute."""
+    no_sensor = []
+    for t in lines(40, faults=False):
+        m = json.loads(t)
+        m.update(co2_ppm=None, err=["co2"])
+        no_sensor.append(json.dumps(m))
+    assert not check_lines(no_sensor)["pass"]
+    r = check_lines(no_sensor, no_co2=True)
+    assert r["pass"], r

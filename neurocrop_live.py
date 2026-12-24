@@ -59,6 +59,7 @@ WINDOW = 8
 # previous: runs/run_sensor_snn_sod (simulator-only; ~33 alerts/week on real greenhouse data), runs/run_sensor_snn_delta
 SENSOR_RUN = "runs/run_sensor_snn_resid"
 PHOTO_TYPES = {".jpg", ".jpeg", ".png"}
+ERR_CODE = {"co2_ppm": "co2"}  # firmware error code of a sensor that may be not installed yet
 
 
 class SerialSource:
@@ -98,6 +99,7 @@ class Live:
                  sensor_run: str = SENSOR_RUN):
         self.cfg, self.lc = config, config["live"]
         self.keys = sensor_keys(config)
+        self.absent = set(config.get("not_installed", []))  # e.g. --no-co2: column left empty, not a fault
         self.out, self.language, self.bucket_min, self.origin = out, language, bucket_min, origin
         self.zones = list(self.lc["soil_calibration"])
         self.pipeline = Pipeline(config, out, fresh=False)
@@ -240,11 +242,12 @@ class Live:
         for k in self.keys:
             vals = [s[k] for s in b["samples"] if s[k] is not None]
             row[k] = round(sum(vals) / len(vals), 2) if vals else ""
-            if not vals:
+            if not vals and k not in self.absent:
                 missing.append(k)
+        errors = sorted(b["errors"] - {ERR_CODE[k] for k in self.absent if k in ERR_CODE})
         # A sensor with no valid sample in the bucket is left empty (never
         # invented); the row is then invalid and stays out of model context.
-        row["sensor_status"] = "ok" if not missing else "fault:" + "|".join(sorted(b["errors"]) or missing)
+        row["sensor_status"] = "ok" if not missing else "fault:" + "|".join(errors or missing)
         row.update(calibration_date=self.lc["calibration_date"], data_origin=self.origin,
                    scenario="", expected_transition_state="")
         new = not self.readings_csv.exists()
@@ -422,7 +425,7 @@ class Live:
                 # paired record for Obj-3 fusion data: photo + the zone's last
                 # 2 h of valid readings (as measured, never filled) + state
                 window = [{"timestamp": o["timestamp"].isoformat(timespec="seconds"),
-                           **{k: float(v) for k, v in zip(self.keys, o["sensor_vector"])}}
+                           **{k: None if np.isnan(v) else float(v) for k, v in zip(self.keys, o["sensor_vector"])}}
                           for o in list(buf or [])[-WINDOW:]]
                 with (self.out / "photo_log.jsonl").open("a", encoding="utf-8") as f:
                     f.write(json.dumps({"time": now.isoformat(timespec="seconds"), "photo": p.name,
@@ -469,6 +472,9 @@ def main() -> None:
     ap.add_argument("--sensor-model", default=SENSOR_RUN, help="run folder of the early-warning sensor SNN")
     ap.add_argument("--observe", nargs=2, metavar=("ZONE", "CODE"),
                     help=f"record what you see on the plants, CODE in {OBSERVATION_CODES}; then exit")
+    ap.add_argument("--no-co2", action="store_true",
+                    help="CO2 sensor not installed yet: its column stays empty (never filled in) and is not a "
+                         "fault; the early warning runs on temperature, humidity and soil (runs/run_ew_no_co2/)")
     ap.add_argument("--note", default="", help="with --observe: free text")
     ap.add_argument("--photo", default="", help="with --observe: photo file name this observation labels")
     ap.add_argument("--label", default="", help="with --observe: confirmed class (e.g. Tomato___Early_blight)")
@@ -482,6 +488,8 @@ def main() -> None:
     if not a.port and not a.replay:
         ap.error("give --port (hardware) or --replay (simulation)")
     config = load_config(a.config)
+    if a.no_co2:
+        config["not_installed"] = ["co2_ppm"]
     lang = a.lang or config["live"]["language"]
     if lang not in config["advisory_templates"]:
         ap.error(f"unknown language {lang}")
@@ -490,6 +498,9 @@ def main() -> None:
                 f"replay:{a.replay.name}" if a.replay
                 else "emulated_esp32" if any(p.startswith("socket://") for p in a.port) else "esp32_live",
                 a.sensor_model)
+    if a.no_co2:
+        live.system(datetime.now(), "CO2 sensor not installed (--no-co2): its readings stay empty; early warnings "
+                                    "use temperature, humidity and soil moisture")
 
     if a.replay:
         for line in a.replay.read_text(encoding="utf-8").splitlines():
