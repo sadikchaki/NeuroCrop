@@ -11,9 +11,9 @@
     ],
     "soil_calibration": {
       "ZONE_1": {
-        "dry_raw": 2546,
+        "dry_raw": 2511,
         "dry_vwc": 5.0,
-        "wet_raw": 1442,
+        "wet_raw": 1310,
         "wet_vwc": 45.0
       },
       "ZONE_2": {

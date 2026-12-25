@@ -14,3 +14,4 @@
 {"time": "2026-12-25T21:21:50", "step": "H6 soil probe pulled", "port": "COM7", "evidence": "physical hardware", "pass": true, "lines_read": 2}
 {"time": "2026-12-25T21:22:50", "step": "H8 node restart", "port": "COM7", "evidence": "physical hardware", "pass": true}
 {"time": "2026-12-25T21:30:16", "step": "H3 soil calibration", "port": "COM7", "evidence": "physical hardware", "zone": "ZONE_2", "dry_raw": 2844, "wet_raw": 1557, "pass": true, "issues": [], "config_backup": "neurocrop_config.before_calibration_20261225_213016.json", "written_to": "neurocrop_config.json live.soil_calibration"}
+{"time": "2026-12-25T21:43:59", "step": "H3 soil calibration", "port": "COM7", "evidence": "physical hardware", "zone": "ZONE_1", "dry_raw": 2511, "wet_raw": 1310, "pass": true, "issues": [], "config_backup": "neurocrop_config.before_calibration_20261225_214359.json", "written_to": "neurocrop_config.json live.soil_calibration"}
