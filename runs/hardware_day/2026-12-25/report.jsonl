@@ -8,3 +8,4 @@
 {"time": "2026-12-25T02:09:28", "step": "H6 soil probe pulled", "port": "COM7", "evidence": "physical hardware", "pass": true, "lines_read": 2}
 {"time": "2026-12-25T02:10:08", "step": "H8 node restart", "port": "COM7", "evidence": "physical hardware", "pass": true}
 {"time": "2026-12-25T14:20:05", "step": "H3 soil calibration", "port": "COM7", "evidence": "physical hardware", "zone": "ZONE_1", "dry_raw": 2546, "wet_raw": 1442, "pass": true, "issues": [], "config_backup": "neurocrop_config.before_calibration_20261225_142005.json", "written_to": "neurocrop_config.json live.soil_calibration"}
+{"time": "2026-12-25T14:53:12", "step": "H7 USB unplugged", "port": "COM7", "evidence": "physical hardware", "zone": "ZONE_1", "pass": true, "last_reading_before": "14:44:18", "no_data_message": "14:47:19", "back_online": "14:51:38", "gap_filled": false, "note": "live system with --no-co2; result read from h7_console.txt and h7_live/"}

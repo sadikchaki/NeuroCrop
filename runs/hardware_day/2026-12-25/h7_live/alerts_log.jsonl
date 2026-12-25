@@ -1,0 +1,5 @@
+{"kind": "system", "urgency": "system", "time": "2026-12-25T14:42:17", "text": "CO2 sensor not installed (--no-co2): its readings stay empty; early warnings use temperature, humidity and soil moisture"}
+{"kind": "system", "urgency": "system", "time": "2026-12-25T14:47:19", "text": "ZONE_1: no data for 180 s — check USB cable / node power"}
+{"kind": "system", "urgency": "system", "time": "2026-12-25T14:51:38", "text": "ZONE_1: node restarted"}
+{"kind": "system", "urgency": "system", "time": "2026-12-25T14:51:38", "text": "ZONE_1: node back online"}
+{"kind": "system", "urgency": "system", "time": "2026-12-25T14:30:00", "text": "ZONE_1: learning this zone's normal pattern; early warnings start after 2027-01-01 14:30 (needs the plants healthy meanwhile)"}

@@ -1,0 +1,2 @@
+timestamp,field_id,zone_id,crop_type,growth_stage,language,air_temp_c,relative_humidity_pct,soil_moisture_vwc_pct,co2_ppm,sensor_status,calibration_date,data_origin,scenario,expected_transition_state
+2026-12-25T14:30:00,FARM_1,ZONE_1,Tomato,vegetative,en,27.8,64.37,45.24,,ok,2026-12-25,esp32_live,,

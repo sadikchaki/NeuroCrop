@@ -1,0 +1,10 @@
+{
+  "ZONE_1": {
+    "n_observations": 1,
+    "n_invalid": 0,
+    "n_normal": 0,
+    "n_watch": 0,
+    "n_event_transitions": 0,
+    "n_archived": 0
+  }
+}

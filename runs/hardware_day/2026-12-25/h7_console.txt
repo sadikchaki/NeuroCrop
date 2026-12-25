@@ -1,0 +1,29 @@
+SYSTEM CO2 sensor not installed (--no-co2): its readings stay empty; early warnings use temperature, humidity and soil moisture
+listening on COM7; photos -> runs\hardware_day\2026-12-25\h7_live\inbox/<ZONE>/; alerts page: python -m http.server 8000 -d runs\hardware_day\2026-12-25\h7_live  (Ctrl+C to stop)
+[COM7] connected
+ignored non-JSON serial line: 'ets Jul 29 2019 12:21:46'
+ignored non-JSON serial line: 'rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)'
+ignored non-JSON serial line: 'configsip: 0, SPIWP:0xee'
+ignored non-JSON serial line: 'clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,'
+ignored non-JSON serial line: 'mode:DIO, clock div:1'
+ignored non-JSON serial line: 'load:0x3fff0040,len:4868'
+ignored non-JSON serial line: 'load:0x40078000,len:16516'
+ignored non-JSON serial line: 'load:0x40080400,len:3580'
+ignored non-JSON serial line: 'entry 0x400805b4'
+ignored non-JSON serial line: '�'
+[COM7] disconnected (ClearCommError failed (PermissionError(13, 'Access is denied.', None, 5))); retrying every 5 s
+SYSTEM ZONE_1: no data for 180 s — check USB cable / node power
+[COM7] connected
+ignored non-JSON serial line: 'ets Jul 29 2019 12:21:46'
+ignored non-JSON serial line: 'rst:0x1 (POWERON_RESET),boot:0x17 (SPI_FAST_FLASH_BOOT)'
+ignored non-JSON serial line: 'configsip: 0, SPIWP:0xee'
+ignored non-JSON serial line: 'clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,'
+ignored non-JSON serial line: 'mode:DIO, clock div:1'
+ignored non-JSON serial line: 'load:0x3fff0040,len:4868'
+ignored non-JSON serial line: 'load:0x40078000,len:16516'
+ignored non-JSON serial line: 'load:0x40080400,len:3580'
+ignored non-JSON serial line: 'entry 0x400805b4'
+ignored non-JSON serial line: '�'
+SYSTEM ZONE_1: node restarted
+SYSTEM ZONE_1: node back online
+SYSTEM ZONE_1: learning this zone's normal pattern; early warnings start after 2027-01-01 14:30 (needs the plants healthy meanwhile)

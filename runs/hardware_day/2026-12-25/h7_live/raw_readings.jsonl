@@ -1,0 +1,5 @@
+{"zone": "ZONE_1", "seq": 0, "uptime_s": 0, "air_temp_c": 27.8, "relative_humidity_pct": 64.1, "soil_raw": 1435, "co2_ppm": null, "err": ["co2"], "received": "2026-12-25T14:42:18"}
+{"zone": "ZONE_1", "seq": 1, "uptime_s": 60, "air_temp_c": 27.8, "relative_humidity_pct": 64.5, "soil_raw": 1439, "co2_ppm": null, "err": ["co2"], "received": "2026-12-25T14:43:18"}
+{"zone": "ZONE_1", "seq": 2, "uptime_s": 120, "air_temp_c": 27.8, "relative_humidity_pct": 64.5, "soil_raw": 1432, "co2_ppm": null, "err": ["co2"], "received": "2026-12-25T14:44:18"}
+{"zone": "ZONE_1", "seq": 0, "uptime_s": 0, "air_temp_c": 27.7, "relative_humidity_pct": 64.6, "soil_raw": 1424, "co2_ppm": null, "err": ["co2"], "received": "2026-12-25T14:51:38"}
+{"zone": "ZONE_1", "seq": 1, "uptime_s": 60, "air_temp_c": 27.8, "relative_humidity_pct": 64.3, "soil_raw": 1427, "co2_ppm": null, "err": ["co2"], "received": "2026-12-25T14:52:37"}
