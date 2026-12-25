@@ -116,14 +116,14 @@ Helper for H1, H5, H6 and H8 (one node at a time, Serial Monitor closed):
 
 | # | Test | Pass condition | Date / result |
 |---|---|---|---|
-| H1 | Each node prints valid JSON for 30 min | no `dht`/`co2` errors after warm-up | Node 1 (no CO₂ sensor): **pass** 2026-12-25, 29 readings in 30 min, no faults. Node 2: open |
+| H1 | Each node prints valid JSON for 30 min | no `dht`/`co2` errors after warm-up | Node 1 (no CO₂ sensor): **pass** 2026-12-25, 29 readings in 30 min, no faults. Node 2 (no CO₂ sensor): **pass** 2026-12-25, 30 readings in 30 min, no faults |
 | H2 | DHT22 vs a reference thermometer/hygrometer | within ±1 °C / ±5 % RH | Open: no room thermometer yet |
-| H3 | Soil calibration dry/wet | wet_raw < dry_raw, both inside valid range | Node 1: **pass** 2026-12-25, dry 2546, wet 1442 (dry soil may have held some moisture). Node 2: open |
+| H3 | Soil calibration dry/wet | wet_raw < dry_raw, both inside valid range | Node 1: **pass** 2026-12-25, dry 2546, wet 1442 (dry soil may have held some moisture). Node 2: **pass** 2026-12-25, dry 2844, wet 1557 |
 | H4 | CO₂ outdoor zero, then indoors | ≈400 ppm outdoors; rises when breathed on | Open: sensor not bought yet |
-| H5 | Unplug DHT22 DATA wire | "sensor problem (fault:dht)" appears, value left empty | Node 1: **pass** 2026-12-25 (node reported the `dht` error; checked with the helper, not yet with the live system) |
-| H6 | Pull soil probe out of the header | `fault:soil_disconnected` | Node 1: **pass** 2026-12-25 (AOUT wire pulled, reading outside the valid range; checked with the helper) |
-| H7 | Unplug a node's USB for 5 min, replug | "no data … check USB cable", then reconnect + "back online" | Node 1: **pass** 2026-12-25, reported after 3 min, back online by itself, gap left empty (`runs/hardware_day/2026-12-25/h7_live/`) |
-| H8 | Press EN (reset) on a node | "node restarted" | Node 1: **pass** 2026-12-25 on the fixed firmware (first try failed: start-up byte made the first line unreadable) |
+| H5 | Unplug DHT22 DATA wire | "sensor problem (fault:dht)" appears, value left empty | Node 1: **pass** 2026-12-25 (node reported the `dht` error; checked with the helper, not yet with the live system). Node 2: **pass** 2026-12-25 (same check) |
+| H6 | Pull soil probe out of the header | `fault:soil_disconnected` | Node 1: **pass** 2026-12-25 (AOUT wire pulled, reading outside the valid range; checked with the helper). Node 2: **pass** 2026-12-25 (same check) |
+| H7 | Unplug a node's USB for 5 min, replug | "no data … check USB cable", then reconnect + "back online" | Node 1: **pass** 2026-12-25, reported after 3 min, back online by itself, gap left empty (`runs/hardware_day/2026-12-25/h7_live/`). Node 2: open |
+| H8 | Press EN (reset) on a node | "node restarted" | Node 1: **pass** 2026-12-25 on the fixed firmware (first try failed: start-up byte made the first line unreadable). Node 2: **pass** 2026-12-25 |
 | H9 | Stop watering Zone 2 only (several days) | soil moisture falls in Zone 2 only; any alert names Zone 2 | |
 | H10 | Phone photo of a tomato leaf → inbox | photo alert with label + confidence | |
 | H11 | Phone on hotspot, no internet | alerts page loads, language correct | |
