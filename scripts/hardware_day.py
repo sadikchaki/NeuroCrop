@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import shutil
 import statistics
 import time
@@ -47,6 +48,11 @@ def parse(line: str) -> dict | None:
     except json.JSONDecodeError:
         return None
     return m if isinstance(m, dict) and "zone" in m and "seq" in m else None
+
+
+def zone_of(lines: list[str]) -> str | None:
+    """Zone id of the last readable line."""
+    return next((m["zone"] for ln in reversed(lines) if (m := parse(ln))), None)
 
 
 def check_lines(lines: list[str], valid_soil=(500, 3900), no_co2: bool = False) -> dict:
@@ -140,22 +146,24 @@ def read_until(ser, stop, timeout_s: float) -> list[str]:
     return lines
 
 
-def report(step: str, port: str, result: dict, out_root: Path = BASE / "runs/hardware_day") -> Path:
-    out = out_root / date.today().isoformat()
+def report(step: str, port: str, result: dict) -> Path:
+    out = Path(os.environ.get("NEUROCROP_REPORTS") or BASE / "runs/hardware_day") / date.today().isoformat()
     out.mkdir(parents=True, exist_ok=True)
     rec = {"time": datetime.now().isoformat(timespec="seconds"), "step": step, "port": port,
-           "evidence": "physical hardware", **result}
+           "evidence": "emulated node" if port.startswith("socket://") else "physical hardware", **result}
     with (out / "report.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     print(("PASS " if result.get("pass") else "CHECK ") + step, json.dumps(result, ensure_ascii=False)[:400])
     return out / "report.jsonl"
 
 
-def soil_point(ser, label: str, timeout_s: float = 15 * 60) -> int | None:
+def soil_point(ser, label: str, zone: str, timeout_s: float = 15 * 60) -> int | None:
     vals: list[int] = []
 
     def stop(lines):
         m = parse(lines[-1])
+        if m and m["zone"] != zone:  # each probe has its own calibration: never save it for the other node
+            raise SystemExit(f"This board is {m['zone']}, not {zone}. Nothing was saved. Connect the right board.")
         if m and m.get("soil_raw") is not None:
             vals.append(int(m["soil_raw"]))
         return steady(vals) is not None
@@ -178,9 +186,9 @@ def cmd_calibrate(a) -> None:
     valid = tuple(cfg["live"]["soil_raw_valid"])
     with open_port(a.port) as ser:
         input(f"[{a.zone}] Push the probe into DRY soil up to the line, then press Enter...")
-        dry = soil_point(ser, "dry")
+        dry = soil_point(ser, "dry", a.zone)
         input(f"[{a.zone}] Now push it into the WET soil (saturated, drained 30 min), then press Enter...")
-        wet = soil_point(ser, "wet")
+        wet = soil_point(ser, "wet", a.zone)
     if dry is None or wet is None:
         report("H3 soil calibration", a.port, {"zone": a.zone, "pass": False, "issues": ["readings never settled"]})
         return
@@ -214,11 +222,11 @@ def cmd_faults(a) -> None:
             input(f"{ask}, then press Enter (waiting up to 3 min)...")
             lines = read_until(ser, lambda ls: (m := parse(ls[-1])) is not None and seen(m), 180)
             ok = any((m := parse(ln)) is not None and seen(m) for ln in lines)
-            report(step, a.port, {"pass": ok, "lines_read": len(lines)})
+            report(step, a.port, {"zone": zone_of(lines), "pass": ok, "lines_read": len(lines)})
             input("Plug it back in, then press Enter...")
         input("Press the EN (reset) button on the ESP32, then press Enter (waiting up to 3 min)...")
         lines = read_until(ser, lambda ls: (m := parse(ls[-1])) is not None and m["seq"] == 0, 180)
-        report("H8 node restart", a.port, {"pass": any((m := parse(ln)) and m["seq"] == 0 for ln in lines)})
+        report("H8 node restart", a.port, {"zone": zone_of(lines), "pass": any((m := parse(ln)) and m["seq"] == 0 for ln in lines)})
     print("H7 (USB unplugged 5 min) is checked with the live system: it must show "
           "'no data ... check USB cable' and then come back online.")
 

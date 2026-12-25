@@ -34,12 +34,15 @@ Paired dataset + symptom lead report: python scripts/build_paired_dataset.py --l
 """
 from __future__ import annotations
 
+import _thread
 import argparse
 import csv
 import html
 import json
+import os
 import shutil
 import sys
+import threading
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -475,6 +478,8 @@ def main() -> None:
     ap.add_argument("--no-co2", action="store_true",
                     help="CO2 sensor not installed yet: its column stays empty (never filled in) and is not a "
                          "fault; the early warning runs on temperature, humidity and soil (runs/run_ew_no_co2/)")
+    ap.add_argument("--stop-on-stdin-close", action="store_true",
+                    help="stop cleanly when stdin closes (used by neurocrop_app.py, also if the app itself dies)")
     ap.add_argument("--note", default="", help="with --observe: free text")
     ap.add_argument("--photo", default="", help="with --observe: photo file name this observation labels")
     ap.add_argument("--label", default="", help="with --observe: confirmed class (e.g. Tomato___Early_blight)")
@@ -510,6 +515,12 @@ def main() -> None:
         live.check_inbox(min_age_s=0)
         return
 
+    if a.stop_on_stdin_close:
+        def wait_for_close() -> None:
+            while os.read(0, 64):  # empty = the app closed the pipe
+                pass
+            _thread.interrupt_main()
+        threading.Thread(target=wait_for_close, daemon=True).start()
     sources = [SerialSource(p) for p in a.port]
     print(f"listening on {', '.join(a.port)}; photos -> {a.out / 'inbox'}/<ZONE>/; "
           f"alerts page: python -m http.server 8000 -d {a.out}  (Ctrl+C to stop)")
