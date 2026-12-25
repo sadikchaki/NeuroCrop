@@ -46,7 +46,7 @@ It is decision support only: the system never switches irrigation or any other e
 | Neuromorphic readiness | Sensor SNN exported to NIR, reproduced exactly; runs unchanged with 8-bit weights (2.7 KB) |
 | Live system | Two zones, fault and reconnect handling, 10-day soak with two emulated nodes: memory flat |
 | ESP32 firmware | 0 compiler warnings, 22 % flash; all checks pass in the Wokwi simulator |
-| Tests | 88 passed, 9 skipped (skips need CUDA or large optional datasets) |
+| Tests | 102 passed, 9 skipped (skips need CUDA or large optional datasets) |
 
 The early-warning model is a fast-stress detector: it mostly misses slow, soil-only droughts
 (`runs/run_ew_drought/`). A plain soil-dryness rule runs next to it: it warned every deep drought
@@ -68,7 +68,11 @@ python scripts/fake_esp32.py --tcp 7001 --zone ZONE_1 --faults &
 python neurocrop_live.py --port socket://localhost:7001
 ```
 
-With hardware: `python neurocrop_live.py --port COM5 --port COM6 --lang hi`. Wiring, calibration and
+**The easy way: the NeuroCrop app.** Double-click `NeuroCrop.bat` (or run `python neurocrop_app.py`). One window
+shows whether the system is on, both zones and their live readings, the farmer messages, the node tests, leaf
+photos and the settings. It works without internet and runs the same programs described below.
+
+With hardware, from the command line: `python neurocrop_live.py --port COM5 --port COM6 --lang hi`. Wiring, calibration and
 hardware checks are in [`docs/hardware.md`](docs/hardware.md); `scripts/hardware_day.py` guides them. Each zone first learns its normal daily
 pattern for 7 days; no early warnings are given in that week.
 
@@ -76,6 +80,7 @@ pattern for 7 days; no early warnings are given in that week.
 
 | Path | What is there |
 |---|---|
+| `neurocrop_app.py`, `app/`, `NeuroCrop.bat` | the app: one window to start, watch, test and set up the live system |
 | `neurocrop_live.py` | the live system (ESP32 serial nodes + phone photos → SNNs → offline alerts) |
 | `neurocrop.py`, `evaluate.py`, `pcse_bridge.py` | event pipeline, its evaluation, WOFOST crop-simulator bridge |
 | `neurocrop_config.json` | zones, sensor ranges, calibration, alert texts in 5 languages |

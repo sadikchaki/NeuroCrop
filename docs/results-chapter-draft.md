@@ -133,7 +133,7 @@ scope, as the proposal states).
 - Alert translations were machine-drafted, then corrected on 2026-12-22 from a native-speaker review
   (52 strings; reviewer not named); the later rewordings and the new soil-dryness message were checked too
   (`docs/translation_review.csv`).
-- Test suite: 88 passed, 9 skipped (skips need CUDA or large datasets).
+- Test suite: 102 passed, 9 skipped (skips need CUDA or large datasets).
 
 ## 6. Summary against the hypotheses
 

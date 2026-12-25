@@ -366,6 +366,7 @@ Every number has its evidence folder listed in `docs/requirements.md`. Figures a
 | `Explanation.md` | This file |
 | `LICENSE` | MIT licence: others may reuse the code with credit |
 | `requirements.txt` | The Python packages to install |
+| `neurocrop_app.py`, `app/`, `NeuroCrop.bat` | **The app**: one window that starts and stops the live system, shows both zones, runs the node tests, checks photos and changes settings. It only shows what the programs below measured |
 | `neurocrop_live.py` | **The live system** (§7.2–7.8): reads the sensor boxes and photos, runs the watchers and the photo checker, writes the alerts |
 | `neurocrop.py` | The shared reading pipeline: checks each row, keeps recent rows per zone, runs the sudden-change detector (§7.3), queues messages |
 | `neurocrop_config.json` | **All settings in one place:** zones, sensor ranges, soil calibration, detector thresholds, soil-rule settings, and every farmer message in 5 languages |

@@ -100,6 +100,9 @@ Quick test, looking at the next line each time:
 
 ## Step 6. Test and calibrate the node
 
+**Easier:** open the NeuroCrop app (`NeuroCrop.bat`) and use the **Node tests** page. It finds the port itself and
+tells you what to do. The commands below do the same.
+
 **Close the Serial Monitor first.** Only one program can use the port at a time. Change COM5 to your port.
 
 **a) 30-minute check (H1)**
