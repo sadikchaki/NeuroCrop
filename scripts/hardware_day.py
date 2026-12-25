@@ -116,7 +116,7 @@ def write_calibration(cfg_path: Path, zone: str, dry_raw: int, wet_raw: int, tod
                                              "wet_raw": wet_raw, "wet_vwc": wet_vwc}
     cfg["live"].setdefault("calibration_dates", {})[zone] = today
     cfg["live"]["calibration_date"] = today
-    cfg_path.write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    cfg_path.write_text(json.dumps(cfg, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return backup
 
 
