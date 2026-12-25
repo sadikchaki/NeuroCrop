@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroCrop</title>
+<link rel="icon" href="/icon.png">
+<style>
+:root{--ink:#17231c;--soft:#59665e;--line:#dfe5e0;--page:#f3f6f3;--card:#fff;--leaf:#1c6b3f;--leaf-dark:#134d2d;
+--leaf-tint:#e4f0e8;--warn:#8a5200;--warn-tint:#fdf1da;--bad:#a92b2c;--bad-tint:#fbe9e8;--z1:#257de0;--z2:#f47230}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--page);
+display:grid;grid-template-columns:212px minmax(0,1fr);min-height:100vh}
+nav{background:var(--leaf-dark);color:#fff;padding:24px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:650;padding:0 10px 20px}
+.brand img{width:32px;height:32px}
+nav button{all:unset;box-sizing:border-box;padding:10px 12px;border-radius:8px;color:#d3e4d9;cursor:pointer}
+nav button:hover{background:#ffffff14}
+nav button[aria-current=page]{background:#ffffff24;color:#fff;font-weight:600}
+nav .foot{margin-top:auto;font-size:13px;color:#b5cdbe;padding:0 12px}
+main{padding:28px 32px 48px;max-width:1180px;width:100%}
+h1{font-size:26px;line-height:1.25;margin:0;font-weight:650}
+h2{font-size:18px;margin:0 0 12px;font-weight:650}
+p{margin:0}.soft{color:var(--soft)}.small{font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stack{display:grid;gap:20px;align-content:start}.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+button.b{font:inherit;font-weight:600;border-radius:8px;padding:9px 16px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+button.b:hover{border-color:#a9b8ae}button.b.main{background:var(--leaf);border-color:var(--leaf);color:#fff}
+button.b.main:hover{background:var(--leaf-dark)}button.b.stop{color:var(--bad);border-color:#dfb6b5}
+button.b:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #7db895;outline-offset:2px}
+.state{display:flex;align-items:center;gap:16px}
+.lamp{width:18px;height:18px;border-radius:50%;background:#9aa59e;flex:none}
+.on .lamp{background:#0aac23;box-shadow:0 0 0 6px #0aac2326}.busy .lamp{background:#fbb315;box-shadow:0 0 0 6px #fbb31533}
+.chip{font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;background:#edf0ed;color:var(--soft);white-space:nowrap}
+.chip.good{background:var(--leaf-tint);color:var(--leaf)}.chip.warn{background:var(--warn-tint);color:var(--warn)}
+.chip.bad{background:var(--bad-tint);color:var(--bad)}
+.note{border-radius:8px;padding:12px 14px;background:var(--warn-tint);color:#5f3a00}.note.bad{background:var(--bad-tint);color:#7d1d1e}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;margin:16px 0}
+.val b{display:block;font-size:28px;line-height:1.2;font-weight:600;font-variant-numeric:tabular-nums}
+.val b small{font-size:16px;font-weight:400;color:var(--soft)}.val b.none{font-size:17px;font-weight:400;color:var(--soft);line-height:34px}
+.bar{height:8px;border-radius:9px;background:#e7ebe8;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf);border-radius:9px}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.msg{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--line)}.msg:first-child{border-top:0;padding-top:0}
+.msg time{color:var(--soft);font-size:14px;padding-top:2px}.msg.sys p{color:var(--soft)}.msg p{overflow-wrap:anywhere}
+.key{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--soft)}.key i{width:14px;height:3px;border-radius:2px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:170px;touch-action:pan-y}
+.chart text{font-size:12px;fill:#666}.tip{position:absolute;pointer-events:none;background:#17231c;color:#fff;font-size:13px;padding:6px 9px;border-radius:6px;white-space:nowrap;top:4px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--soft);font-weight:600;border-top:0}
+label.f{display:grid;gap:5px;font-weight:600}label.f span{font-weight:400;color:var(--soft);font-size:14px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #b9c5bd;border-radius:8px;background:#fff;color:var(--ink);width:100%}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf);flex:none}
+.photos{display:grid;gap:16px}.photo{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:start}.photo img{width:110px;height:110px;object-fit:cover;border-radius:8px;background:#e7ebe8}
+dialog{border:0;border-radius:14px;padding:24px;max-width:520px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b1f1366}
+dialog ul{margin:12px 0;padding-left:20px}dialog li{margin:6px 0}
+ol.flow{list-style:none;counter-reset:s;margin:0;padding:0;display:grid}
+ol.flow li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding-bottom:20px;position:relative}
+ol.flow li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:650;z-index:1}
+ol.flow li:not(:last-child)::after{content:"";position:absolute;left:17px;top:34px;bottom:0;width:2px;background:#bcd5c5}
+.toast{position:fixed;right:24px;bottom:24px;background:#17231c;color:#fff;padding:12px 18px;border-radius:10px;max-width:440px;z-index:5}.toast.bad{background:var(--bad)}
+.prompt{border:2px solid var(--leaf);background:var(--leaf-tint);border-radius:10px;padding:18px;font-size:19px;font-weight:600;display:grid;gap:14px;justify-items:start}
+[hidden]{display:none!important}
+@media(max-width:820px){body{display:block}nav{height:auto;flex-direction:row;overflow-x:auto;padding:10px}nav .foot,.brand span{display:none}.brand{padding:0 6px}nav button{white-space:nowrap}main{padding:20px 16px 40px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="brand"><img src="/icon.png" alt=""><span>NeuroCrop</span></div>
+  <button data-tab="home">Home</button><button data-tab="tests">Node tests</button><button data-tab="plants">Plants and photos</button>
+  <button data-tab="settings">Settings</button><button data-tab="about">How it works</button>
+  <p class="foot">Works without internet</p>
+</nav>
+<main>
+  <div id="lost" class="note bad" hidden style="margin-bottom:20px">The NeuroCrop program has closed. Open it again from the desktop icon.</div>
+  <section id="home" class="stack"></section>
+  <section id="tests" class="stack" hidden></section>
+  <section id="plants" class="stack" hidden>
+    <h1>Plants and photos</h1>
+    <div class="two">
+      <form class="card stack" id="photoForm"><div><h2>Check a leaf photo</h2><p class="soft small">For tomato leaves only. The answer can be wrong, so check the plant yourself too.</p></div>
+        <label class="f">Zone<select name="zone" class="zones"></select></label>
+        <label class="f">Photo<input type="file" name="file" accept=".jpg,.jpeg,.png" required></label>
+        <div><button class="b main">Check photo</button></div></form>
+      <form class="card stack" id="obsForm"><div><h2>Write down what you see</h2><p class="soft small">Your notes show later whether the warnings came before the plant looked sick.</p></div>
+        <label class="f">Zone<select name="zone" class="zones"></select></label>
+        <label class="f">The plant looks<select name="code"><option value="healthy">Healthy</option><option value="wilting">Wilting</option><option value="yellowing">Yellowing</option><option value="spots">Spots on leaves</option><option value="curling">Curling leaves</option><option value="pests">Pests</option><option value="disease_confirmed">Disease, confirmed by an expert</option><option value="other">Something else</option></select></label>
+        <label class="f">Note (optional)<input name="note" maxlength="300" placeholder="Watered with 200 ml"></label>
+        <div><button class="b main">Save note</button></div></form>
+    </div>
+    <div id="plantLists" class="two"></div>
+  </section>
+  <section id="settings" class="stack" hidden></section>
+  <section id="about" class="stack" hidden>
+    <h1>How it works</h1>
+    <div class="two">
+      <div class="card"><h2>From the plant to the farmer</h2><ol class="flow">
+        <li><div><b>Sensors measure</b><p class="soft">Each zone has a small board (ESP32) with an air sensor and a soil sensor. It sends one reading every minute.</p></div></li>
+        <li><div><b>The laptop checks the reading</b><p class="soft">Missing or impossible values are reported and left empty. They are never made up.</p></div></li>
+        <li><div><b>It learns what is normal</b><p class="soft">For 7 days it learns how this zone changes through the day.</p></div></li>
+        <li><div><b>A spiking neural network looks for stress</b><p class="soft">Like a nerve cell, it reacts only when something changes. That could use very little power on special chips.</p></div></li>
+        <li><div><b>The farmer gets a clear message</b><p class="soft">In Hindi, Marathi, Telugu or English, without internet. The farmer decides what to do.</p></div></li></ol></div>
+      <div class="stack">
+        <div class="card"><h2>Results so far</h2><table>
+          <tr><td>Leaf photos from real fields, first set (234 photos, 4 classes)</td><td><b>88.5 %</b> correct</td></tr>
+          <tr><td>Leaf photos from real fields, harder set (69 photos, 8 classes)</td><td><b>49.3 %</b> correct</td></tr>
+          <tr><td>Early warning on real greenhouse data with stress added by computer</td><td><b>0.22</b> false alerts a week</td></tr></table></div>
+        <div class="card"><h2>Not proven yet</h2><p>Early warning on real stressed plants. That needs the plant experiment with these two nodes.</p>
+          <p style="margin-top:10px">The spiking network was not more accurate than ordinary AI in our tests. Its possible advantage is low power on special chips, which is calculated and not measured.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="dlg"></dialog><div id="toast" class="toast" role="status" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S=null, tab="home", pick="", settingsFor="", drawn={};
+const color=i=>["var(--z1)","var(--z2)"][i]||"#6a4ce2";
+const hm=t=>new Date(t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+const day=t=>new Date(t).toLocaleDateString([], {day:"numeric",month:"short"});
+const when=t=>!t?"":(day(t)===day(S.now)?hm(t):day(t)+", "+hm(t));
+const ago=t=>{const s=Math.max(0,(new Date(S.now)-new Date(t))/1000);return s<90?`${Math.round(s)} seconds ago`:s<5400?`${Math.round(s/60)} minutes ago`:when(t)};
+const plain=t=>String(t??"").startsWith("CO2 sensor not installed")?"The CO₂ sensor is not installed. Its values stay empty.":t;
+const named=t=>S.zones.reduce((a,z)=>a.replaceAll(z.id,z.name),String(t??""));
+function put(el,html){if(drawn[el]!==html){drawn[el]=html;$(el).innerHTML=html;return true}return false}
+function toast(m,bad){const t=$("#toast");t.textContent=m;t.className="toast"+(bad?" bad":"");t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,bad?9000:5000)}
+async function post(path,body,raw){try{const r=await fetch(path,{method:"POST",headers:{"X-NeuroCrop":"1"},body:raw??JSON.stringify(body??{})});const j=await r.json();
+  if(j.message)toast(j.message,!j.ok);await refresh();return j.ok}catch{toast("NeuroCrop is not answering.",true);return false}}
+function ask(html,yes,fn){const d=$("#dlg");d.innerHTML=html+`<div class="row" style="margin-top:20px"><button class="b main" data-y>${yes}</button><button class="b" data-n>Cancel</button></div>`;
+  d.querySelector("[data-y]").onclick=()=>{d.close();fn()};d.querySelector("[data-n]").onclick=()=>d.close();d.showModal()}
+
+/* ---------- home ---------- */
+function home(){
+  const on=["on","outside"].includes(S.status),busy=["starting","stopping"].includes(S.status),z=S.zones,up=z.filter(x=>x.online).length;
+  const job=S.job&&S.job.state==="running";
+  const title=on?"The system is on":S.status==="starting"?"Starting…":S.status==="stopping"?"Saving and stopping…":job?"A node test is running":"The system is off";
+  const sub=S.status==="outside"?`${up} of ${z.length} nodes sending readings. This run was started outside the app and ends by itself.`:on?(up?`${up} of ${z.length} nodes sending readings.`:"Waiting for the first readings. This takes up to a minute."):
+    S.status==="starting"?"Looking for the nodes and loading the model.":busy?"This can take a few seconds.":job?"See the Node tests page.":"Start it to see live readings.";
+  const btn=S.status==="on"?`<button class="b stop" data-a="stop">Stop</button>`:S.status==="off"&&!job?`<button class="b" data-a="practice">Practice run</button><button class="b main" data-a="real">Start monitoring</button>`:"";
+  const opts=S.sessions.map(s=>`<option value="${esc(s.id)}" ${s.id===S.session.id?"selected":""}>${esc(s.label)}</option>`).join("");
+  const cards=z.map((x,i)=>zoneCard(x,i,on)).join("");
+  const farm=S.messages.filter(m=>m.kind!=="system"),sys=S.messages.filter(m=>m.kind==="system");
+  const list=(a,none)=>a.length?a.map(m=>`<div class="msg ${m.kind==="system"?"sys":""}"><time>${esc(when(m.time))}</time><p>${esc(named(plain(m.text)))}</p></div>`).join(""):`<p class="soft">${none}</p>`;
+  const html=`<div class="row between"><h1>${esc(S.settings.field_id.replaceAll("_"," "))}</h1>
+    ${S.sessions.length?`<label class="row small soft">Showing <select id="pick" style="width:auto">${opts}</select></label>`:""}</div>
+  <div class="card row between ${on?"on":busy||job?"busy":""}"><div class="state"><span class="lamp"></span><div><h2 style="margin:0;font-size:22px">${title}</h2><p class="soft">${sub}</p></div></div><div class="row">${btn}</div></div>
+  ${S.error?`<div class="note bad">${esc(S.error)}</div>`:""}
+  ${!S.session.current?`<div class="note">You are looking at an earlier run, not at live readings.</div>`:""}
+  <div class="two">${cards}</div>
+  <div class="card" id="charts"></div>
+  <div class="two"><div class="card"><h2>Messages for the farmer</h2>${list(farm.slice(0,6),"No warnings in this run.")}</div>
+  <div class="card"><h2>System messages</h2>${list(sys.slice(0,6),"Nothing to report.")}</div></div>
+  <div class="card row between"><div><h2 style="margin-bottom:4px">Phone page</h2>${S.phone?`<p>Connect the phone to the same Wi-Fi or hotspot and open ${S.phone.length?S.phone.map(u=>`<b>${esc(u)}</b>`).join(" or "):"the laptop's address with :8000"}</p>`:`<p class="soft">Shows the farmer messages on phones on the same Wi-Fi or hotspot.</p>`}</div>
+  <button class="b" data-a="phone">${S.phone?"Turn off":"Turn on"}</button></div>`;
+  if(put("#home",html)){drawn.charts="";if($("#pick"))$("#pick").onchange=e=>{pick=e.target.value;if(pick===S.session.id)pick="";refresh()}}
+  document.querySelectorAll("[data-ago]").forEach(e=>e.textContent=ago(e.dataset.ago));charts();
+}
+function zoneCard(x,i,on){
+  const v=x.values,has=k=>v[k]!==null&&v[k]!==undefined,co2=S.settings.co2_installed;
+  const n=(k,u,label,d=1)=>`<div class="val"><span class="soft">${label}</span>${has(k)?`<b>${Number(v[k]).toFixed(d)}<small> ${u}</small></b>`:`<b class="none">No reading</b>`}</div>`;
+  const soil=has("soil")?`<div class="val"><span class="soft">Soil moisture</span><b>${v.soil<0?"Below 0":v.soil.toFixed(0)}<small> %</small></b><div class="bar"><i style="width:${Math.min(100,Math.max(0,v.soil/45*100))}%"></i></div><div class="ends"><span>dry</span><span>wet</span></div></div>`:n("soil","%","Soil moisture");
+  const gas=co2||has("co2")?n("co2","ppm","CO₂",0):`<div class="val"><span class="soft">CO₂</span><b class="none">Not installed</b></div>`;
+  const port=S.nodes[x.id]&&S.status==="on"?` on ${esc(S.nodes[x.id])}`:"";
+  const chip=x.online?`<span class="chip good">Online${port}</span>`:on&&x.last&&S.session.current?`<span class="chip bad">No readings</span>`:`<span class="chip">Offline</span>`;
+  const L=x.learning,stage=!S.session.real?"":L?(L.done?"Early warnings are on.":`Learning what is normal: day ${L.day} of 7. Early warnings start after that.`):"Learning starts with the first complete readings.";
+  return `<div class="card"><div class="row between"><h2 style="margin:0" class="row"><i style="width:12px;height:12px;border-radius:3px;background:${color(i)}"></i>${esc(x.name)}</h2>${chip}</div>
+  ${x.last?`<div class="vals">${n("temp","°C","Air temperature")}${n("rh","%","Air humidity",0)}${soil}${gas}</div>`:`<p class="soft" style="margin:16px 0">No readings from this node in this run.</p>`}
+  ${x.online?x.faults.map(f=>`<p class="note" style="margin-bottom:10px">${esc(f)}</p>`).join(""):""}
+  ${stage&&x.last?`<p>${stage}</p>`:""}${x.last?`<p class="soft small">Last reading <span data-ago="${esc(x.last)}"></span></p>`:""}</div>`;
+}
+function charts(){
+  const box=$("#charts");if(!box)return;const w=box.clientWidth,key=w+JSON.stringify(S.zones.map(z=>[z.name,z.series.length,z.series.at(-1)]));
+  if(drawn.charts===key||!w)return;drawn.charts=key;
+  if(!S.zones.some(z=>z.series.length>1)){box.innerHTML=`<h2>Last 24 hours</h2><p class="soft">The chart appears after the second reading.</p>`;return}
+  box.innerHTML=`<div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Last 24 hours of this run</h2><div class="row">${S.zones.map((z,i)=>`<span class="key"><i style="background:${color(i)}"></i>${esc(z.name)}</span>`).join("")}</div></div><div class="two" style="grid-template-columns:repeat(auto-fit,minmax(270px,1fr))"></div>`;
+  [["Air temperature","°C",1,4],["Air humidity","%",2,10],["Soil moisture","%",3,10]].forEach(c=>box.lastElementChild.append(chart(...c)));
+}
+function chart(name,unit,col,minSpan){
+  const d=document.createElement("div"),W=340,H=170,l=34,r=8,t=8,b=24;d.innerHTML=`<p style="font-weight:600">${name} <span class="soft small">${unit}</span></p><div class="chart"></div>`;const el=d.lastElementChild;
+  const ser=S.zones.map(z=>z.series.map(p=>[+new Date(p[0]),p[col]])),pts=ser.flat().filter(p=>p[1]!==null&&p[1]!==undefined);
+  if(!pts.length){el.innerHTML=`<p class="soft">No readings.</p>`;return d}
+  const xs=ser.flat().map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs,x0+6e4);let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));
+  if(hi-lo<minSpan){const m=(hi+lo)/2;lo=m-minSpan/2;hi=m+minSpan/2}const step=[1,2,5,10,20,50].find(s=>(hi-lo)/s<=4)||100;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const X=v=>l+(v-x0)/(x1-x0)*(W-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let g="";
+  for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v===lo?"#c2c2c2":"#e7e7e7"}"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`;
+  const lab=v=>day(x0)===day(x1)?hm(v):day(v)+" "+hm(v);g+=`<text x="${l}" y="${H-6}">${lab(x0)}</text><text x="${W-r}" y="${H-6}" text-anchor="end">${lab(x1)}</text>`;
+  ser.forEach((s,i)=>{let p="",prev=null;const gap=Math.max(1.5e5,(x1-x0)/240*3);for(const [a,v] of s){if(v===null||v===undefined){prev=null;continue}p+=(prev!==null&&a-prev<=gap?"L":"M")+X(a).toFixed(1)+" "+Y(v).toFixed(1);prev=a}
+    g+=`<path d="${p}" fill="none" stroke="${color(i)}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}, both zones">${g}<line class="x" y1="${t}" y2="${H-b}" stroke="#666" visibility="hidden"/></svg><div class="tip" hidden></div>`;
+  const svg=el.firstChild,line=svg.querySelector(".x"),tip=el.lastChild;
+  svg.onpointermove=e=>{const q=svg.getBoundingClientRect(),k=Math.min(q.width/W,q.height/H),ox=(q.width-W*k)/2,at=x0+((e.clientX-q.left-ox)/k-l)/(W-l-r)*(x1-x0);let best=null;
+    const rows=ser.map((s,i)=>{const p=s.reduce((m,c)=>!m||Math.abs(c[0]-at)<Math.abs(m[0]-at)?c:m,null);if(p&&(!best||Math.abs(p[0]-at)<Math.abs(best-at)))best=p[0];return p?`${esc(S.zones[i].name)}: ${p[1]==null?"no reading":p[1].toFixed(1)+" "+unit}`:""}).filter(Boolean);
+    if(best===null)return;line.setAttribute("x1",X(best));line.setAttribute("x2",X(best));line.setAttribute("visibility","visible");tip.innerHTML=`<b>${lab(best)}</b><br>${rows.join("<br>")}`;tip.hidden=false;
+    const px=ox+X(best)*k;tip.style.left=(px>q.width/2?Math.max(0,px-tip.offsetWidth-10):px+10)+"px"};
+  svg.onpointerleave=()=>{tip.hidden=true;line.setAttribute("visibility","hidden")};return d;
+}
+
+/* ---------- tests ---------- */
+const JOB={check:"Steady readings test",calibrate:"Soil sensor calibration",faults:"Unplug and restart test"};
+function tests(){
+  const J=S.job,run=J&&J.state==="running",free=S.status==="off"&&!run,nm=id=>S.zones.find(z=>z.id===id)?.name||id;let job="";
+  if(J){const last=J.readings.at(-1),chip={running:["warn","Running"],done:["good","Finished"],failed:["bad","Stopped with a problem"],cancelled:["","Cancelled"]}[J.state];
+    const res=J.results.map(r=>`<div class="row"><span class="chip ${r.pass?"good":"bad"}">${r.pass?"Passed":"Not passed"}</span><span>${esc(r.test)}${r.issues.length?`<br><span class="soft small">${esc(r.issues.slice(0,3).join("; "))}</span>`:""}</span></div>`).join("");
+    const prog=J.test==="check"&&run?Math.min(100,(new Date(S.now)-new Date(J.started))/600/J.minutes):null;
+    job=`<div class="card stack"><div class="row between"><h2 style="margin:0">${JOB[J.test]}, ${esc(nm(J.zone))}</h2><span class="chip ${chip[0]}">${chip[1]}</span></div>
+    ${J.prompt?`<div class="prompt"><span>${esc(named(J.prompt))}</span><button class="b main" data-a="next">Done, continue</button></div>`:run?`<p>${prog!==null?`Leave the node alone. ${Math.round(prog/100*J.minutes)} of ${J.minutes} minutes done.`:esc(J.step)}</p>`:""}
+    ${prog!==null?`<div class="bar"><i style="width:${prog}%"></i></div>`:""}${J.error?`<p class="note bad">${esc(named(J.error))}</p>`:""}${res}
+    ${last?`<p class="soft">Latest of ${J.readings.length} readings: ${last.air_temp_c??"no"} °C, ${last.relative_humidity_pct??"no"} % humidity, soil sensor ${last.soil_raw??"no reading"}</p>`:""}
+    ${run?`<div><button class="b stop" data-a="cancel">Cancel test</button></div>`:""}</div>`}
+  const why=S.status==="on"?"Stop monitoring before you run a test.":S.status==="outside"?"The nodes are used by a run that was started outside this app. Wait until it ends.":"";
+  const cards=S.zones.map(z=>{const r=S.tests[z.id]||{},ok=Object.values(r).filter(x=>x.pass).length,all=Object.keys(S.test_names).length;
+    return `<div class="card"><div class="row between"><h2 style="margin:0">${esc(z.name)}</h2><span class="chip ${ok===all?"good":""}">${ok} of ${all} passed</span></div><table style="margin:12px 0">${Object.entries(S.test_names).map(([c,n])=>{const x=r[c];
+      return `<tr><td>${esc(n)}${x?`<br><span class="soft small">${esc(day(x.time))}, ${esc(hm(x.time))}${x.tries>1?`, ${x.tries} attempts`:""}</span>`:""}</td><td style="text-align:right"><span class="chip ${x?x.pass?"good":"bad":""}">${x?x.pass?"Passed":"Not passed":"Not done"}</span></td></tr>`}).join("")}</table>
+    <div class="row">${Object.entries({check:"Test readings",calibrate:"Calibrate soil",faults:"Test unplugging"}).map(([t,n])=>`<button class="b" data-test="${t}" data-zone="${z.id}" ${free?"":"disabled"}>${n}</button>`).join("")}</div></div>`}).join("");
+  put("#tests",`<div><h1>Node tests</h1><p class="soft">These check that each sensor node works properly. Every result is saved.</p></div>${why?`<div class="note">${why}</div>`:""}${job}<div class="two">${cards}</div>
+  <p class="soft small">Still to do with extra parts: comparing with a room thermometer, the CO₂ sensor, and measuring the energy the nodes use.</p>`);
+}
+const TESTASK={check:`<p>Put the node somewhere steady and don't touch it while the test runs.</p><label class="f" style="margin-top:14px">Minutes<input id="mins" type="number" min="2" max="240" value="30"></label>`,
+calibrate:`<ul><li>One cup of completely dry soil.</li><li>One cup of the same soil, soaked and then drained for 30 minutes.</li></ul><p>The app tells you when to move the probe. If it passes, the new values replace the old ones. The old settings are kept as a copy.</p>`,
+faults:`<p>The app asks you to pull the wire off P4, then off P34, and then to press the EN button. Do each step only when it asks.</p>`};
+
+/* ---------- plants ---------- */
+function plants(){
+  const kinds={healthy:"Healthy",uncertain:"Not sure"};
+  put("#plantLists",`<div class="card"><h2>Photo answers in this run</h2><div class="photos">${S.photos.length?S.photos.map(p=>`<div class="photo"><img loading="lazy" alt="Leaf photo" src="/photo?session=${encodeURIComponent(S.session.id)}&zone=${encodeURIComponent(p.zone)}&name=${encodeURIComponent(p.photo)}"><div><p>${esc(named(p.text))}</p><p class="soft small">${esc(named(p.zone))}, ${esc(when(p.time))}</p></div></div>`).join(""):`<p class="soft">No photos yet.</p>`}</div></div>
+  <div class="card"><h2>Your notes in this run</h2>${S.observations.length?S.observations.map(o=>`<div class="msg"><time>${esc(when(o.time))}</time><p><b>${esc(named(o.zone_id))}: ${esc(String(o.code).replaceAll("_"," "))}</b>${o.note?`<br>${esc(o.note)}`:""}</p></div>`).join(""):`<p class="soft">No notes yet.</p>`}</div>`);
+  document.querySelectorAll(".zones").forEach(s=>{const h=S.zones.map(z=>`<option value="${z.id}">${esc(z.name)}</option>`).join("");if(s.dataset.h!==h){const v=s.value;s.dataset.h=h;s.innerHTML=h;if(v)s.value=v}});
+}
+
+/* ---------- settings: filled once, so typing is never overwritten ---------- */
+function settings(){
+  const c=S.settings,key=JSON.stringify(c);if(settingsFor===key)return;settingsFor=key;
+  const sel=(n,v,o)=>`<select name="${n}">${o.map(([k,t])=>`<option value="${esc(k)}" ${k===v?"selected":""}>${esc(t)}</option>`).join("")}</select>`,cap=s=>s[0].toUpperCase()+s.slice(1);
+  $("#settings").innerHTML=`<div><h1>Settings</h1><p class="soft">Changes are used from the next start. A copy of the old settings is kept every time.</p></div>
+  <form id="setForm" class="stack"><div class="two"><div class="card stack"><h2 style="margin:0">Farm</h2>
+    <label class="f">Farm name<input name="field_id" maxlength="40" required value="${esc(c.field_id)}"></label>
+    ${Object.entries(c.zone_names).map(([z,n],i)=>`<label class="f">Name of zone ${i+1}<input data-zname="${z}" maxlength="24" required value="${esc(n)}"></label>`).join("")}
+    <label class="f">Crop${sel("crop_type",c.crop_type,c.choices.crop_type.map(x=>[x,x]))}<span>The photo check only knows tomato.</span></label>
+    <label class="f">Growth stage${sel("growth_stage",c.growth_stage,c.choices.growth_stage.map(x=>[x,cap(x)]))}</label></div>
+  <div class="card stack"><h2 style="margin:0">Messages and sensors</h2>
+    <label class="f">Language of farmer messages${sel("language",c.language,Object.entries(c.choices.language))}</label>
+    <label class="f">Dry-soil alert level (%)<input name="soil_alert_pct" type="number" min="50" max="90" value="${c.soil_alert_pct}"><span>Alert when the soil falls below this share of its usual moisture. 70 is the tested value. Higher values give more false alerts.</span></label>
+    <label class="f">Report a silent node after (minutes)<input name="offline_after_min" type="number" min="2" max="60" value="${c.offline_after_min}"></label>
+    <label class="row" style="flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" name="co2_installed" ${c.co2_installed?"checked":""}><span><b>CO₂ sensors are installed</b><br><span class="soft small">Turn this on only when both nodes have one. The 7-day learning then starts again.</span></span></label>
+    <div><button class="b main">Save settings</button></div></div></div></form>
+  <div class="two"><div class="card"><h2>Soil calibration in use</h2><table><tr><th>Zone</th><th>Dry</th><th>Wet</th><th>Date</th></tr>${Object.entries(c.calibration).map(([z,k])=>`<tr><td>${esc(c.zone_names[z])}</td><td>${k.dry_raw}</td><td>${k.wet_raw}</td><td>${esc(k.date||"Not calibrated")}</td></tr>`).join("")}</table><p class="soft small" style="margin-top:8px">Change these with "Calibrate soil" on the Node tests page.</p></div>
+  <div class="card stack"><h2 style="margin:0">Other</h2>
+    <div class="row between"><p style="flex:1 1 200px">New plants or a new place: learn again what is normal.</p><button class="b" data-a="relearn">Learn again</button></div>
+    <div class="row between"><p style="flex:1 1 200px">Open the folder with the readings of the run you are viewing.</p><button class="b" data-a="folder">Open folder</button></div>
+    <div class="row between"><p style="flex:1 1 200px">Close the whole program. Monitoring stops too.</p><button class="b stop" data-a="quit">Close NeuroCrop</button></div></div></div>`;
+}
+
+/* ---------- actions ---------- */
+const ACT={stop:()=>ask("<h2>Stop monitoring?</h2><p>No readings are recorded while it is off.</p>","Stop",()=>post("/api/stop")),
+practice:()=>{pick="";post("/api/start",{kind:"practice"})},
+real:()=>ask(`<h2>Start real monitoring?</h2><p>The first 7 days teach the system what is normal. Check first:</p><ul><li>Each soil probe is in its own pot, pushed in up to the line.</li><li>Both plants are healthy and watered as usual.</li><li>Both soil sensors are calibrated.</li></ul><p>Just trying things out? Use a practice run. It is saved separately.</p>`,"Start monitoring",()=>{pick="";post("/api/start",{kind:"real"})}),
+phone:()=>S.phone?post("/api/phone"):ask("<h2>Turn on the phone page?</h2><p>Anyone on the same Wi-Fi can then read the farmer messages. They cannot change anything. Windows may ask you to allow access.</p>","Turn on",()=>post("/api/phone")),
+next:()=>post("/api/test/continue"),cancel:()=>post("/api/test/cancel"),
+relearn:()=>ask("<h2>Learn again what is normal?</h2><p>Early warnings stay off for 7 days after the next start. What was learnt before is kept as a copy.</p>","Learn again",()=>post("/api/relearn")),
+folder:()=>post("/api/folder",{session:S.session.id}),
+quit:()=>ask("<h2>Close NeuroCrop?</h2><p>Monitoring and tests stop. Everything recorded so far is saved.</p>","Close",()=>post("/api/quit"))};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.tab)show(b.dataset.tab);else if(b.dataset.a)ACT[b.dataset.a]();
+  else if(b.dataset.test){const t=b.dataset.test,z=b.dataset.zone,n=S.zones.find(x=>x.id===z).name;ask(`<h2>${JOB[t]}, ${esc(n)}</h2>${TESTASK[t]}`,"Start test",()=>post("/api/test",{test:t,zone:z,minutes:Number($("#mins")?.value||30)}))}});
+document.addEventListener("submit",async e=>{const f=e.target;if(!["photoForm","obsForm","setForm"].includes(f.id))return;e.preventDefault();const d=new FormData(f),btn=f.querySelector("button.main");btn.disabled=true;
+  if(f.id==="photoForm"){const p=d.get("file");if(await post(`/api/photo?zone=${encodeURIComponent(d.get("zone"))}&name=${encodeURIComponent(p.name)}`,null,p))f.reset()}
+  if(f.id==="obsForm"){if(await post("/api/observe",{session:S.session.id,zone:d.get("zone"),code:d.get("code"),note:d.get("note")}))f.elements.note.value=""}
+  if(f.id==="setForm")await post("/api/settings",{field_id:d.get("field_id"),crop_type:d.get("crop_type"),growth_stage:d.get("growth_stage"),language:d.get("language"),soil_alert_pct:Number(d.get("soil_alert_pct")),offline_after_min:Number(d.get("offline_after_min")),co2_installed:f.elements.co2_installed.checked,
+    zone_names:Object.fromEntries([...f.querySelectorAll("[data-zname]")].map(i=>[i.dataset.zname,i.value]))});
+  btn.disabled=false});
+function show(t){if(!$("#"+t))t="home";tab=t;location.hash=t;document.querySelectorAll("main>section").forEach(s=>s.hidden=s.id!==t);document.querySelectorAll("nav button").forEach(b=>b.dataset.tab===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));if(t==="settings")settingsFor="";draw()}
+function draw(){if(S)({home,tests,plants,settings,about(){}})[tab]()}
+async function refresh(){try{const r=await fetch("/api/state?session="+encodeURIComponent(pick));if(!r.ok)throw 0;S=await r.json();$("#lost").hidden=true;draw()}catch(e){if(e instanceof TypeError||e===0)$("#lost").hidden=false;else throw e}}
+addEventListener("resize",()=>{if(tab==="home"&&S)charts()});
+show(location.hash.slice(1)||"home");refresh();setInterval(refresh,3000);
+</script>
+</body>
+</html>
