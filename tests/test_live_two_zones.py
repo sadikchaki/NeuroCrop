@@ -69,8 +69,15 @@ def test_alert_raised_at_event_start_and_queued_once(tmp_path):
 def _replay(out, lang="mr"):
     # one replayed day: too short for the default model's 7-day site baseline, so these tests
     # pin the previous (simulator-trained) sensor model; the default is tested in test_live_site_baseline.py
+    # the recorded day holds raw soil values made with the first placeholder calibration, so replay it
+    # with that one, not with the calibration of the real probes
+    cfg = json.loads((ROOT / "neurocrop_config.json").read_text(encoding="utf-8"))
+    for cal in cfg["live"]["soil_calibration"].values():
+        cal.update(dry_raw=3200, dry_vwc=5.0, wet_raw=1400, wet_vwc=45.0)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "config.json").write_text(json.dumps(cfg), encoding="utf-8")
     r = subprocess.run([sys.executable, "neurocrop_live.py", "--replay", str(REPLAY),
-                        "--out", str(out), "--lang", lang, "--sensor-model", "runs/run_sensor_snn_sod"],
+                        "--config", str(out / "config.json"), "--out", str(out), "--lang", lang, "--sensor-model", "runs/run_sensor_snn_sod"],
                        capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
     assert r.returncode == 0, r.stderr[-2000:]
 
