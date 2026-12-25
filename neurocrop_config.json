@@ -4,16 +4,16 @@
     "crop_type": "Tomato",
     "growth_stage": "vegetative",
     "language": "hi",
-    "calibration_date": "",
+    "calibration_date": "2026-12-25",
     "soil_raw_valid": [
       500,
       3900
     ],
     "soil_calibration": {
       "ZONE_1": {
-        "dry_raw": 3200,
+        "dry_raw": 2546,
         "dry_vwc": 5.0,
-        "wet_raw": 1400,
+        "wet_raw": 1442,
         "wet_vwc": 45.0
       },
       "ZONE_2": {
@@ -34,6 +34,9 @@
       "min_days": 3,
       "jump_share": 0.2,
       "note": "threshold rule next to the SNN, not SNN evidence: alert when soil < share x median of the readings 3-10 days ago; a drop of more than jump_share x that level in one reading is reported as a probe problem instead. Chosen with at most 0.25 false alerts/week on training greenhouses and simulated hand-watered pots: runs/run_ew_soil_rule/"
+    },
+    "calibration_dates": {
+      "ZONE_1": "2026-12-25"
     }
   },
   "buffer_size": 10,
